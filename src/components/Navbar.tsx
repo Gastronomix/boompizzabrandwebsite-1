@@ -1,0 +1,144 @@
+import React, { useState } from 'react'
+import { cn } from '../utils/cn'
+import Button from './Button'
+import logopng from '../../assets/logopng.png'
+
+const Navbar: React.FC = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+
+  const navLinks = [
+    { label: 'Home', href: '#home' },
+    { label: 'Featured', href: '#featured' },
+    { label: 'Menu', href: '#menu' },
+    { label: 'Franchise', href: '#franchise' },
+  ]
+
+  return (
+    <div className="relative z-sticky">
+      {/* Main navbar with organic wavy bottom */}
+      <nav 
+        className="relative bg-white w-full"
+        style={{
+          clipPath: 'url(#navbar-wave-clip)',
+          WebkitClipPath: 'url(#navbar-wave-clip)',
+          paddingBottom: '30px'
+        }}
+      >
+        {/* Main navbar content */}
+        <div className="container-custom py-4 md:py-5 relative z-10">
+          <div className="flex items-center justify-between gap-4 md:gap-8">
+            {/* Left: Logo */}
+            <div className="flex items-center gap-3 md:gap-4 flex-shrink-0">
+              <img
+                src={logopng}
+                alt="Boom Pizza Logo"
+                className="h-12 md:h-14 w-auto"
+              />
+            </div>
+
+            {/* Center: Navigation Links - Hidden on mobile, shown on desktop */}
+            <div className="hidden lg:flex items-center gap-6 xl:gap-8 flex-1 justify-center">
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="text-base md:text-lg font-body text-text-primary hover:text-primary-red transition-colors duration-normal"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+
+            {/* Right: Action Buttons */}
+            <div className="flex items-center gap-3 md:gap-4 flex-shrink-0">
+              <Button
+                variant="primary"
+                size="md"
+                className="hidden sm:inline-flex"
+              >
+                Order Now
+              </Button>
+              <Button
+                variant="secondary"
+                size="md"
+                className="hidden md:inline-flex"
+              >
+                Contact Us
+              </Button>
+
+              {/* Mobile Menu Toggle */}
+              <button
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="lg:hidden p-2 text-primary-red hover:bg-primary-red/10 rounded-organic-1 transition-colors"
+                aria-label="Toggle menu"
+              >
+                <svg
+                  className="w-6 h-6"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  {isMenuOpen ? (
+                    <path d="M6 18L18 6M6 6l12 12" />
+                  ) : (
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                  )}
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile Menu */}
+          {isMenuOpen && (
+            <div className="lg:hidden mt-4 pb-4 border-t-2 border-primary-red/20 pt-4">
+              <div className="flex flex-col gap-4">
+                {navLinks.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setIsMenuOpen(false)}
+                    className="text-base font-body text-text-primary hover:text-primary-red transition-colors duration-normal py-2"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+                <div className="flex flex-col gap-3 pt-2">
+                  <Button
+                    variant="primary"
+                    size="sm"
+                    className="w-full"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Order Now
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    className="w-full"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Contact Us
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </nav>
+
+      {/* SVG clip path definition for organic wavy bottom */}
+      <svg width="0" height="0" className="absolute">
+        <defs>
+          <clipPath id="navbar-wave-clip" clipPathUnits="objectBoundingBox">
+            <path d="M0,0 L1,0 L1,0.7 C0.92,0.8 0.85,0.6 0.75,0.75 C0.65,0.9 0.55,0.65 0.45,0.8 C0.35,0.95 0.25,0.65 0.15,0.78 C0.08,0.85 0.03,0.7 0,0.75 L0,0 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+    </div>
+  )
+}
+
+export default Navbar
