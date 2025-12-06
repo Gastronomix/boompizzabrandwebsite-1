@@ -14,7 +14,7 @@ const Navbar: React.FC = () => {
   ]
 
   return (
-    <div className="relative z-sticky">
+    <div className="sticky top-0 z-sticky">
       {/* Main navbar with organic wavy bottom */}
       <nav 
         className="relative bg-white w-full"
