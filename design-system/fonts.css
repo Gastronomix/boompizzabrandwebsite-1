@@ -1,0 +1,97 @@
+/**
+ * ============================================
+ * BOOM PIZZA - FONT DECLARATIONS
+ * ============================================
+ * 
+ * Custom font loading for Boom Pizza website.
+ * 
+ * FONTS REQUIRED:
+ * 1. Crossfit Bold - Used for headings (ALL CAPS)
+ * 2. Lunchbox - Used for body text
+ * 
+ * INSTRUCTIONS:
+ * 1. Place your font files in the /fonts directory
+ * 2. Supported formats: .woff2 (preferred), .woff, .ttf, .otf
+ * 3. Update the src paths below to match your file names
+ * 
+ * FONT FILES:
+ * /fonts
+ *   ├── CrossfitDemo-Bold.woff2 (Headings)
+ *   └── lunchbox.woff2 (Body text)
+ */
+
+/* ==========================================
+ * CROSSFIT BOLD - Headings
+ * ========================================== */
+
+@font-face {
+  font-family: 'Crossfit Bold';
+  src: url('../fonts/CrossfitDemo-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap; /* Ensures text is visible while font loads */
+}
+
+/* ==========================================
+ * LUNCHBOX - Body Text
+ * ========================================== */
+
+@font-face {
+  font-family: 'Lunchbox';
+  src: url('../fonts/lunchbox.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* If you have additional weights for Lunchbox, add them here:
+
+@font-face {
+  font-family: 'Lunchbox';
+  src: url('../fonts/lunchbox-bold.woff2') format('woff2'),
+       url('../fonts/lunchbox-bold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+*/
+
+/* ==========================================
+ * TYPOGRAPHY UTILITY CLASSES
+ * ========================================== */
+
+/* Heading styles */
+.heading,
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-wide);
+}
+
+/* Body text styles */
+body,
+.body-text,
+p, span, a, li, td, th, label, input, textarea, button {
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: var(--leading-normal);
+}
+
+/* Specific heading sizes */
+.text-hero { font-size: var(--text-hero); }
+h1, .text-h1 { font-size: var(--text-h1); }
+h2, .text-h2 { font-size: var(--text-h2); }
+h3, .text-h3 { font-size: var(--text-h3); }
+h4, .text-h4 { font-size: var(--text-h4); }
+h5, .text-h5 { font-size: var(--text-h5); }
+
+/* Body text sizes */
+.text-xl { font-size: var(--text-xl); }
+.text-lg { font-size: var(--text-lg); }
+.text-base { font-size: var(--text-base); }
+.text-sm { font-size: var(--text-sm); }
+.text-xs { font-size: var(--text-xs); }
+

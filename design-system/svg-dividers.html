@@ -1,0 +1,157 @@
+<!--
+  ============================================
+  BOOM PIZZA - SVG SECTION DIVIDERS
+  ============================================
+  
+  Copy these SVG dividers for use between sections.
+  Each divider creates an organic, wavy transition.
+  
+  Usage:
+  1. Place at the bottom of a section (inside the section)
+  2. Or place at the top of the next section
+  3. Set the fill color to match the destination section
+-->
+
+<!-- ==========================================
+     WAVE DIVIDER 1 - Gentle Waves
+     ========================================== -->
+     
+<!-- White fill (place at bottom of red section) -->
+<div class="divider divider--bottom divider--white">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,50 C180,100 360,0 540,50 C720,100 900,0 1080,50 C1260,100 1440,0 1440,50 L1440,100 L0,100 Z"/>
+  </svg>
+</div>
+
+<!-- Red fill (place at bottom of white section going to red) -->
+<div class="divider divider--bottom divider--red">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,50 C180,100 360,0 540,50 C720,100 900,0 1080,50 C1260,100 1440,0 1440,50 L1440,100 L0,100 Z"/>
+  </svg>
+</div>
+
+
+<!-- ==========================================
+     WAVE DIVIDER 2 - Organic Blob Wave
+     ========================================== -->
+
+<div class="divider divider--bottom">
+  <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,60 C120,100 240,20 400,60 C560,100 680,30 840,70 C1000,110 1120,20 1280,50 C1360,65 1400,80 1440,60 L1440,120 L0,120 Z"/>
+  </svg>
+</div>
+
+
+<!-- ==========================================
+     WAVE DIVIDER 3 - Double Wave
+     ========================================== -->
+
+<div class="divider divider--bottom">
+  <svg viewBox="0 0 1440 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Back wave (lighter) -->
+    <path opacity="0.3" d="M0,80 C200,120 400,40 600,80 C800,120 1000,40 1200,80 C1320,100 1380,90 1440,80 L1440,150 L0,150 Z"/>
+    <!-- Front wave -->
+    <path d="M0,100 C180,140 360,60 540,100 C720,140 900,60 1080,100 C1260,140 1440,60 1440,100 L1440,150 L0,150 Z"/>
+  </svg>
+</div>
+
+
+<!-- ==========================================
+     WAVE DIVIDER 4 - Dough Stretch
+     ========================================== -->
+
+<div class="divider divider--bottom">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,70 Q180,20 360,50 T720,60 T1080,40 T1440,70 L1440,100 L0,100 Z"/>
+  </svg>
+</div>
+
+
+<!-- ==========================================
+     WAVE DIVIDER 5 - Irregular Blob
+     ========================================== -->
+
+<div class="divider divider--bottom">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,45 C100,80 200,20 350,55 C500,90 600,25 750,50 C900,75 1000,30 1150,60 C1300,90 1380,40 1440,55 L1440,100 L0,100 Z"/>
+  </svg>
+</div>
+
+
+<!-- ==========================================
+     WAVE DIVIDER 6 - Soft Curve
+     ========================================== -->
+
+<div class="divider divider--bottom">
+  <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1360,50 1440,40 L1440,80 L0,80 Z"/>
+  </svg>
+</div>
+
+
+<!-- ==========================================
+     INVERTED (TOP) DIVIDERS
+     Use these at the TOP of a section
+     ========================================== -->
+
+<!-- Top divider (rotated version) -->
+<div class="divider divider--top divider--white">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,50 C180,100 360,0 540,50 C720,100 900,0 1080,50 C1260,100 1440,0 1440,50 L1440,100 L0,100 Z"/>
+  </svg>
+</div>
+
+
+<!-- ==========================================
+     ANIMATED WAVE (CSS animation)
+     ========================================== -->
+
+<style>
+  .divider--animated svg path {
+    animation: waveShift 8s ease-in-out infinite;
+  }
+  
+  @keyframes waveShift {
+    0%, 100% {
+      d: path("M0,50 C180,100 360,0 540,50 C720,100 900,0 1080,50 C1260,100 1440,0 1440,50 L1440,100 L0,100 Z");
+    }
+    50% {
+      d: path("M0,50 C180,0 360,100 540,50 C720,0 900,100 1080,50 C1260,0 1440,100 1440,50 L1440,100 L0,100 Z");
+    }
+  }
+</style>
+
+<div class="divider divider--bottom divider--animated divider--red">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,50 C180,100 360,0 540,50 C720,100 900,0 1080,50 C1260,100 1440,0 1440,50 L1440,100 L0,100 Z"/>
+  </svg>
+</div>
+
+
+<!-- ==========================================
+     USAGE EXAMPLE
+     ========================================== -->
+
+<!--
+<section class="section" style="background: #FFFFFF; position: relative;">
+  <div class="container">
+    <h2>WHITE SECTION</h2>
+    <p>Content here...</p>
+  </div>
+  
+  <!-- Red divider at bottom, going into red section -- >
+  <div class="divider divider--bottom divider--red">
+    <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+      <path fill="#E52413" d="M0,50 C180,100 360,0 540,50 C720,100 900,0 1080,50 C1260,100 1440,0 1440,50 L1440,100 L0,100 Z"/>
+    </svg>
+  </div>
+</section>
+
+<section class="section section--inverted" style="position: relative; padding-top: 120px;">
+  <div class="container">
+    <h2>RED SECTION</h2>
+    <p>Content here...</p>
+  </div>
+</section>
+-->
+

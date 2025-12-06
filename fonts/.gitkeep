@@ -1,0 +1,24 @@
+# Fonts Directory
+
+Place your font files here:
+
+## Required Fonts:
+
+### Crossfit Bold (Headings)
+- crossfit-bold.woff2 (preferred)
+- crossfit-bold.woff (fallback)
+- crossfit-bold.ttf (or .otf)
+
+### Lunchbox (Body Text)
+- lunchbox-regular.woff2 (preferred)
+- lunchbox-regular.woff (fallback)
+- lunchbox-regular.ttf (or .otf)
+
+## Naming Convention:
+Use lowercase with hyphens: `font-name-weight.extension`
+
+## Conversion:
+If you only have TTF/OTF files, convert them to WOFF2:
+- https://transfonter.org/
+- https://www.fontsquirrel.com/tools/webfont-generator
+

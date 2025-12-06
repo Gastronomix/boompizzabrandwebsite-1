@@ -1,0 +1,227 @@
+/**
+ * ============================================
+ * BOOM PIZZA - DESIGN TOKENS
+ * ============================================
+ * 
+ * This file contains all CSS custom properties (variables)
+ * for the Boom Pizza design system. Import this file at the
+ * root of your project to access all design tokens.
+ * 
+ * DO NOT modify token values here without updating the
+ * corresponding documentation in DESIGN_GUIDELINES.md
+ */
+
+:root {
+  /* ==========================================
+   * COLOR PALETTE
+   * ========================================== */
+  
+  /* Primary Colors */
+  --color-primary-red: #E52413;
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  
+  /* Semantic Color Tokens */
+  --color-background-primary: var(--color-white);
+  --color-background-accent: var(--color-primary-red);
+  
+  --color-text-primary: var(--color-black);
+  --color-text-secondary: var(--color-primary-red);
+  --color-text-inverted: var(--color-white);
+  
+  --color-border-default: var(--color-primary-red);
+  
+  /* Interactive States */
+  --color-hover-bg: rgba(229, 36, 19, 0.1);
+  --color-active-bg: var(--color-primary-red);
+  --color-focus-ring: var(--color-primary-red);
+  
+  /* ==========================================
+   * TYPOGRAPHY
+   * ========================================== */
+  
+  /* Font Families */
+  --font-heading: 'Crossfit Bold', 'Impact', sans-serif;
+  --font-body: 'Lunchbox', 'Comic Sans MS', cursive, sans-serif;
+  
+  /* Font Sizes - Headings */
+  --text-hero: clamp(3rem, 8vw, 6rem);
+  --text-h1: clamp(2.5rem, 6vw, 4.5rem);
+  --text-h2: clamp(2rem, 5vw, 3.5rem);
+  --text-h3: clamp(1.5rem, 4vw, 2.5rem);
+  --text-h4: clamp(1.25rem, 3vw, 1.75rem);
+  --text-h5: clamp(1rem, 2.5vw, 1.25rem);
+  
+  /* Font Sizes - Body */
+  --text-xl: 1.5rem;
+  --text-lg: 1.25rem;
+  --text-base: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+  
+  /* Font Weights */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+  
+  /* Line Heights */
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+  
+  /* Letter Spacing */
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.05em;
+  --tracking-wider: 0.1em;
+  
+  /* ==========================================
+   * SPACING SYSTEM
+   * ========================================== */
+  
+  /* Base spacing unit: 4px */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+  --space-32: 8rem;     /* 128px */
+  
+  /* Section Spacing */
+  --section-padding-y: var(--space-20);
+  --section-padding-x: var(--space-6);
+  --section-gap: var(--space-16);
+  
+  /* Component Spacing */
+  --component-padding: var(--space-6);
+  --component-gap: var(--space-4);
+  
+  /* ==========================================
+   * BORDER RADIUS (ORGANIC SHAPES)
+   * ========================================== */
+  
+  /* Standard radii - large and soft for organic feel */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-xl: 48px;
+  --radius-2xl: 64px;
+  --radius-3xl: 80px;
+  --radius-full: 9999px;
+  
+  /* Organic/Asymmetric radii for dough-like shapes */
+  --radius-organic-1: 40% 60% 55% 45% / 55% 45% 60% 40%;
+  --radius-organic-2: 60% 40% 45% 55% / 45% 55% 40% 60%;
+  --radius-organic-3: 50% 50% 60% 40% / 40% 60% 50% 50%;
+  --radius-organic-4: 45% 55% 50% 50% / 55% 45% 55% 45%;
+  
+  /* Card-specific radii */
+  --radius-card: var(--radius-2xl);
+  --radius-card-lg: var(--radius-3xl);
+  --radius-image: var(--radius-xl);
+  
+  /* ==========================================
+   * SHADOWS (SOFT, WARM)
+   * ========================================== */
+  
+  --shadow-sm: 0 2px 8px rgba(229, 36, 19, 0.08);
+  --shadow-md: 0 4px 16px rgba(229, 36, 19, 0.12);
+  --shadow-lg: 0 8px 32px rgba(229, 36, 19, 0.16);
+  --shadow-xl: 0 16px 48px rgba(229, 36, 19, 0.2);
+  
+  /* Warm glow effect */
+  --glow-primary: 0 0 40px rgba(229, 36, 19, 0.3);
+  
+  /* ==========================================
+   * TRANSITIONS & ANIMATIONS
+   * ========================================== */
+  
+  /* Duration */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+  --duration-slower: 800ms;
+  
+  /* Easing */
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-organic: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  
+  /* Scroll-linked animation speeds */
+  --scroll-speed-slow: 0.5;
+  --scroll-speed-normal: 1;
+  --scroll-speed-fast: 1.5;
+  
+  /* ==========================================
+   * Z-INDEX SCALE
+   * ========================================== */
+  
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-popover: 500;
+  --z-toast: 600;
+  --z-tooltip: 700;
+  
+  /* ==========================================
+   * BREAKPOINTS (for reference in JS)
+   * ========================================== */
+  
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+  
+  /* ==========================================
+   * LAYOUT
+   * ========================================== */
+  
+  --container-max: 1400px;
+  --container-padding: var(--space-6);
+  --content-max: 800px;
+  
+  /* Grid (flexible, not rigid) */
+  --grid-columns: 12;
+  --grid-gap: var(--space-6);
+}
+
+/* ==========================================
+ * MEDIA QUERY TOKENS
+ * ========================================== */
+
+@media (max-width: 768px) {
+  :root {
+    --section-padding-y: var(--space-12);
+    --section-padding-x: var(--space-4);
+    --component-padding: var(--space-4);
+  }
+}
+
+/* ==========================================
+ * INVERTED SECTION THEME
+ * Used for red background sections
+ * ========================================== */
+
+[data-theme="inverted"],
+.section--inverted {
+  --color-background-primary: var(--color-primary-red);
+  --color-text-primary: var(--color-white);
+  --color-text-secondary: var(--color-white);
+  --color-border-default: var(--color-white);
+  --color-hover-bg: rgba(255, 255, 255, 0.1);
+}
+

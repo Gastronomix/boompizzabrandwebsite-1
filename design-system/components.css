@@ -1,0 +1,406 @@
+/**
+ * ============================================
+ * BOOM PIZZA - BASE COMPONENT STYLES
+ * ============================================
+ * 
+ * Pre-built CSS classes for common components
+ * following the Boom Pizza design system.
+ * 
+ * Import after design-tokens.css and fonts.css
+ */
+
+/* ==========================================
+ * ORGANIC BUTTONS
+ * ========================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  padding: var(--space-4) var(--space-8);
+  border: none;
+  cursor: pointer;
+  transition: 
+    transform var(--duration-normal) var(--ease-bounce),
+    box-shadow var(--duration-normal) var(--ease-default);
+  text-decoration: none;
+}
+
+.btn:hover {
+  transform: scale(1.03);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* Primary Button - Filled red with organic shape */
+.btn--primary {
+  background: var(--color-primary-red);
+  color: var(--color-white);
+  border-radius: 40% 60% 55% 45% / 55% 45% 60% 40%;
+}
+
+.btn--primary:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* Secondary Button - Outlined with organic shape */
+.btn--secondary {
+  background: transparent;
+  color: var(--color-primary-red);
+  border: 3px solid var(--color-primary-red);
+  border-radius: 60% 40% 45% 55% / 45% 55% 40% 60%;
+}
+
+.btn--secondary:hover {
+  background: rgba(229, 36, 19, 0.1);
+}
+
+/* Inverted Button - For red backgrounds */
+.btn--inverted {
+  background: var(--color-white);
+  color: var(--color-primary-red);
+  border-radius: 50% 50% 60% 40% / 40% 60% 50% 50%;
+}
+
+.btn--inverted:hover {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* Large Button */
+.btn--lg {
+  font-size: var(--text-lg);
+  padding: var(--space-5) var(--space-10);
+}
+
+/* Small Button */
+.btn--sm {
+  font-size: var(--text-sm);
+  padding: var(--space-2) var(--space-5);
+}
+
+/* Animated organic border effect */
+.btn--morphing {
+  position: relative;
+  animation: morphButton 8s ease-in-out infinite;
+}
+
+@keyframes morphButton {
+  0%, 100% { border-radius: 40% 60% 55% 45% / 55% 45% 60% 40%; }
+  25% { border-radius: 55% 45% 60% 40% / 40% 60% 45% 55%; }
+  50% { border-radius: 60% 40% 45% 55% / 45% 55% 40% 60%; }
+  75% { border-radius: 45% 55% 50% 50% / 55% 45% 55% 45%; }
+}
+
+/* ==========================================
+ * ORGANIC CARDS
+ * ========================================== */
+
+.card {
+  background: var(--color-white);
+  border-radius: var(--radius-card);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.card--lg {
+  border-radius: var(--radius-card-lg);
+  padding: var(--space-8);
+}
+
+.card--featured {
+  background: var(--color-white);
+  border: 2px solid var(--color-primary-red);
+  border-radius: var(--radius-card-lg);
+  padding: var(--space-8);
+  box-shadow: var(--shadow-lg);
+}
+
+.card--inverted {
+  background: var(--color-primary-red);
+  color: var(--color-white);
+}
+
+/* Card with organic shape */
+.card--organic {
+  border-radius: 45% 55% 50% 50% / 55% 45% 55% 45%;
+}
+
+/* Card image container */
+.card__image {
+  border-radius: var(--radius-image);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Card content */
+.card__content {
+  padding: var(--space-4) 0 0;
+}
+
+.card__title {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-size: var(--text-h4);
+  margin-bottom: var(--space-2);
+}
+
+.card__description {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text-primary);
+}
+
+/* ==========================================
+ * SECTION LAYOUTS
+ * ========================================== */
+
+.section {
+  padding: var(--section-padding-y) var(--section-padding-x);
+  position: relative;
+}
+
+.section--inverted {
+  background: var(--color-primary-red);
+  color: var(--color-white);
+}
+
+
+/* Container */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+.container--narrow {
+  max-width: var(--content-max);
+}
+
+/* ==========================================
+ * SECTION DIVIDERS (Organic Waves)
+ * ========================================== */
+
+.divider {
+  position: absolute;
+  left: 0;
+  right: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.divider--top {
+  top: 0;
+  transform: rotate(180deg);
+}
+
+.divider--bottom {
+  bottom: 0;
+}
+
+.divider svg {
+  position: relative;
+  display: block;
+  width: calc(100% + 1.3px);
+  height: 80px;
+}
+
+.divider--tall svg {
+  height: 120px;
+}
+
+.divider--short svg {
+  height: 50px;
+}
+
+/* Wave fill colors */
+.divider--white svg path {
+  fill: var(--color-white);
+}
+
+.divider--red svg path {
+  fill: var(--color-primary-red);
+}
+
+
+/* ==========================================
+ * TYPOGRAPHY UTILITIES
+ * ========================================== */
+
+.heading {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  line-height: var(--leading-tight);
+}
+
+.heading--hero { font-size: var(--text-hero); }
+.heading--h1 { font-size: var(--text-h1); }
+.heading--h2 { font-size: var(--text-h2); }
+.heading--h3 { font-size: var(--text-h3); }
+.heading--h4 { font-size: var(--text-h4); }
+.heading--h5 { font-size: var(--text-h5); }
+
+.text {
+  font-family: var(--font-body);
+  line-height: var(--leading-normal);
+}
+
+.text--xl { font-size: var(--text-xl); }
+.text--lg { font-size: var(--text-lg); }
+.text--base { font-size: var(--text-base); }
+.text--sm { font-size: var(--text-sm); }
+.text--xs { font-size: var(--text-xs); }
+
+/* Text colors */
+.text--primary { color: var(--color-text-primary); }
+.text--secondary { color: var(--color-text-secondary); }
+.text--inverted { color: var(--color-text-inverted); }
+
+/* ==========================================
+ * ORGANIC LAYOUTS
+ * ========================================== */
+
+/* Staggered grid - offset items */
+.grid--staggered {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.grid--staggered > *:nth-child(even) {
+  transform: translateY(var(--space-8));
+}
+
+/* Organic flex layout */
+.flex--organic {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.flex--organic > * {
+  flex: 1 1 300px;
+}
+
+.flex--organic > *:nth-child(3n+2) {
+  margin-top: var(--space-4);
+}
+
+/* Overlap container */
+.overlap {
+  position: relative;
+}
+
+.overlap__back {
+  position: relative;
+  z-index: 1;
+}
+
+.overlap__front {
+  position: relative;
+  z-index: 2;
+  margin-top: calc(-1 * var(--space-8));
+  margin-left: var(--space-4);
+}
+
+/* ==========================================
+ * IMAGE CONTAINERS
+ * ========================================== */
+
+.image--rounded {
+  border-radius: var(--radius-image);
+  overflow: hidden;
+}
+
+.image--organic {
+  border-radius: 45% 55% 50% 50% / 55% 45% 55% 45%;
+  overflow: hidden;
+}
+
+.image--circle {
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+}
+
+/* ==========================================
+ * SCROLL ANIMATIONS
+ * ========================================== */
+
+/* Fade in on scroll */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 
+    opacity var(--duration-slow) var(--ease-out),
+    transform var(--duration-slow) var(--ease-out);
+}
+
+.animate-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Organic wave movement on scroll */
+.wave-animate {
+  animation: waveMove 6s ease-in-out infinite;
+}
+
+@keyframes waveMove {
+  0%, 100% { 
+    d: path("M0,50 C180,100 360,0 540,50 C720,100 900,0 1080,50 C1260,100 1440,0 1440,50 L1440,100 L0,100 Z");
+  }
+  50% { 
+    d: path("M0,50 C180,0 360,100 540,50 C720,0 900,100 1080,50 C1260,0 1440,100 1440,50 L1440,100 L0,100 Z");
+  }
+}
+
+/* Subtle parallax effect */
+.parallax {
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+/* ==========================================
+ * UTILITY CLASSES
+ * ========================================== */
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.uppercase { text-transform: uppercase; }
+
+.mb-1 { margin-bottom: var(--space-1); }
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-6 { margin-bottom: var(--space-6); }
+.mb-8 { margin-bottom: var(--space-8); }
+
+.mt-1 { margin-top: var(--space-1); }
+.mt-2 { margin-top: var(--space-2); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-6 { margin-top: var(--space-6); }
+.mt-8 { margin-top: var(--space-8); }
+
+.p-4 { padding: var(--space-4); }
+.p-6 { padding: var(--space-6); }
+.p-8 { padding: var(--space-8); }
+
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+.gap-8 { gap: var(--space-8); }
+

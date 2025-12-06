@@ -1,0 +1,162 @@
+/**
+ * ============================================
+ * BOOM PIZZA - MAIN STYLESHEET
+ * ============================================
+ * 
+ * This is the main entry point for all styles.
+ * @import statements must come first, then Tailwind directives.
+ */
+
+/* Design system CSS variables (for use in CSS and inline styles) */
+@import '../design-system/design-tokens.css';
+
+/* Font declarations */
+@import '../design-system/fonts.css';
+
+/* Tailwind base, components, and utilities */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom component styles that work with Tailwind */
+@layer base {
+  /* Typography defaults */
+  body {
+    @apply font-body text-base leading-normal text-text-primary bg-background-primary;
+  }
+  
+  /* Headings - ALL CAPS with Crossfit Bold */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading uppercase tracking-wide leading-tight font-bold;
+  }
+  
+  h1 { @apply text-h1; }
+  h2 { @apply text-h2; }
+  h3 { @apply text-h3; }
+  h4 { @apply text-h4; }
+  h5 { @apply text-h5; }
+  
+  /* Links */
+  a {
+    @apply text-primary-red transition-colors duration-fast;
+  }
+  
+  a:hover {
+    @apply text-text-primary;
+  }
+  
+  /* Focus styles */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary-red;
+  }
+  
+  /* Selection */
+  ::selection {
+    @apply bg-primary-red text-white;
+  }
+}
+
+@layer components {
+  /* Organic Button Base */
+  .btn-organic {
+    @apply inline-flex items-center justify-center gap-2 font-body text-base px-8 py-4 border-none cursor-pointer transition-all duration-normal ease-bounce;
+  }
+  
+  .btn-organic:hover {
+    @apply scale-[1.03];
+  }
+  
+  .btn-organic:active {
+    @apply scale-[0.98];
+  }
+  
+  /* Primary Button */
+  .btn-primary {
+    @apply btn-organic bg-primary-red text-white;
+    border-radius: 40% 60% 55% 45% / 55% 45% 60% 40%;
+  }
+  
+  .btn-primary:hover {
+    @apply shadow-lg;
+  }
+  
+  /* Secondary Button */
+  .btn-secondary {
+    @apply btn-organic bg-transparent text-primary-red border-[3px] border-primary-red;
+    border-radius: 60% 40% 45% 55% / 45% 55% 40% 60%;
+  }
+  
+  .btn-secondary:hover {
+    @apply bg-primary-red/10;
+  }
+  
+  /* Inverted Button */
+  .btn-inverted {
+    @apply btn-organic bg-white text-primary-red;
+    border-radius: 50% 50% 60% 40% / 40% 60% 50% 50%;
+  }
+  
+  .btn-inverted:hover {
+    @apply shadow-lg;
+  }
+  
+  /* Organic Card */
+  .card-organic {
+    @apply bg-white rounded-card p-6 shadow-md overflow-hidden;
+  }
+  
+  .card-organic-lg {
+    @apply bg-white rounded-card-lg p-8 shadow-lg overflow-hidden;
+  }
+  
+  .card-featured {
+    @apply bg-white rounded-card-lg p-8 shadow-lg overflow-hidden border-2 border-primary-red;
+  }
+  
+  /* Section */
+  .section {
+    @apply py-section-y px-section-x relative;
+  }
+  
+  .section-inverted {
+    @apply section bg-primary-red text-white;
+  }
+  
+  /* Container */
+  .container-custom {
+    @apply max-w-container mx-auto px-6;
+  }
+  
+  .container-narrow {
+    @apply max-w-content mx-auto px-6;
+  }
+}
+
+@layer utilities {
+  /* Organic border radius utilities */
+  .rounded-organic-1 {
+    border-radius: 40% 60% 55% 45% / 55% 45% 60% 40%;
+  }
+  
+  .rounded-organic-2 {
+    border-radius: 60% 40% 45% 55% / 45% 55% 40% 60%;
+  }
+  
+  .rounded-organic-3 {
+    border-radius: 50% 50% 60% 40% / 40% 60% 50% 50%;
+  }
+  
+  .rounded-organic-4 {
+    border-radius: 45% 55% 50% 50% / 55% 45% 55% 45%;
+  }
+  
+  /* Text transform utilities */
+  .text-heading {
+    @apply font-heading uppercase tracking-wide;
+  }
+  
+  .text-body {
+    @apply font-body;
+  }
+}
+
