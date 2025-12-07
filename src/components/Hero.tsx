@@ -2,8 +2,6 @@ import React, { useEffect, useState } from 'react'
 import heroImage from '../../assets/heroimage.png'
 import handImage from '../../assets/lefthand.png'
 import rightHandImage from '../../assets/righthand.png'
-import swiggyLogo from '../../assets/swiggy.png'
-import zomatoLogo from '../../assets/square_zomato_logo_new.png'
 
 const Hero: React.FC = () => {
   const [scrollY, setScrollY] = useState(0)
@@ -35,7 +33,7 @@ const Hero: React.FC = () => {
             whiteSpace: 'nowrap'
           }}
         >
-          NAAAAAAAAAAA..
+          BOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOM..
         </h1>
       </div>
       
@@ -55,7 +53,7 @@ const Hero: React.FC = () => {
             whiteSpace: 'nowrap'
           }}
         >
-          NAMMAMIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA..
+          BOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOM..
         </h1>
       </div>
       
@@ -75,7 +73,7 @@ const Hero: React.FC = () => {
             whiteSpace: 'nowrap'
           }}
         >
-          NAMMAMIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA..
+          BOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOM..
         </h1>
       </div>
       
@@ -95,7 +93,7 @@ const Hero: React.FC = () => {
             whiteSpace: 'nowrap'
           }}
         >
-          NAMMAMIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA..
+          BOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOM..
         </h1>
       </div>
       
@@ -192,41 +190,38 @@ const Hero: React.FC = () => {
           MIAAAAA!
         </h1>
 
-        {/* Delivery Platform Logos */}
-        <div className="flex items-center gap-6 justify-center mt-8 relative z-30">
+        {/* Find Nearby Store CTA */}
+        <div className="flex items-center justify-center mt-8 relative z-30">
           <a
-            href="#"
-            className="delivery-logo-link"
-            aria-label="Order on Swiggy"
+            href="#stores"
+            className="btn-organic btn-inverted"
+            style={{
+              fontSize: 'clamp(1.125rem, 2.5vw, 1.5rem)',
+              paddingTop: 'clamp(0.875rem, 1.25vw, 1.25rem)',
+              paddingBottom: 'clamp(0.875rem, 1.25vw, 1.25rem)',
+              paddingLeft: 'clamp(1.5rem, 3vw, 2.5rem)',
+              paddingRight: 'clamp(1.5rem, 3vw, 2.5rem)',
+              fontWeight: '700',
+              letterSpacing: '0.05em',
+              display: 'flex',
+              alignItems: 'center',
+              gap: 'clamp(0.5rem, 1vw, 0.75rem)',
+            }}
           >
-            <img
-              src={swiggyLogo}
-              alt="Swiggy"
-              className="delivery-logo"
-              style={{
-                width: 'clamp(42px, 5.6vw, 63px)',
-                height: 'auto',
-                borderRadius: '24px',
-                transition: 'all 0.3s ease'
-              }}
-            />
-          </a>
-          <a
-            href="#"
-            className="delivery-logo-link"
-            aria-label="Order on Zomato"
-          >
-            <img
-              src={zomatoLogo}
-              alt="Zomato"
-              className="delivery-logo"
-              style={{
-                width: 'clamp(42px, 5.6vw, 63px)',
-                height: 'auto',
-                borderRadius: '24px',
-                transition: 'all 0.3s ease'
-              }}
-            />
+            <svg
+              width="clamp(18px, 2.5vw, 24px)"
+              height="clamp(18px, 2.5vw, 24px)"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              style={{ flexShrink: 0 }}
+            >
+              <path
+                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+                fill="currentColor"
+              />
+            </svg>
+            <span>Find your nearby Boom Pizza</span>
           </a>
         </div>
       </div>
@@ -321,28 +316,6 @@ const Hero: React.FC = () => {
 
         .hand-shake {
           animation: handShake 3s ease-in-out infinite;
-        }
-
-        /* Delivery logo hover effects */
-        .delivery-logo-link {
-          display: inline-block;
-          transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-
-        .delivery-logo-link:hover {
-          transform: scale(1.15) translateY(-3px);
-        }
-
-        .delivery-logo-link:active {
-          transform: scale(1.05);
-        }
-
-        .delivery-logo {
-          filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
-        }
-
-        .delivery-logo-link:hover .delivery-logo {
-          filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
         }
       `}</style>
     </section>
