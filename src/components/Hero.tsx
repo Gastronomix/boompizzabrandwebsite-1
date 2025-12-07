@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import SectionDivider from './SectionDivider'
 import heroImage from '../../assets/heroimage.png'
-import handImage from '../../assets/Untitled.png'
+import handImage from '../../assets/lefthand.png'
+import rightHandImage from '../../assets/righthand.png'
 import swiggyLogo from '../../assets/swiggy.png'
 import zomatoLogo from '../../assets/square_zomato_logo_new.png'
 
@@ -18,10 +18,11 @@ const Hero: React.FC = () => {
 
   return (
     <section className="relative bg-primary-red w-full overflow-hidden" style={{ minHeight: '85vh', paddingBottom: '100px' }}>
-      {/* Background "BOOM" text - Subtle watermark effect */}
+      {/* Background "NAMMAMI" text - Subtle watermark effect - 4 evenly spaced rows */}
+      {/* Row 1 - Top */}
       <div 
-        className="absolute inset-0 flex items-center justify-center pointer-events-none"
-        style={{ zIndex: 1 }}
+        className="absolute left-0 right-0 flex justify-center pointer-events-none"
+        style={{ zIndex: 1, top: '2%' }}
       >
         <h1 
           className="font-heading uppercase tracking-wide leading-tight"
@@ -30,12 +31,74 @@ const Hero: React.FC = () => {
             color: 'rgba(200, 20, 10, 0.31)',
             fontWeight: 'bold',
             letterSpacing: '0.1em',
-            userSelect: 'none'
+            userSelect: 'none',
+            whiteSpace: 'nowrap'
           }}
         >
-          NAMMAMIAAA..
+          NAAAAAAAAAAA..
         </h1>
       </div>
+      
+      {/* Row 2 - Upper middle */}
+      <div 
+        className="absolute left-0 right-0 flex justify-center pointer-events-none"
+        style={{ zIndex: 1, top: '28%' }}
+      >
+        <h1 
+          className="font-heading uppercase tracking-wide leading-tight"
+          style={{ 
+            fontSize: 'clamp(10rem, 20vw, 18rem)',
+            color: 'rgba(200, 20, 10, 0.31)',
+            fontWeight: 'bold',
+            letterSpacing: '0.1em',
+            userSelect: 'none',
+            whiteSpace: 'nowrap'
+          }}
+        >
+          NAMMAMIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA..
+        </h1>
+      </div>
+      
+      {/* Row 3 - Lower middle */}
+      <div 
+        className="absolute left-0 right-0 flex justify-center pointer-events-none"
+        style={{ zIndex: 1, top: '54%' }}
+      >
+        <h1 
+          className="font-heading uppercase tracking-wide leading-tight"
+          style={{ 
+            fontSize: 'clamp(10rem, 20vw, 18rem)',
+            color: 'rgba(200, 20, 10, 0.31)',
+            fontWeight: 'bold',
+            letterSpacing: '0.1em',
+            userSelect: 'none',
+            whiteSpace: 'nowrap'
+          }}
+        >
+          NAMMAMIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA..
+        </h1>
+      </div>
+      
+      {/* Row 4 - Bottom */}
+      <div 
+        className="absolute left-0 right-0 flex justify-center pointer-events-none"
+        style={{ zIndex: 1, top: '80%' }}
+      >
+        <h1 
+          className="font-heading uppercase tracking-wide leading-tight"
+          style={{ 
+            fontSize: 'clamp(10rem, 20vw, 18rem)',
+            color: 'rgba(200, 20, 10, 0.31)',
+            fontWeight: 'bold',
+            letterSpacing: '0.1em',
+            userSelect: 'none',
+            whiteSpace: 'nowrap'
+          }}
+        >
+          NAMMAMIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA..
+        </h1>
+      </div>
+      
 
       {/* Hand reaching from left side - Outside container to align with browser edge */}
       <div 
@@ -51,6 +114,28 @@ const Hero: React.FC = () => {
       >
         <img
           src={handImage}
+          alt="Hand reaching for pizza"
+          className="w-full h-full object-contain hand-shake"
+          style={{
+            filter: 'drop-shadow(0 5px 20px rgba(0, 0, 0, 0.3))'
+          }}
+        />
+      </div>
+
+      {/* Hand reaching from right side - Outside container to align with browser edge */}
+      <div 
+        className="absolute right-0 hand-container"
+        style={{
+          zIndex: 25,
+          top: '75%',
+          transform: 'translateY(-50%)',
+          width: 'clamp(325px, 40.625vw, 568.75px)',
+          height: 'auto',
+          right: '0'
+        }}
+      >
+        <img
+          src={rightHandImage}
           alt="Hand reaching for pizza"
           className="w-full h-full object-contain hand-shake"
           style={{
@@ -104,7 +189,7 @@ const Hero: React.FC = () => {
             textShadow: '0 4px 20px rgba(0, 0, 0, 0.3)'
           }}
         >
-          MIAAAAA..
+          MIAAAAA!
         </h1>
 
         {/* Delivery Platform Logos */}
@@ -146,15 +231,38 @@ const Hero: React.FC = () => {
         </div>
       </div>
 
-      {/* Animated Wavy Section Divider at bottom */}
+      {/* Animated Wavy Section Divider at bottom - smooth wave that moves as you scroll */}
       <div 
-        className="absolute bottom-0 left-0 right-0" 
+        className="absolute bottom-0 left-0 right-0 overflow-hidden" 
         style={{ 
           zIndex: 30,
-          transform: `translateY(${scrollY * 0.1}px)`
         }}
       >
-        <SectionDivider color="white" position="bottom" />
+        <svg
+          viewBox="0 0 2880 120"
+          preserveAspectRatio="none"
+          className="block h-24 md:h-40"
+          xmlns="http://www.w3.org/2000/svg"
+          style={{
+            transform: `translateX(${-scrollY * 1.2}px)`,
+            width: '400%',
+            minWidth: '4000px',
+          }}
+        >
+          <path
+            fill="#FFFFFF"
+            d="M0,50 
+               C120,90 240,10 360,50 
+               C480,90 600,10 720,50 
+               C840,90 960,10 1080,50 
+               C1200,90 1320,10 1440,50 
+               C1560,90 1680,10 1800,50 
+               C1920,90 2040,10 2160,50 
+               C2280,90 2400,10 2520,50 
+               C2640,90 2760,10 2880,50 
+               L2880,120 L0,120 Z"
+          />
+        </svg>
       </div>
 
       {/* CSS Animations */}
