@@ -100,7 +100,7 @@
   /* Inverted Button - For red backgrounds */
   .btn-inverted {
     @apply bg-white text-primary-red border-[3px] border-white;
-    border-radius: 50% 50% 60% 40% / 40% 60% 50% 50%;
+    border-radius: 15% 25% 50% 40% / 50% 80% 50% 80%;
   }
   
   .btn-inverted:hover {
