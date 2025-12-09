@@ -1,10 +1,16 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef } from 'react'
 
 // Import images from assets (JPEG only)
 import pizza01 from '../../assets/pizza-images-jpeg/03.jpg'
 import pizza02 from '../../assets/pizza-images-jpeg/07.jpg'
 import outlet01 from '../../assets/outlet-images/IMG_20250720_190905.jpg'
 import outlet02 from '../../assets/outlet-images/IMG_20250829_202339.jpg'
+
+// Import graphics
+import graphic2 from '../../assets/graphics/Graphic2.png'
+import graphic3 from '../../assets/graphics/Graphic3.png'
+import graphic4 from '../../assets/graphics/Graphic4.png'
+import graphic5 from '../../assets/graphics/Graphic5.png'
 
 interface CatalogueItem {
   image: string
@@ -48,7 +54,6 @@ const catalogueItems: CatalogueItem[] = [
 const Catalogue: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null)
   const scrollContainerRef = useRef<HTMLDivElement>(null)
-  const [scrollProgress, setScrollProgress] = useState(0)
 
   useEffect(() => {
     const section = sectionRef.current
@@ -77,7 +82,6 @@ const Catalogue: React.FC = () => {
           // Calculate progress through the section (0 to 1)
           const progress = Math.abs(sectionTop) / (sectionHeight - windowHeight)
           const clampedProgress = Math.max(0, Math.min(1, progress))
-          setScrollProgress(clampedProgress)
           
           // Set horizontal scroll based on vertical scroll progress
           scrollContainer.scrollLeft = clampedProgress * maxScrollLeft
@@ -98,7 +102,7 @@ const Catalogue: React.FC = () => {
       ref={sectionRef}
       className="relative"
       style={{ 
-        height: '200vh',
+        height: '350vh',
       }}
     >
       {/* Sticky container */}
@@ -157,9 +161,9 @@ const Catalogue: React.FC = () => {
                 paddingRight: 'clamp(24px, 4vw, 60px)',
               }}
             >
-              {/* Opening text block */}
+              {/* Opening text block with graphic */}
               <div 
-                className="flex-shrink-0 flex items-center"
+                className="flex-shrink-0 relative"
                 style={{ 
                   width: 'clamp(350px, 55vw, 700px)',
                   paddingRight: 'clamp(40px, 8vw, 120px)',
@@ -184,103 +188,162 @@ const Catalogue: React.FC = () => {
                   <span style={{ color: 'var(--color-primary-red)' }}>No corners cut.</span><br/>
                     Only crusts.
                 </h2>
+                
+                {/* Graphic3 positioned where the red circle was - to the right of the text */}
+                <div
+                  className="absolute"
+                  style={{
+                    top: 'calc(100% + -85px)',
+                    left: 'clamp(500px, 25vw, 320px)',
+                    transform: 'rotate(8deg)',
+                    opacity: 0.7,
+                    zIndex: 1,
+                    pointerEvents: 'none',
+                    transition: 'transform var(--duration-slow) var(--ease-organic), opacity var(--duration-normal)',
+                  }}
+                >
+                  <img
+                    src={graphic3}
+                    alt="Decorative graphic"
+                    className="block"
+                    style={{
+                      width: 'clamp(120px, 18vw, 200px)',
+                      height: 'auto',
+                      filter: 'drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15))',
+                    }}
+                  />
+                </div>
               </div>
 
               {/* Catalogue items with alternating layouts */}
               {catalogueItems.map((item, index) => (
-                <div 
-                  key={index}
-                  className="flex-shrink-0 flex flex-col items-center"
-                  style={{ 
-                    width: 'clamp(275px, 35vw, 475px)',
-                    transform: `translateY(${item.offsetY}) rotate(${item.rotate})`,
-                    transition: 'transform var(--duration-slow) var(--ease-organic)',
-                  }}
-                >
-                  {item.layout === 'image-top' ? (
-                    <>
-                      {/* Image on top */}
-                      <div 
-                        className="relative overflow-hidden"
-                        style={{
-                          borderRadius: 'var(--radius-lg)',
-                          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.18)',
-                        }}
-                      >
-                        <img
-                          src={item.image}
-                          alt={`Pizza ${index + 1}`}
-                          className="block object-cover"
+                <React.Fragment key={index}>
+                  <div 
+                    className="flex-shrink-0 flex flex-col items-center"
+                    style={{ 
+                      width: 'clamp(275px, 35vw, 475px)',
+                      transform: `translateY(${item.offsetY}) rotate(${item.rotate})`,
+                      transition: 'transform var(--duration-slow) var(--ease-organic)',
+                    }}
+                  >
+                    {item.layout === 'image-top' ? (
+                      <>
+                        {/* Image on top */}
+                        <div 
+                          className="relative overflow-hidden"
                           style={{
-                            width: 'clamp(250px, 31.25vw, 425px)',
-                            height: 'auto',
-                            maxHeight: 'clamp(225px, 27.5vw, 350px)',
-                            transition: 'transform var(--duration-normal) var(--ease-bounce)',
+                            borderRadius: 'var(--radius-lg)',
+                            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.18)',
                           }}
-                          onMouseEnter={(e) => {
-                            e.currentTarget.style.transform = 'scale(1.08)'
-                          }}
-                          onMouseLeave={(e) => {
-                            e.currentTarget.style.transform = 'scale(1)'
-                          }}
-                        />
-                      </div>
-                      {/* Text below */}
-                      <p 
-                        className="font-body text-center mt-6"
-                        style={{
-                          fontSize: 'clamp(1.25rem, 2.5vw, 1.6875rem)',
-                          color: 'var(--color-text-primary)',
-                          lineHeight: 'var(--leading-normal)',
-                          maxWidth: '90%',
-                        }}
-                      >
-                        {item.text}
-                      </p>
-                    </>
-                  ) : (
-                    <>
-                      {/* Text on top */}
-                      <p 
-                        className="font-body text-center mb-6"
-                        style={{
-                          fontSize: 'clamp(1.25rem, 2.5vw, 1.6875rem)',
-                          color: 'var(--color-text-primary)',
-                          lineHeight: 'var(--leading-normal)',
-                          maxWidth: '90%',
-                        }}
-                      >
-                        {item.text}
-                      </p>
-                      {/* Image below */}
-                      <div 
-                        className="relative overflow-hidden"
-                        style={{
-                          borderRadius: 'var(--radius-lg)',
-                          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.18)',
-                        }}
-                      >
-                        <img
-                          src={item.image}
-                          alt={`Pizza ${index + 1}`}
-                          className="block object-cover"
+                        >
+                          <img
+                            src={item.image}
+                            alt={`Pizza ${index + 1}`}
+                            className="block object-cover"
+                            style={{
+                              width: 'clamp(250px, 31.25vw, 425px)',
+                              height: 'auto',
+                              maxHeight: 'clamp(225px, 27.5vw, 350px)',
+                              transition: 'transform var(--duration-normal) var(--ease-bounce)',
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.transform = 'scale(1.08)'
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.transform = 'scale(1)'
+                            }}
+                          />
+                        </div>
+                        {/* Text below */}
+                        <p 
+                          className="font-body text-center mt-6"
                           style={{
-                            width: 'clamp(250px, 31.25vw, 425px)',
-                            height: 'auto',
-                            maxHeight: 'clamp(225px, 27.5vw, 350px)',
-                            transition: 'transform var(--duration-normal) var(--ease-bounce)',
+                            fontSize: 'clamp(1.25rem, 2.5vw, 1.6875rem)',
+                            color: 'var(--color-text-primary)',
+                            lineHeight: 'var(--leading-normal)',
+                            maxWidth: '90%',
                           }}
-                          onMouseEnter={(e) => {
-                            e.currentTarget.style.transform = 'scale(1.08)'
+                        >
+                          {item.text}
+                        </p>
+                      </>
+                    ) : (
+                      <>
+                        {/* Text on top */}
+                        <p 
+                          className="font-body text-center mb-6"
+                          style={{
+                            fontSize: 'clamp(1.25rem, 2.5vw, 1.6875rem)',
+                            color: 'var(--color-text-primary)',
+                            lineHeight: 'var(--leading-normal)',
+                            maxWidth: '90%',
                           }}
-                          onMouseLeave={(e) => {
-                            e.currentTarget.style.transform = 'scale(1)'
+                        >
+                          {item.text}
+                        </p>
+                        {/* Image below */}
+                        <div 
+                          className="relative overflow-hidden"
+                          style={{
+                            borderRadius: 'var(--radius-lg)',
+                            boxShadow: '0 8px 32px rgba(0, 0, 0, 0.18)',
                           }}
-                        />
-                      </div>
-                    </>
+                        >
+                          <img
+                            src={item.image}
+                            alt={`Pizza ${index + 1}`}
+                            className="block object-cover"
+                            style={{
+                              width: 'clamp(250px, 31.25vw, 425px)',
+                              height: 'auto',
+                              maxHeight: 'clamp(225px, 27.5vw, 350px)',
+                              transition: 'transform var(--duration-normal) var(--ease-bounce)',
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.transform = 'scale(1.08)'
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.transform = 'scale(1)'
+                            }}
+                          />
+                        </div>
+                      </>
+                    )}
+                  </div>
+                  
+                  {/* Decorative graphics between items */}
+                  {index < catalogueItems.length - 1 && (
+                    <div 
+                      className="flex-shrink-0 flex items-center justify-center"
+                      style={{
+                        width: 'clamp(120px, 15vw, 200px)',
+                        transform: `translateY(${index % 2 === 0 ? '30px' : '-20px'}) rotate(${index % 2 === 0 ? '5deg' : '-3deg'})`,
+                        opacity: 0.7,
+                        transition: 'transform var(--duration-slow) var(--ease-organic), opacity var(--duration-normal)',
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.transform = `translateY(${index % 2 === 0 ? '30px' : '-20px'}) rotate(${index % 2 === 0 ? '8deg' : '-6deg'}) scale(1.1)`
+                        e.currentTarget.style.opacity = '0.9'
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.transform = `translateY(${index % 2 === 0 ? '30px' : '-20px'}) rotate(${index % 2 === 0 ? '5deg' : '-3deg'}) scale(1)`
+                        e.currentTarget.style.opacity = '0.7'
+                      }}
+                    >
+                      <img
+                        src={[graphic4, graphic5, graphic2][index % 3]}
+                        alt="Decorative graphic"
+                        className="block"
+                        style={{
+                          width: '100%',
+                          height: 'auto',
+                          maxWidth: 'clamp(100px, 12vw, 180px)',
+                          filter: 'drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1))',
+                        }}
+                      />
+                    </div>
                   )}
-                </div>
+                </React.Fragment>
               ))}
 
               {/* End spacer */}
@@ -288,33 +351,6 @@ const Catalogue: React.FC = () => {
             </div>
           </div>
 
-          {/* Scroll progress indicator */}
-          <div className="flex justify-center items-center gap-3 mt-4 px-6">
-            <div 
-              className="h-1 rounded-full overflow-hidden"
-              style={{ 
-                width: 'clamp(120px, 20vw, 200px)',
-                backgroundColor: 'rgba(0, 0, 0, 0.1)',
-              }}
-            >
-              <div 
-                className="h-full rounded-full transition-all duration-100"
-                style={{ 
-                  width: `${scrollProgress * 100}%`,
-                  backgroundColor: 'var(--color-primary-red)',
-                }}
-              />
-            </div>
-            <span 
-              className="font-body"
-              style={{ 
-                fontSize: 'var(--text-xs)',
-                color: 'rgba(0, 0, 0, 0.4)',
-              }}
-            >
-              {Math.round(scrollProgress * 100)}%
-            </span>
-          </div>
         </div>
 
         {/* Bottom organic wavy edge - White wave overlapping from below */}
