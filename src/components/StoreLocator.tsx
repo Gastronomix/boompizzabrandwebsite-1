@@ -1,0 +1,581 @@
+import React, { useState, useEffect, useRef } from 'react'
+import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
+import { DivIcon } from 'leaflet'
+import 'leaflet/dist/leaflet.css'
+import { stores, Store } from '../data/stores'
+
+// Custom red marker creator with organic shape - using design system colors
+const createRedMarker = (number: number, isSelected: boolean = false): DivIcon => {
+  const size = isSelected ? 50 : 42
+  const numberText = String(number) // Ensure number is converted to string
+  
+  return new DivIcon({
+    html: `
+      <div style="
+        width: ${size}px;
+        height: ${size}px;
+        background: var(--color-primary-red, #E52413);
+        border: 4px solid var(--color-white, #FFFFFF);
+        border-radius: var(--radius-organic-1, 40% 60% 55% 45% / 55% 45% 60% 40%);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        color: var(--color-white, #FFFFFF);
+        font-size: ${size * 0.45}px;
+        font-family: var(--font-body, 'Lunchbox', sans-serif);
+        transform: scale(${isSelected ? 1.2 : 1}) rotate(${isSelected ? '5deg' : '0deg'});
+        transition: all var(--duration-normal, 0.3s) var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
+        cursor: pointer;
+        z-index: ${isSelected ? 1000 : 100};
+        position: relative;
+        line-height: 1;
+        text-align: center;
+      ">
+        ${numberText}
+      </div>
+    `,
+    className: 'custom-red-marker',
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size],
+    popupAnchor: [0, -size],
+  })
+}
+
+// Component to handle map view updates when store is selected
+const MapViewUpdater: React.FC<{ center: [number, number], zoom: number }> = ({ center, zoom }) => {
+  const map = useMap()
+  
+  useEffect(() => {
+    map.setView(center, zoom, { animate: true, duration: 0.5 })
+  }, [center, zoom, map])
+  
+  return null
+}
+
+const StoreLocator: React.FC = () => {
+  const [selectedStore, setSelectedStore] = useState<Store | null>(null)
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
+  const dropdownRef = useRef<HTMLDivElement>(null)
+  
+  // Calculate center point of all stores (Bangalore area)
+  const calculateCenter = React.useCallback((): [number, number] => {
+    if (stores.length === 0) return [12.9716, 77.5946] // Default Bangalore center
+    
+    const avgLat = stores.reduce((sum, store) => sum + store.lat, 0) / stores.length
+    const avgLng = stores.reduce((sum, store) => sum + store.lng, 0) / stores.length
+    return [avgLat, avgLng]
+  }, [])
+
+  const [mapCenter, setMapCenter] = useState<[number, number]>(() => {
+    if (stores.length === 0) return [12.9716, 77.5946]
+    const avgLat = stores.reduce((sum, store) => sum + store.lat, 0) / stores.length
+    const avgLng = stores.reduce((sum, store) => sum + store.lng, 0) / stores.length
+    return [avgLat, avgLng]
+  })
+  // Initial zoom set to show all main locations clearly
+  const [mapZoom, setMapZoom] = useState(11)
+
+  // Update map when store is selected
+  useEffect(() => {
+    if (selectedStore) {
+      setMapCenter([selectedStore.lat, selectedStore.lng])
+      setMapZoom(14) // Zoom in to show individual location
+    } else {
+      setMapCenter(calculateCenter())
+      setMapZoom(11) // Zoom out to show all main locations
+    }
+  }, [selectedStore, calculateCenter])
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => document.removeEventListener('mousedown', handleClickOutside)
+  }, [])
+
+  // Handle location selection
+  const handleSelectLocation = (store: Store) => {
+    setSelectedStore(store)
+    setIsDropdownOpen(false)
+  }
+
+  // Get display name for button (remove "Boom Pizza - " prefix)
+  const getLocationDisplayName = (name: string) => {
+    return name.replace('Boom Pizza - ', '')
+  }
+
+  return (
+    <section 
+      id="stores"
+      className="relative bg-white"
+      style={{
+        paddingTop: 'var(--section-padding-y, 80px)',
+        paddingBottom: 'var(--section-padding-y, 80px)',
+        minHeight: '80vh'
+      }}
+    >
+      <div className="mx-auto" style={{ maxWidth: 'var(--container-max, 1400px)', padding: '0 var(--container-padding, 24px)' }}>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          
+          {/* Left Side - Quote, Text, and Dropdown */}
+          <div 
+            className="flex flex-col order-2 lg:order-1"
+            style={{ gap: 'var(--space-8, 32px)' }}
+          >
+            {/* Main Heading */}
+            <div style={{ maxWidth: '500px' }}>
+              <h2 
+                className="font-body uppercase"
+                style={{
+                  fontSize: 'var(--text-h3, clamp(1.5rem, 4vw, 2.5rem))',
+                  color: 'var(--color-primary-red, #E52413)',
+                  fontWeight: 'bold',
+                  letterSpacing: 'var(--tracking-normal, 0)',
+                  lineHeight: 'var(--leading-tight, 1.1)',
+                  marginBottom: 'var(--space-3, 12px)',
+                  fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
+                }}
+              >
+                Bringing the wood-fired heat.
+              </h2>
+              <h2 
+                className="font-heading uppercase"
+                style={{
+                  fontSize: 'var(--text-h3, clamp(1.5rem, 4vw, 2.5rem))',
+                  color: 'var(--color-text-primary, #000000)',
+                  fontWeight: 'bold',
+                  letterSpacing: 'var(--tracking-wide, 0.05em)',
+                  lineHeight: 'var(--leading-tight, 1.1)',
+                  marginBottom: 'var(--space-6, 24px)',
+                }}
+              >
+                Closer than you think.
+              </h2>
+              
+              {/* Subtitle */}
+              <p 
+                className="font-body"
+                style={{
+                  fontSize: 'var(--text-lg, 1.25rem)',
+                  color: 'var(--color-text-primary, #000000)',
+                  lineHeight: 'var(--leading-normal, 1.5)',
+                  fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
+                }}
+              >
+                Find your nearest outlet and secure that perfectly blistered crust.
+              </p>
+            </div>
+
+            {/* Select Location Dropdown */}
+            <div 
+              ref={dropdownRef}
+              className="relative"
+              style={{ width: 'fit-content', minWidth: '280px' }}
+            >
+              {/* Dropdown Button */}
+              <button
+                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                className="flex items-center justify-between w-full cursor-pointer"
+                style={{
+                  background: selectedStore 
+                    ? 'var(--color-primary-red, #E52413)' 
+                    : 'var(--color-white, #FFFFFF)',
+                  color: selectedStore 
+                    ? 'var(--color-white, #FFFFFF)' 
+                    : 'var(--color-primary-red, #E52413)',
+                  border: '3px solid var(--color-primary-red, #E52413)',
+                  borderRadius: 'var(--radius-organic-1, 40% 60% 55% 45% / 55% 45% 60% 40%)',
+                  padding: 'var(--space-4, 16px) var(--space-6, 24px)',
+                  fontFamily: 'var(--font-body)',
+                  fontSize: 'var(--text-base, 1rem)',
+                  fontWeight: 'bold',
+                  transition: 'all var(--duration-normal, 0.3s) var(--ease-bounce)',
+                  minWidth: '280px',
+                }}
+              >
+                <span>
+                  {selectedStore 
+                    ? getLocationDisplayName(selectedStore.name) 
+                    : 'Select Location'}
+                </span>
+                <svg 
+                  width="20" 
+                  height="20" 
+                  viewBox="0 0 24 24" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  strokeWidth="3"
+                  strokeLinecap="round" 
+                  strokeLinejoin="round"
+                  style={{
+                    transform: isDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                    transition: 'transform var(--duration-normal, 0.3s) var(--ease-bounce)',
+                    marginLeft: 'var(--space-4, 16px)',
+                  }}
+                >
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+
+              {/* Dropdown Menu */}
+              {isDropdownOpen && (
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: 'calc(100% + 8px)',
+                    left: 0,
+                    right: 0,
+                    background: 'var(--color-white, #FFFFFF)',
+                    border: '2px solid var(--color-primary-red, #E52413)',
+                    borderRadius: 'var(--radius-lg, 32px)',
+                    boxShadow: 'var(--shadow-lg, 0 8px 32px rgba(229, 36, 19, 0.16))',
+                    overflow: 'hidden',
+                    zIndex: 'var(--z-dropdown, 100)',
+                    animation: 'dropdownFadeIn 0.2s ease-out',
+                  }}
+                >
+                  {stores.map((store, index) => (
+                    <button
+                      key={store.id}
+                      onClick={() => handleSelectLocation(store)}
+                      className="w-full text-left cursor-pointer"
+                      style={{
+                        padding: 'var(--space-4, 16px) var(--space-6, 24px)',
+                        fontFamily: 'var(--font-body)',
+                        fontSize: 'var(--text-base, 1rem)',
+                        color: selectedStore?.id === store.id 
+                          ? 'var(--color-white, #FFFFFF)' 
+                          : 'var(--color-text-primary, #000000)',
+                        background: selectedStore?.id === store.id 
+                          ? 'var(--color-primary-red, #E52413)' 
+                          : 'transparent',
+                        border: 'none',
+                        borderBottom: index < stores.length - 1 
+                          ? '1px solid rgba(229, 36, 19, 0.15)' 
+                          : 'none',
+                        transition: 'all var(--duration-fast, 150ms) var(--ease-default)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 'var(--space-3, 12px)',
+                      }}
+                      onMouseEnter={(e) => {
+                        if (selectedStore?.id !== store.id) {
+                          e.currentTarget.style.background = 'var(--color-hover-bg, rgba(229, 36, 19, 0.1))'
+                        }
+                      }}
+                      onMouseLeave={(e) => {
+                        if (selectedStore?.id !== store.id) {
+                          e.currentTarget.style.background = 'transparent'
+                        }
+                      }}
+                    >
+                      <span
+                        style={{
+                          width: '28px',
+                          height: '28px',
+                          background: selectedStore?.id === store.id 
+                            ? 'var(--color-white, #FFFFFF)' 
+                            : 'var(--color-primary-red, #E52413)',
+                          color: selectedStore?.id === store.id 
+                            ? 'var(--color-primary-red, #E52413)' 
+                            : 'var(--color-white, #FFFFFF)',
+                          borderRadius: 'var(--radius-organic-1)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontWeight: 'bold',
+                          fontSize: '14px',
+                          flexShrink: 0,
+                        }}
+                      >
+                        {index + 1}
+                      </span>
+                      <span>{getLocationDisplayName(store.name)}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Selected Location Info */}
+            {selectedStore && (
+              <div
+                style={{
+                  padding: 'var(--space-4, 16px)',
+                  background: 'var(--color-hover-bg, rgba(229, 36, 19, 0.1))',
+                  borderRadius: 'var(--radius-md, 20px)',
+                  borderLeft: '4px solid var(--color-primary-red, #E52413)',
+                  animation: 'fadeIn 0.3s ease-out',
+                }}
+              >
+                <p 
+                  className="font-body"
+                  style={{
+                    fontSize: 'var(--text-base, 1rem)',
+                    color: 'var(--color-text-primary, #000000)',
+                    marginBottom: 'var(--space-2, 8px)',
+                  }}
+                >
+                  {selectedStore.city}
+                </p>
+                {selectedStore.hours && (
+                  <p 
+                    className="font-body"
+                    style={{
+                      fontSize: 'var(--text-sm, 0.875rem)',
+                      color: 'rgba(0, 0, 0, 0.6)',
+                    }}
+                  >
+                    {selectedStore.hours}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Right Side - Map */}
+          <div 
+            className="relative order-1 lg:order-2" 
+            style={{ 
+              height: '550px', 
+              borderRadius: 'var(--radius-lg, 32px)', 
+              overflow: 'hidden',
+              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+              zIndex: 1,
+              position: 'relative',
+            }}
+          >
+            <MapContainer
+              center={mapCenter}
+              zoom={mapZoom}
+              style={{ height: '100%', width: '100%' }}
+              scrollWheelZoom={true}
+              attributionControl={false}
+            >
+              <MapViewUpdater center={mapCenter} zoom={mapZoom} />
+              
+              <TileLayer
+                url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+              />
+              
+              {stores.map((store, index) => (
+                <Marker
+                  key={store.id}
+                  position={[store.lat, store.lng]}
+                  icon={createRedMarker(index + 1, selectedStore?.id === store.id)}
+                  eventHandlers={{
+                    click: () => setSelectedStore(selectedStore?.id === store.id ? null : store),
+                  }}
+                >
+                  <Popup>
+                    <div style={{ padding: '8px', minWidth: '180px' }}>
+                      <h3 
+                        style={{ 
+                          fontWeight: 'bold', 
+                          marginBottom: '8px',
+                          color: 'var(--color-primary-red, #E52413)',
+                          fontSize: 'var(--text-lg, 1.1rem)',
+                          fontFamily: 'var(--font-heading)',
+                          textTransform: 'uppercase',
+                        }}
+                      >
+                        {getLocationDisplayName(store.name)}
+                      </h3>
+                      <p style={{ 
+                        marginBottom: '4px', 
+                        color: 'var(--color-text-primary, #000000)',
+                        fontFamily: 'var(--font-body)',
+                      }}>
+                        {store.city}
+                      </p>
+                      {store.hours && (
+                        <p style={{ 
+                          marginBottom: '4px', 
+                          color: 'rgba(0, 0, 0, 0.6)', 
+                          fontSize: 'var(--text-sm, 0.9rem)',
+                          fontFamily: 'var(--font-body)',
+                        }}>
+                          {store.hours}
+                        </p>
+                      )}
+                    </div>
+                  </Popup>
+                </Marker>
+              ))}
+            </MapContainer>
+          </div>
+        </div>
+      </div>
+
+      {/* Custom styles for Leaflet map and animations */}
+      <style>{`
+        @keyframes dropdownFadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(-10px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+
+        /* Map container styling - ensure it stays below navbar */
+        .leaflet-container {
+          background: #FFFFFF;
+          font-family: var(--font-body);
+          position: relative;
+          z-index: 1;
+        }
+        
+        /* Ensure all Leaflet panes stay below navbar (z-sticky = 200) */
+        .leaflet-pane {
+          z-index: 1 !important;
+        }
+        
+        .leaflet-map-pane {
+          z-index: 1 !important;
+        }
+        
+        .leaflet-tile-pane {
+          z-index: 1 !important;
+        }
+        
+        .leaflet-overlay-pane {
+          z-index: 2 !important;
+        }
+        
+        .leaflet-marker-pane {
+          z-index: 3 !important;
+        }
+        
+        .leaflet-tooltip-pane {
+          z-index: 4 !important;
+        }
+        
+        .leaflet-popup-pane {
+          z-index: 5 !important;
+        }
+        
+        .leaflet-control {
+          z-index: 10 !important;
+        }
+        
+        /* Minimalistic tile styling - reduce visual noise */
+        .leaflet-tile-container img {
+          filter: grayscale(20%) contrast(0.95) brightness(1.05);
+        }
+        
+        /* Remove default controls styling for minimal look */
+        .leaflet-control-zoom {
+          border: 2px solid var(--color-primary-red) !important;
+          border-radius: var(--radius-md) !important;
+          box-shadow: var(--shadow-md) !important;
+          background: var(--color-white) !important;
+        }
+        
+        .leaflet-control-zoom a {
+          background: var(--color-white) !important;
+          color: var(--color-primary-red) !important;
+          border: none !important;
+          font-weight: bold !important;
+          font-size: 18px !important;
+          line-height: 30px !important;
+          width: 34px !important;
+          height: 34px !important;
+          transition: all var(--duration-fast) var(--ease-default) !important;
+        }
+        
+        .leaflet-control-zoom a:hover {
+          background: var(--color-primary-red) !important;
+          color: var(--color-white) !important;
+        }
+        
+        .leaflet-control-zoom-in {
+          border-bottom: 2px solid var(--color-primary-red) !important;
+        }
+        
+        /* Popup styling with brand colors */
+        .leaflet-popup-content-wrapper {
+          border-radius: var(--radius-lg) !important;
+          box-shadow: var(--shadow-lg) !important;
+          background: var(--color-white) !important;
+          border: 2px solid var(--color-primary-red) !important;
+          padding: 0 !important;
+        }
+        
+        .leaflet-popup-content {
+          margin: 0 !important;
+          padding: 16px !important;
+          font-family: var(--font-body) !important;
+          color: var(--color-text-primary) !important;
+        }
+        
+        .leaflet-popup-tip {
+          background: var(--color-white) !important;
+          border: 2px solid var(--color-primary-red) !important;
+          border-top: none !important;
+          border-right: none !important;
+        }
+        
+        .leaflet-popup-close-button {
+          color: var(--color-primary-red) !important;
+          font-size: 24px !important;
+          font-weight: bold !important;
+          padding: 8px 12px !important;
+          transition: all var(--duration-fast) var(--ease-default) !important;
+        }
+        
+        .leaflet-popup-close-button:hover {
+          color: var(--color-white) !important;
+          background: var(--color-primary-red) !important;
+          border-radius: var(--radius-sm) !important;
+        }
+        
+        /* Custom marker styling */
+        .custom-red-marker {
+          background: transparent !important;
+          border: none !important;
+        }
+        
+        /* Remove default marker shadow */
+        .leaflet-marker-shadow {
+          display: none !important;
+        }
+        
+        /* Minimize map features - hide unnecessary elements */
+        .leaflet-control-container {
+          font-family: var(--font-body) !important;
+        }
+        
+        /* Style for selected marker highlight */
+        .leaflet-marker-icon {
+          transition: transform var(--duration-normal) var(--ease-bounce) !important;
+        }
+        
+        /* Reduce visual clutter on map tiles */
+        .leaflet-tile-pane {
+          opacity: 0.95;
+        }
+      `}</style>
+    </section>
+  )
+}
+
+export default StoreLocator

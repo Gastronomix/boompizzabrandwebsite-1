@@ -83,7 +83,6 @@
   
   .btn-primary:hover {
     @apply bg-transparent text-primary-red border-primary-red;
-    box-shadow: 0 0 20px rgba(229, 36, 19, 0.3), inset 0 0 0 0 transparent;
   }
   
   /* Secondary Button - Outline, fills on hover */
@@ -94,7 +93,6 @@
   
   .btn-secondary:hover {
     @apply bg-primary-red text-white;
-    box-shadow: 0 0 20px rgba(229, 36, 19, 0.3);
   }
   
   /* Inverted Button - For red backgrounds */
@@ -105,7 +103,6 @@
   
   .btn-inverted:hover {
     @apply bg-transparent text-white border-white;
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
   }
   
   /* Organic Card */
