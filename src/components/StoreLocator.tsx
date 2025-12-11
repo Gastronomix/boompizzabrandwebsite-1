@@ -308,34 +308,143 @@ const StoreLocator: React.FC = () => {
             {selectedStore && (
               <div
                 style={{
-                  padding: 'var(--space-4, 16px)',
+                  padding: 'var(--space-6, 24px)',
                   background: 'var(--color-hover-bg, rgba(229, 36, 19, 0.1))',
                   borderRadius: 'var(--radius-md, 20px)',
                   borderLeft: '4px solid var(--color-primary-red, #E52413)',
                   animation: 'fadeIn 0.3s ease-out',
+                  marginTop: 'var(--space-4, 16px)',
                 }}
               >
-                <p 
-                  className="font-body"
+                <h3 
+                  className="font-heading uppercase"
                   style={{
-                    fontSize: 'var(--text-base, 1rem)',
-                    color: 'var(--color-text-primary, #000000)',
-                    marginBottom: 'var(--space-2, 8px)',
+                    fontSize: 'var(--text-lg, 1.25rem)',
+                    color: 'var(--color-primary-red, #E52413)',
+                    fontWeight: 'bold',
+                    marginBottom: 'var(--space-4, 16px)',
+                    letterSpacing: 'var(--tracking-wide, 0.05em)',
                   }}
                 >
-                  {selectedStore.city}
-                </p>
-                {selectedStore.hours && (
-                  <p 
-                    className="font-body"
-                    style={{
-                      fontSize: 'var(--text-sm, 0.875rem)',
-                      color: 'rgba(0, 0, 0, 0.6)',
-                    }}
-                  >
-                    {selectedStore.hours}
-                  </p>
+                  {selectedStore.name}
+                </h3>
+                
+                {selectedStore.address && (
+                  <div style={{ marginBottom: 'var(--space-4, 16px)' }}>
+                    <p 
+                      className="font-body"
+                      style={{
+                        fontSize: 'var(--text-sm, 0.875rem)',
+                        color: 'rgba(0, 0, 0, 0.7)',
+                        fontWeight: 'bold',
+                        marginBottom: 'var(--space-1, 4px)',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.5px',
+                      }}
+                    >
+                      Address
+                    </p>
+                    <p 
+                      className="font-body"
+                      style={{
+                        fontSize: 'var(--text-base, 1rem)',
+                        color: 'var(--color-text-primary, #000000)',
+                        lineHeight: 'var(--leading-normal, 1.5)',
+                      }}
+                    >
+                      {selectedStore.address}
+                    </p>
+                  </div>
                 )}
+
+                <div style={{ 
+                  display: 'grid', 
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                  gap: 'var(--space-4, 16px)',
+                  marginBottom: 'var(--space-4, 16px)',
+                }}>
+                  {selectedStore.phone && (
+                    <div>
+                      <p 
+                        className="font-body"
+                        style={{
+                          fontSize: 'var(--text-sm, 0.875rem)',
+                          color: 'rgba(0, 0, 0, 0.7)',
+                          fontWeight: 'bold',
+                          marginBottom: 'var(--space-1, 4px)',
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.5px',
+                        }}
+                      >
+                        Phone
+                      </p>
+                      <p 
+                        className="font-body"
+                        style={{
+                          fontSize: 'var(--text-base, 1rem)',
+                          color: 'var(--color-text-primary, #000000)',
+                        }}
+                      >
+                        {selectedStore.phone}
+                      </p>
+                    </div>
+                  )}
+
+                  {selectedStore.hours && (
+                    <div>
+                      <p 
+                        className="font-body"
+                        style={{
+                          fontSize: 'var(--text-sm, 0.875rem)',
+                          color: 'rgba(0, 0, 0, 0.7)',
+                          fontWeight: 'bold',
+                          marginBottom: 'var(--space-1, 4px)',
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.5px',
+                        }}
+                      >
+                        Hours
+                      </p>
+                      <p 
+                        className="font-body"
+                        style={{
+                          fontSize: 'var(--text-base, 1rem)',
+                          color: 'var(--color-text-primary, #000000)',
+                        }}
+                      >
+                        {selectedStore.hours}
+                      </p>
+                    </div>
+                  )}
+
+                  {selectedStore.averagePricePerPerson && (
+                    <div>
+                      <p 
+                        className="font-body"
+                        style={{
+                          fontSize: 'var(--text-sm, 0.875rem)',
+                          color: 'rgba(0, 0, 0, 0.7)',
+                          fontWeight: 'bold',
+                          marginBottom: 'var(--space-1, 4px)',
+                          textTransform: 'uppercase',
+                          letterSpacing: '0.5px',
+                        }}
+                      >
+                        Average Price
+                      </p>
+                      <p 
+                        className="font-body"
+                        style={{
+                          fontSize: 'var(--text-base, 1rem)',
+                          color: 'var(--color-primary-red, #E52413)',
+                          fontWeight: 'bold',
+                        }}
+                      >
+                        {selectedStore.averagePricePerPerson} per person
+                      </p>
+                    </div>
+                  )}
+                </div>
               </div>
             )}
           </div>
