@@ -22,9 +22,10 @@ const Card: React.FC<CardProps> = ({
     <div
       className={cn(
         featured ? 'card-featured' : 'card-organic',
-        'transform transition-all duration-normal hover:scale-[1.02]',
+        'transform transition-transform duration-normal hover:scale-[1.02]',
         className
       )}
+      style={{ willChange: 'transform', transform: 'translateZ(0)' }}
     >
       {image && (
         <div className="rounded-image overflow-hidden mb-4 aspect-[4/3]">
@@ -32,6 +33,9 @@ const Card: React.FC<CardProps> = ({
             src={image}
             alt={title}
             className="w-full h-full object-cover"
+            loading="lazy"
+            decoding="async"
+            style={{ transform: 'translateZ(0)' }}
           />
         </div>
       )}

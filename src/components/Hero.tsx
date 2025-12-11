@@ -7,8 +7,14 @@ const Hero: React.FC = () => {
   const [scrollY, setScrollY] = useState(0)
 
   useEffect(() => {
+    let ticking = false
     const handleScroll = () => {
-      setScrollY(window.scrollY)
+      if (ticking) return
+      ticking = true
+      requestAnimationFrame(() => {
+        setScrollY(window.scrollY)
+        ticking = false
+      })
     }
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
@@ -114,8 +120,11 @@ const Hero: React.FC = () => {
           src={handImage}
           alt="Hand reaching for pizza"
           className="w-full h-full object-contain hand-shake"
+          loading="lazy"
+          decoding="async"
           style={{
-            filter: 'drop-shadow(0 5px 20px rgba(0, 0, 0, 0.3))'
+            filter: 'drop-shadow(0 5px 20px rgba(0, 0, 0, 0.3))',
+            transform: 'translateZ(0)',
           }}
         />
       </div>
@@ -136,8 +145,11 @@ const Hero: React.FC = () => {
           src={rightHandImage}
           alt="Hand reaching for pizza"
           className="w-full h-full object-contain hand-shake"
+          loading="lazy"
+          decoding="async"
           style={{
-            filter: 'drop-shadow(0 5px 20px rgba(0, 0, 0, 0.3))'
+            filter: 'drop-shadow(0 5px 20px rgba(0, 0, 0, 0.3))',
+            transform: 'translateZ(0)',
           }}
         />
       </div>
@@ -172,8 +184,11 @@ const Hero: React.FC = () => {
             src={heroImage}
             alt="Boom Pizza"
             className="w-full h-full object-contain pizza-rotate"
+            loading="eager"
+            decoding="async"
             style={{
-              filter: 'drop-shadow(0 10px 40px rgba(0, 0, 0, 0.4))'
+              filter: 'drop-shadow(0 10px 40px rgba(0, 0, 0, 0.4))',
+              transform: 'translateZ(0)',
             }}
           />
         </div>
@@ -239,9 +254,10 @@ const Hero: React.FC = () => {
           className="block h-24 md:h-40"
           xmlns="http://www.w3.org/2000/svg"
           style={{
-            transform: `translateX(${-scrollY * 1.2}px)`,
+            transform: `translate3d(${-scrollY * 1.2}px, 0, 0)`,
             width: '400%',
             minWidth: '4000px',
+            willChange: 'transform',
           }}
         >
           <path
@@ -264,15 +280,17 @@ const Hero: React.FC = () => {
       <style>{`
         @keyframes pizzaRotate {
           from {
-            transform: rotate(0deg);
+            transform: translateZ(0) rotate(0deg);
           }
           to {
-            transform: rotate(360deg);
+            transform: translateZ(0) rotate(360deg);
           }
         }
 
         .pizza-rotate {
           animation: pizzaRotate 20s linear infinite;
+          will-change: transform;
+          backface-visibility: hidden;
         }
 
         /* Pause animation on hover for better UX */
@@ -283,39 +301,45 @@ const Hero: React.FC = () => {
         /* Hand shake/hover animation - Subtle but noticeable */
         @keyframes handShake {
           0%, 100% {
-            transform: translateY(-50%) translateX(0) rotate(0deg);
+            transform: translate3d(0, -50%, 0) rotate(0deg);
           }
           10% {
-            transform: translateY(-50%) translateX(-1.5px) rotate(-0.8deg);
+            transform: translate3d(-1.5px, -50%, 0) rotate(-0.8deg);
           }
           20% {
-            transform: translateY(-50%) translateX(1.5px) rotate(0.8deg);
+            transform: translate3d(1.5px, -50%, 0) rotate(0.8deg);
           }
           30% {
-            transform: translateY(-50%) translateX(-1px) rotate(-0.5deg);
+            transform: translate3d(-1px, -50%, 0) rotate(-0.5deg);
           }
           40% {
-            transform: translateY(-50%) translateX(1px) rotate(0.5deg);
+            transform: translate3d(1px, -50%, 0) rotate(0.5deg);
           }
           50% {
-            transform: translateY(-50%) translateX(-0.5px) rotate(-0.3deg);
+            transform: translate3d(-0.5px, -50%, 0) rotate(-0.3deg);
           }
           60% {
-            transform: translateY(-50%) translateX(0.5px) rotate(0.3deg);
+            transform: translate3d(0.5px, -50%, 0) rotate(0.3deg);
           }
           70% {
-            transform: translateY(-50%) translateX(-1px) rotate(-0.5deg);
+            transform: translate3d(-1px, -50%, 0) rotate(-0.5deg);
           }
           80% {
-            transform: translateY(-50%) translateX(1px) rotate(0.5deg);
+            transform: translate3d(1px, -50%, 0) rotate(0.5deg);
           }
           90% {
-            transform: translateY(-50%) translateX(-0.5px) rotate(-0.3deg);
+            transform: translate3d(-0.5px, -50%, 0) rotate(-0.3deg);
           }
         }
 
         .hand-shake {
           animation: handShake 3s ease-in-out infinite;
+          will-change: transform;
+          backface-visibility: hidden;
+        }
+
+        .hand-container {
+          transform: translateZ(0);
         }
       `}</style>
     </section>

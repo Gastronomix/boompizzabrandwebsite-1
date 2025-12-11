@@ -25,8 +25,10 @@ const createRedMarker = (number: number, isSelected: boolean = false): DivIcon =
         color: var(--color-white, #FFFFFF);
         font-size: ${size * 0.45}px;
         font-family: var(--font-body, 'Lunchbox', sans-serif);
-        transform: scale(${isSelected ? 1.2 : 1}) rotate(${isSelected ? '5deg' : '0deg'});
-        transition: all var(--duration-normal, 0.3s) var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
+        transform: translate3d(0, 0, 0) scale(${isSelected ? 1.2 : 1}) rotate(${isSelected ? '5deg' : '0deg'});
+        transition: transform var(--duration-normal, 0.3s) var(--ease-bounce, cubic-bezier(0.34, 1.56, 0.64, 1));
+        will-change: transform;
+        backface-visibility: hidden;
         cursor: pointer;
         z-index: ${isSelected ? 1000 : 100};
         position: relative;
@@ -215,8 +217,9 @@ const StoreLocator: React.FC = () => {
                   strokeLinecap="round" 
                   strokeLinejoin="round"
                   style={{
-                    transform: isDropdownOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                    transform: isDropdownOpen ? 'translate3d(0, 0, 0) rotate(180deg)' : 'translate3d(0, 0, 0) rotate(0deg)',
                     transition: 'transform var(--duration-normal, 0.3s) var(--ease-bounce)',
+                    willChange: 'transform',
                     marginLeft: 'var(--space-4, 16px)',
                   }}
                 >
@@ -528,11 +531,11 @@ const StoreLocator: React.FC = () => {
         @keyframes dropdownFadeIn {
           from {
             opacity: 0;
-            transform: translateY(-10px);
+            transform: translate3d(0, -10px, 0);
           }
           to {
             opacity: 1;
-            transform: translateY(0);
+            transform: translate3d(0, 0, 0);
           }
         }
 
@@ -676,6 +679,8 @@ const StoreLocator: React.FC = () => {
         /* Style for selected marker highlight */
         .leaflet-marker-icon {
           transition: transform var(--duration-normal) var(--ease-bounce) !important;
+          will-change: transform;
+          backface-visibility: hidden;
         }
         
         /* Reduce visual clutter on map tiles */

@@ -122,6 +122,7 @@ const BrandDevelopment: React.FC = () => {
               style={{
                 borderRadius: 'var(--radius-2xl)',
                 boxShadow: '0 8px 32px rgba(229, 36, 19, 0.18)',
+                willChange: 'transform',
               }}
             >
               <video
@@ -129,12 +130,14 @@ const BrandDevelopment: React.FC = () => {
                 muted
                 loop
                 playsInline
+                preload="metadata"
                 className="w-full h-auto"
                 style={{
                   display: 'block',
                   borderRadius: 'var(--radius-2xl)',
                   aspectRatio: '16 / 9',
                   objectFit: 'cover',
+                  transform: 'translateZ(0)',
                 }}
               >
                 <source src={ovenVideo} type="video/mp4" />

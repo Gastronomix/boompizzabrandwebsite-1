@@ -3,6 +3,7 @@ import Hero from './components/Hero'
 import BrandDevelopment from './components/BrandDevelopment'
 import Catalogue from './components/Catalogue'
 import StoreLocator from './components/StoreLocator'
+import InstagramFeed from './components/InstagramFeed'
 import Footer from './components/Footer'
 
 function App() {
@@ -13,8 +14,7 @@ function App() {
       <BrandDevelopment />
       <Catalogue />
       <StoreLocator />
-      {/* Dead space - empty white space between StoreLocator and Footer */}
-      <div className="bg-white h-32 md:h-48 lg:h-64" />
+      <InstagramFeed />
       <Footer />
     </div>
   )

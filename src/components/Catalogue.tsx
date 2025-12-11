@@ -192,24 +192,28 @@ const Catalogue: React.FC = () => {
                 {/* Graphic3 positioned where the red circle was - to the right of the text */}
                 <div
                   className="absolute"
-                  style={{
-                    top: 'calc(100% + -85px)',
-                    left: 'clamp(500px, 25vw, 320px)',
-                    transform: 'rotate(8deg)',
-                    opacity: 0.7,
-                    zIndex: 1,
-                    pointerEvents: 'none',
-                    transition: 'transform var(--duration-slow) var(--ease-organic), opacity var(--duration-normal)',
-                  }}
+                    style={{
+                      top: 'calc(100% + -85px)',
+                      left: 'clamp(500px, 25vw, 320px)',
+                      transform: 'translateZ(0) rotate(8deg)',
+                      opacity: 0.7,
+                      zIndex: 1,
+                      pointerEvents: 'none',
+                      transition: 'transform var(--duration-slow) var(--ease-organic), opacity var(--duration-normal)',
+                      willChange: 'transform',
+                    }}
                 >
                   <img
                     src={graphic3}
                     alt="Decorative graphic"
                     className="block"
+                    loading="lazy"
+                    decoding="async"
                     style={{
                       width: 'clamp(120px, 18vw, 200px)',
                       height: 'auto',
                       filter: 'drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15))',
+                      transform: 'translateZ(0)',
                     }}
                   />
                 </div>
@@ -222,8 +226,9 @@ const Catalogue: React.FC = () => {
                     className="flex-shrink-0 flex flex-col items-center"
                     style={{ 
                       width: 'clamp(275px, 35vw, 475px)',
-                      transform: `translateY(${item.offsetY}) rotate(${item.rotate})`,
+                      transform: `translate3d(0, ${item.offsetY}, 0) rotate(${item.rotate})`,
                       transition: 'transform var(--duration-slow) var(--ease-organic)',
+                      willChange: 'transform',
                     }}
                   >
                     {item.layout === 'image-top' ? (
@@ -240,17 +245,21 @@ const Catalogue: React.FC = () => {
                             src={item.image}
                             alt={`Pizza ${index + 1}`}
                             className="block object-cover"
+                            loading={index < 2 ? 'eager' : 'lazy'}
+                            decoding="async"
                             style={{
                               width: 'clamp(250px, 31.25vw, 425px)',
                               height: 'auto',
                               maxHeight: 'clamp(225px, 27.5vw, 350px)',
                               transition: 'transform var(--duration-normal) var(--ease-bounce)',
+                              transform: 'translateZ(0)',
+                              willChange: 'transform',
                             }}
                             onMouseEnter={(e) => {
-                              e.currentTarget.style.transform = 'scale(1.08)'
+                              e.currentTarget.style.transform = 'translateZ(0) scale(1.08)'
                             }}
                             onMouseLeave={(e) => {
-                              e.currentTarget.style.transform = 'scale(1)'
+                              e.currentTarget.style.transform = 'translateZ(0) scale(1)'
                             }}
                           />
                         </div>
@@ -293,17 +302,21 @@ const Catalogue: React.FC = () => {
                             src={item.image}
                             alt={`Pizza ${index + 1}`}
                             className="block object-cover"
+                            loading={index < 2 ? 'eager' : 'lazy'}
+                            decoding="async"
                             style={{
                               width: 'clamp(250px, 31.25vw, 425px)',
                               height: 'auto',
                               maxHeight: 'clamp(225px, 27.5vw, 350px)',
                               transition: 'transform var(--duration-normal) var(--ease-bounce)',
+                              transform: 'translateZ(0)',
+                              willChange: 'transform',
                             }}
                             onMouseEnter={(e) => {
-                              e.currentTarget.style.transform = 'scale(1.08)'
+                              e.currentTarget.style.transform = 'translateZ(0) scale(1.08)'
                             }}
                             onMouseLeave={(e) => {
-                              e.currentTarget.style.transform = 'scale(1)'
+                              e.currentTarget.style.transform = 'translateZ(0) scale(1)'
                             }}
                           />
                         </div>
@@ -317,16 +330,17 @@ const Catalogue: React.FC = () => {
                       className="flex-shrink-0 flex items-center justify-center"
                       style={{
                         width: 'clamp(120px, 15vw, 200px)',
-                        transform: `translateY(${index % 2 === 0 ? '30px' : '-20px'}) rotate(${index % 2 === 0 ? '5deg' : '-3deg'})`,
+                        transform: `translate3d(0, ${index % 2 === 0 ? '30px' : '-20px'}, 0) rotate(${index % 2 === 0 ? '5deg' : '-3deg'})`,
                         opacity: 0.7,
                         transition: 'transform var(--duration-slow) var(--ease-organic), opacity var(--duration-normal)',
+                        willChange: 'transform',
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.transform = `translateY(${index % 2 === 0 ? '30px' : '-20px'}) rotate(${index % 2 === 0 ? '8deg' : '-6deg'}) scale(1.1)`
+                        e.currentTarget.style.transform = `translate3d(0, ${index % 2 === 0 ? '30px' : '-20px'}, 0) rotate(${index % 2 === 0 ? '8deg' : '-6deg'}) scale(1.1)`
                         e.currentTarget.style.opacity = '0.9'
                       }}
                       onMouseLeave={(e) => {
-                        e.currentTarget.style.transform = `translateY(${index % 2 === 0 ? '30px' : '-20px'}) rotate(${index % 2 === 0 ? '5deg' : '-3deg'}) scale(1)`
+                        e.currentTarget.style.transform = `translate3d(0, ${index % 2 === 0 ? '30px' : '-20px'}, 0) rotate(${index % 2 === 0 ? '5deg' : '-3deg'}) scale(1)`
                         e.currentTarget.style.opacity = '0.7'
                       }}
                     >
@@ -334,11 +348,14 @@ const Catalogue: React.FC = () => {
                         src={[graphic4, graphic5, graphic2][index % 3]}
                         alt="Decorative graphic"
                         className="block"
+                        loading="lazy"
+                        decoding="async"
                         style={{
                           width: '100%',
                           height: 'auto',
                           maxWidth: 'clamp(100px, 12vw, 180px)',
                           filter: 'drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1))',
+                          transform: 'translateZ(0)',
                         }}
                       />
                     </div>

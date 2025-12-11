@@ -56,12 +56,14 @@ const DecorativeGraphics: React.FC<DecorativeGraphicsProps> = ({
           src={graphic.src}
           alt={graphic.isMushroom ? "Decorative mushrooms" : "Decorative pizza dip"}
           className="absolute"
+          loading="lazy"
+          decoding="async"
           style={{
             top: `${graphic.top}%`,
             left: `${graphic.left}%`,
             width: `${graphic.size}px`,
             height: 'auto',
-            transform: `rotate(${graphic.rotation}deg)`,
+            transform: `translateZ(0) rotate(${graphic.rotation}deg)`,
             opacity: graphic.opacity,
             zIndex: 1,
           }}

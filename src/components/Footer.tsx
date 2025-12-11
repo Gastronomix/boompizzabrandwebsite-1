@@ -80,6 +80,8 @@ const Footer: React.FC = () => {
               <img
                 src={logopng}
                 alt="Boom Pizza Logo"
+                loading="lazy"
+                decoding="async"
                 style={{
                   height: '120px',
                   width: 'auto',
@@ -88,6 +90,8 @@ const Footer: React.FC = () => {
               <img
                 src={gastronomixLogo}
                 alt="Gastronomix Logo"
+                loading="lazy"
+                decoding="async"
                 style={{
                   height: '120px',
                   width: 'auto',
@@ -265,6 +269,8 @@ const Footer: React.FC = () => {
                 <img
                   src={swiggyLogo}
                   alt="Swiggy"
+                  loading="lazy"
+                  decoding="async"
                   style={{
                     height: '40px',
                     width: 'auto',
@@ -298,6 +304,8 @@ const Footer: React.FC = () => {
                 <img
                   src={zomatoLogo}
                   alt="Zomato"
+                  loading="lazy"
+                  decoding="async"
                   style={{
                     height: '40px',
                     width: 'auto',
