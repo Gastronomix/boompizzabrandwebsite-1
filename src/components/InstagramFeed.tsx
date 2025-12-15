@@ -24,17 +24,6 @@ import outlet02 from '../../assets/outlet-images/IMG_20250829_202339.jpg'
 import outlet03 from '../../assets/outlet-images/IMG_20250920_182619.jpg'
 import outlet04 from '../../assets/outlet-images/WhatsApp Image 2025-09-29 at 5.31.13 PM.jpeg'
 
-// Import pizza images (only specified ones: 1, 3, 15, 7, 10, 12, 13, 17, 23)
-import pizza01 from '../../assets/pizza-images-jpeg/01.jpg'
-import pizza03 from '../../assets/pizza-images-jpeg/03.jpg'
-import pizza07 from '../../assets/pizza-images-jpeg/07.jpg'
-import pizza10 from '../../assets/pizza-images-jpeg/10.jpg'
-import pizza12 from '../../assets/pizza-images-jpeg/12.jpg'
-import pizza13 from '../../assets/pizza-images-jpeg/13.jpg'
-import pizza15 from '../../assets/pizza-images-jpeg/15.jpg'
-import pizza17 from '../../assets/pizza-images-jpeg/17.jpg'
-import pizza23 from '../../assets/pizza-images-jpeg/23.jpg'
-
 // Instagram Icon Component
 const InstagramIcon: React.FC<{ className?: string; style?: React.CSSProperties }> = ({ className, style }) => (
   <svg
@@ -150,19 +139,12 @@ const InstagramFeed: React.FC = () => {
     outlet01, outlet02, outlet03, outlet04,
   ]
 
-  // Pizza images (only specified ones: 1, 3, 15, 7, 10, 12, 13, 17, 23)
-  const pizzaImages = [
-    pizza01, pizza03, pizza15, pizza07,
-    pizza10, pizza12, pizza13, pizza17, pizza23,
-  ]
-
   // Create randomized mixed array with better randomization
   const shuffledImages = useMemo(() => {
-    // Combine all images
+    // Combine all images (only moreimages and outlet-images)
     const allImages = [
       ...moreImages,
       ...outletImages,
-      ...pizzaImages,
     ]
     
     // Shuffle with enhanced randomization ensuring no consecutive duplicates

@@ -111,7 +111,7 @@ const Hero: React.FC = () => {
           zIndex: 25,
           top: '75%',
           transform: 'translateY(-50%)',
-          width: 'clamp(325px, 40.625vw, 568.75px)',
+          width: 'clamp(276.25px, 34.53125vw, 483.4375px)',
           height: 'auto',
           left: '0'
         }}
@@ -136,7 +136,7 @@ const Hero: React.FC = () => {
           zIndex: 25,
           top: '75%',
           transform: 'translateY(-50%)',
-          width: 'clamp(325px, 40.625vw, 568.75px)',
+          width: 'clamp(276.25px, 34.53125vw, 483.4375px)',
           height: 'auto',
           right: '0'
         }}
@@ -160,8 +160,8 @@ const Hero: React.FC = () => {
         <h1 
           className="font-heading text-white uppercase tracking-wide leading-tight relative z-10"
           style={{ 
-            fontSize: 'clamp(4.485rem, 11.96vw, 8.97rem)',
-            marginBottom: '-1.5rem',
+            fontSize: 'clamp(3.81225rem, 10.166vw, 7.6245rem)',
+            marginBottom: '-1.275rem',
             marginTop: '1%',
             textShadow: '0 4px 20px rgba(0, 0, 0, 0.3)'
           }}
@@ -174,10 +174,10 @@ const Hero: React.FC = () => {
           className="relative pizza-container"
           style={{
             zIndex: 20,
-            width: 'clamp(250px, 40vw, 450px)',
-            height: 'clamp(250px, 40vw, 450px)',
-            margin: '-1.5rem 0',
-            marginTop: '-2.5rem'
+            width: 'clamp(212.5px, 34vw, 382.5px)',
+            height: 'clamp(212.5px, 34vw, 382.5px)',
+            margin: '-1.275rem 0',
+            marginTop: '-2.125rem'
           }}
         >
           <img
@@ -197,8 +197,8 @@ const Hero: React.FC = () => {
         <h1 
           className="font-heading text-white uppercase tracking-wide leading-tight relative z-30"
           style={{ 
-            fontSize: 'clamp(4.485rem, 11.96vw, 8.97rem)',
-            marginTop: '-2.5rem',
+            fontSize: 'clamp(3.81225rem, 10.166vw, 7.6245rem)',
+            marginTop: '-2.125rem',
             textShadow: '0 4px 20px rgba(0, 0, 0, 0.3)'
           }}
         >
@@ -211,21 +211,21 @@ const Hero: React.FC = () => {
             href="#stores"
             className="btn-organic btn-inverted"
             style={{
-              fontSize: 'clamp(1.125rem, 2.5vw, 1.5rem)',
-              paddingTop: 'clamp(0.875rem, 1.25vw, 1.25rem)',
-              paddingBottom: 'clamp(0.875rem, 1.25vw, 1.25rem)',
-              paddingLeft: 'clamp(1.5rem, 3vw, 2.5rem)',
-              paddingRight: 'clamp(1.5rem, 3vw, 2.5rem)',
+              fontSize: 'clamp(0.95625rem, 2.125vw, 1.275rem)',
+              paddingTop: 'clamp(0.74375rem, 1.0625vw, 1.0625rem)',
+              paddingBottom: 'clamp(0.74375rem, 1.0625vw, 1.0625rem)',
+              paddingLeft: 'clamp(1.275rem, 2.55vw, 2.125rem)',
+              paddingRight: 'clamp(1.275rem, 2.55vw, 2.125rem)',
               fontWeight: '700',
               letterSpacing: '0.05em',
               display: 'flex',
               alignItems: 'center',
-              gap: 'clamp(0.5rem, 1vw, 0.75rem)',
+              gap: 'clamp(0.425rem, 0.85vw, 0.6375rem)',
             }}
           >
             <svg
-              width="clamp(18px, 2.5vw, 24px)"
-              height="clamp(18px, 2.5vw, 24px)"
+              width="clamp(15.3px, 2.125vw, 20.4px)"
+              height="clamp(15.3px, 2.125vw, 20.4px)"
               viewBox="0 0 24 24"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"

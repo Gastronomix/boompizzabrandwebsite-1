@@ -1,0 +1,209 @@
+import React from 'react'
+
+// Import images
+import sourdoughPizza from '../../assets/pizza-images-jpeg/15.jpg'
+import tiramisu from '../../assets/pizza-images-jpeg/26.jpg'
+import calzone from '../../assets/pizza-images-jpeg/03.jpg'
+
+interface TestimonialData {
+  id: number
+  image: string
+  quote: string
+  name: string
+  itemType: string
+}
+
+const testimonials: TestimonialData[] = [
+  {
+    id: 1,
+    image: sourdoughPizza,
+    quote: "The cheese pull is unreal! That blistered crust and light, airy sourdough base—like biting into a cloud wrapped in melted mozzarella.",
+    name: "Priya",
+    itemType: "Sourdough Pizzas"
+  },
+  {
+    id: 2,
+    image: tiramisu,
+    quote: "The perfect ending to a perfect meal. Creamy layers, coffee-soaked ladyfingers, velvety mascarpone—I keep coming back just for this!",
+    name: "Aryan",
+    itemType: "Desserts"
+  },
+  {
+    id: 3,
+    image: calzone,
+    quote: "That cheesy, gooey filling oozing out with every bite! Golden crust, pillowy soft inside, dipped in marinara—chef's kiss.",
+    name: "Trisha",
+    itemType: "Calzones"
+  }
+]
+
+const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }> = ({ testimonial, index }) => {
+  // Organic radius only for images
+  const imageRadii = [
+    '20px 20px 20px 20px',
+    '20px 20px 20px 20px',
+    '20px 20px 20px 20px',
+  ]
+
+  return (
+    <div
+      className="flex flex-col"
+      style={{
+        transform: index === 1 ? 'translateY(var(--space-6, 24px))' : 'none',
+      }}
+    >
+      {/* Testimonial Card - Using standard large border-radius */}
+      <div
+        style={{
+          background: '#FAFAFA',
+          borderRadius: 'var(--radius-xl, 48px)',
+          padding: 'var(--space-6, 24px)',
+          maxWidth: '360px',
+          margin: '0 auto',
+          border: '2px solid rgba(229, 36, 19, 0.08)',
+        }}
+      >
+        {/* Item Image */}
+        <div
+          className="overflow-hidden mb-5"
+          style={{
+            borderRadius: imageRadii[index],
+            aspectRatio: '4 / 3',
+          }}
+        >
+          <img
+            src={testimonial.image}
+            alt={testimonial.itemType}
+            className="w-full h-full object-cover"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        {/* Quote */}
+        <div
+          style={{
+            marginBottom: 'var(--space-4, 16px)',
+          }}
+        >
+          <p
+            className="font-body"
+            style={{
+              fontSize: 'var(--text-base, 1rem)',
+              lineHeight: 'var(--leading-normal, 1.5)',
+              color: 'var(--color-text-primary, #000000)',
+              fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
+            }}
+          >
+            "{testimonial.quote}"
+          </p>
+        </div>
+
+        {/* Testimonee Info */}
+        <div
+          style={{
+            borderTop: '2px solid rgba(229, 36, 19, 0.1)',
+            paddingTop: 'var(--space-4, 16px)',
+          }}
+        >
+          {/* Name */}
+          <p
+            className="font-heading uppercase"
+            style={{
+              fontSize: 'var(--text-lg, 1.25rem)',
+              fontWeight: 'bold',
+              color: 'var(--color-text-primary, #000000)',
+              letterSpacing: 'var(--tracking-wide, 0.05em)',
+              fontFamily: 'var(--font-heading, "Crossfit Bold", sans-serif)',
+              marginBottom: 'var(--space-1, 4px)',
+            }}
+          >
+            {testimonial.name}
+          </p>
+          {/* Item Type */}
+          <p
+            className="font-body"
+            style={{
+              fontSize: 'var(--text-sm, 0.875rem)',
+              color: 'var(--color-primary-red, #E52413)',
+              fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
+            }}
+          >
+            On our {testimonial.itemType}
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+const Testimonials: React.FC = () => {
+  return (
+    <section
+      id="testimonials"
+      className="relative"
+      style={{
+        background: 'var(--color-white, #FFFFFF)',
+        paddingTop: 'var(--section-padding-y, 80px)',
+        paddingBottom: 'var(--section-padding-y, 80px)',
+      }}
+    >
+      <div className="container-custom relative z-10">
+        {/* Section Heading */}
+        <div
+          className="text-center"
+          style={{
+            marginBottom: 'var(--space-16, 64px)',
+          }}
+        >
+          <h2
+            className="font-heading uppercase"
+            style={{
+              fontSize: 'var(--text-h2, clamp(2rem, 5vw, 3.5rem))',
+              color: 'var(--color-text-primary, #000000)',
+              fontWeight: 'bold',
+              letterSpacing: 'var(--tracking-wide, 0.05em)',
+              lineHeight: 'var(--leading-tight, 1.1)',
+              fontFamily: 'var(--font-heading, "Crossfit Bold", sans-serif)',
+              marginBottom: 'var(--space-4, 16px)',
+            }}
+          >
+            WHAT THE GANG SAYS
+          </h2>
+          <p
+            className="font-body"
+            style={{
+              fontSize: '1.625rem',
+              color: 'var(--color-primary-red, #E52413)',
+              fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
+              maxWidth: '500px',
+              margin: '0 auto',
+            }}
+          >
+            Real love from real pizza lovers in Bangalore
+          </p>
+        </div>
+
+        {/* Testimonials Grid - Staggered Layout */}
+        <div
+          className="grid gap-8 lg:gap-10"
+          style={{
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            maxWidth: '1200px',
+            margin: '0 auto',
+          }}
+        >
+          {testimonials.map((testimonial, index) => (
+            <TestimonialCard
+              key={testimonial.id}
+              testimonial={testimonial}
+              index={index}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default Testimonials
