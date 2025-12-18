@@ -1,9 +1,11 @@
-import React from 'react'
+import React, { useState } from 'react'
 import graphic1 from '../../assets/graphics/Graphic1.webp'
 import graphic6 from '../../assets/graphics/Graphic6.webp'
 import AnimatedSection from './AnimatedSection'
+import FranchiseModal from './FranchiseModal'
 
 const Franchise: React.FC = () => {
+  const [isFranchiseModalOpen, setIsFranchiseModalOpen] = useState(false)
   return (
     <section 
       id="franchise"
@@ -128,8 +130,8 @@ const Franchise: React.FC = () => {
           {/* Franchise CTA Button */}
           <AnimatedSection animation="fade-up" delay={200} duration={500}>
             <div style={{ marginTop: 'var(--space-4, 16px)' }}>
-              <a
-                href="#contact"
+              <button
+                onClick={() => setIsFranchiseModalOpen(true)}
                 className="btn-organic btn-primary"
                 style={{
                   fontSize: 'var(--text-lg, 1.25rem)',
@@ -144,9 +146,12 @@ const Franchise: React.FC = () => {
                   gap: 'var(--space-3, 12px)',
                   width: 'fit-content',
                   borderRadius: '40% 60% 55% 45% / 55% 45% 60% 40%',
-                  textDecoration: 'none',
                   fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
                   transition: 'all var(--duration-normal, 0.3s) var(--ease-bounce)',
+                  cursor: 'pointer',
+                  border: 'none',
+                  background: 'var(--color-primary-red, #E52413)',
+                  color: 'var(--color-white, #FFFFFF)',
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.transform = 'scale(1.05)'
@@ -174,11 +179,17 @@ const Franchise: React.FC = () => {
                     strokeLinejoin="round"
                   />
                 </svg>
-              </a>
+              </button>
             </div>
           </AnimatedSection>
         </div>
       </div>
+
+      {/* Franchise Modal */}
+      <FranchiseModal
+        isOpen={isFranchiseModalOpen}
+        onClose={() => setIsFranchiseModalOpen(false)}
+      />
     </section>
   )
 }

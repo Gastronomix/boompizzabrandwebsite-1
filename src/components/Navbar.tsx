@@ -1,16 +1,30 @@
 import React, { useState } from 'react'
 import Button from './Button'
+import ContactModal from './ContactModal'
+import OrderModal from './OrderModal'
 import logopng from '../../assets/logopng.webp'
 
 const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isContactModalOpen, setIsContactModalOpen] = useState(false)
+  const [isOrderModalOpen, setIsOrderModalOpen] = useState(false)
 
   const navLinks = [
     { label: 'Home', href: '#home' },
     { label: 'Featured', href: '#featured' },
     { label: 'Menu', href: '#menu' },
     { label: 'Franchise', href: '#franchise' },
+    { label: 'Locations', href: '#stores' },
   ]
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault()
+    const element = document.querySelector(href)
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+    setIsMenuOpen(false)
+  }
 
   return (
     <div className="sticky top-0 z-sticky">
@@ -44,7 +58,8 @@ const Navbar: React.FC = () => {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-lg md:text-xl font-body text-text-primary hover:text-primary-red transition-colors duration-normal"
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  className="text-lg md:text-xl font-body text-text-primary hover:text-primary-red transition-colors duration-normal cursor-pointer"
                 >
                   {link.label}
                 </a>
@@ -57,6 +72,7 @@ const Navbar: React.FC = () => {
                 variant="primary"
                 size="md"
                 className="hidden sm:inline-flex"
+                onClick={() => setIsOrderModalOpen(true)}
               >
                 Order Now
               </Button>
@@ -64,6 +80,7 @@ const Navbar: React.FC = () => {
                 variant="secondary"
                 size="md"
                 className="hidden md:inline-flex"
+                onClick={() => setIsContactModalOpen(true)}
               >
                 Contact Us
               </Button>
@@ -101,8 +118,8 @@ const Navbar: React.FC = () => {
                   <a
                     key={link.href}
                     href={link.href}
-                    onClick={() => setIsMenuOpen(false)}
-                    className="text-base font-body text-text-primary hover:text-primary-red transition-colors duration-normal py-2"
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    className="text-base font-body text-text-primary hover:text-primary-red transition-colors duration-normal py-2 cursor-pointer"
                   >
                     {link.label}
                   </a>
@@ -112,7 +129,10 @@ const Navbar: React.FC = () => {
                     variant="primary"
                     size="sm"
                     className="w-full"
-                    onClick={() => setIsMenuOpen(false)}
+                    onClick={() => {
+                      setIsMenuOpen(false)
+                      setIsOrderModalOpen(true)
+                    }}
                   >
                     Order Now
                   </Button>
@@ -120,7 +140,10 @@ const Navbar: React.FC = () => {
                     variant="secondary"
                     size="sm"
                     className="w-full"
-                    onClick={() => setIsMenuOpen(false)}
+                    onClick={() => {
+                      setIsMenuOpen(false)
+                      setIsContactModalOpen(true)
+                    }}
                   >
                     Contact Us
                   </Button>
@@ -139,6 +162,18 @@ const Navbar: React.FC = () => {
           </clipPath>
         </defs>
       </svg>
+
+      {/* Contact Modal */}
+      <ContactModal
+        isOpen={isContactModalOpen}
+        onClose={() => setIsContactModalOpen(false)}
+      />
+
+      {/* Order Modal */}
+      <OrderModal
+        isOpen={isOrderModalOpen}
+        onClose={() => setIsOrderModalOpen(false)}
+      />
     </div>
   )
 }

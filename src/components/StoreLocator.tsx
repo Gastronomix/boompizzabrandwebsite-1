@@ -600,31 +600,81 @@ const StoreLocator: React.FC = () => {
         
         /* Remove default controls styling for minimal look */
         .leaflet-control-zoom {
-          border: 2px solid var(--color-primary-red) !important;
-          border-radius: var(--radius-md) !important;
-          box-shadow: var(--shadow-md) !important;
-          background: var(--color-white) !important;
+          border: 2px solid var(--color-primary-red, #E52413) !important;
+          border-radius: var(--radius-md, 20px) !important;
+          box-shadow: var(--shadow-md, 0 4px 16px rgba(229, 36, 19, 0.12)) !important;
+          background: var(--color-white, #FFFFFF) !important;
+          overflow: hidden !important;
         }
         
         .leaflet-control-zoom a {
-          background: var(--color-white) !important;
-          color: var(--color-primary-red) !important;
+          background: var(--color-white, #FFFFFF) !important;
+          color: var(--color-primary-red, #E52413) !important;
           border: none !important;
           font-weight: bold !important;
-          font-size: 18px !important;
-          line-height: 30px !important;
-          width: 34px !important;
-          height: 34px !important;
-          transition: all var(--duration-fast) var(--ease-default) !important;
+          font-size: 20px !important;
+          line-height: 1 !important;
+          width: 36px !important;
+          height: 36px !important;
+          display: flex !important;
+          align-items: center !important;
+          justify-content: center !important;
+          transition: all var(--duration-fast, 150ms) var(--ease-default, cubic-bezier(0.4, 0, 0.2, 1)) !important;
+          text-decoration: none !important;
+          padding: 0 !important;
+          margin: 0 !important;
+          box-sizing: border-box !important;
+          overflow: visible !important;
         }
         
         .leaflet-control-zoom a:hover {
-          background: var(--color-primary-red) !important;
-          color: var(--color-white) !important;
+          background: var(--color-primary-red, #E52413) !important;
+          color: var(--color-white, #FFFFFF) !important;
+        }
+        
+        .leaflet-control-zoom a:focus {
+          outline: 2px solid var(--color-primary-red, #E52413) !important;
+          outline-offset: 2px !important;
         }
         
         .leaflet-control-zoom-in {
-          border-bottom: 2px solid var(--color-primary-red) !important;
+          border-bottom: 2px solid var(--color-primary-red, #E52413) !important;
+          border-radius: var(--radius-md, 20px) var(--radius-md, 20px) 0 0 !important;
+        }
+        
+        .leaflet-control-zoom-out {
+          border-radius: 0 0 var(--radius-md, 20px) var(--radius-md, 20px) !important;
+        }
+        
+        /* Ensure + and - symbols are properly displayed */
+        .leaflet-control-zoom-in,
+        .leaflet-control-zoom-out {
+          font-family: Arial, sans-serif !important;
+          text-align: center !important;
+          vertical-align: middle !important;
+          position: relative !important;
+          overflow: visible !important;
+          text-indent: 0 !important;
+          font-size: 24px !important;
+          line-height: 36px !important;
+          font-weight: bold !important;
+          letter-spacing: 0 !important;
+        }
+        
+        /* Remove any pseudo-elements that might interfere */
+        .leaflet-control-zoom-in::before,
+        .leaflet-control-zoom-in::after,
+        .leaflet-control-zoom-out::before,
+        .leaflet-control-zoom-out::after {
+          display: none !important;
+        }
+        
+        /* Ensure the text content is visible */
+        .leaflet-control-zoom-in,
+        .leaflet-control-zoom-out {
+          text-shadow: none !important;
+          -webkit-font-smoothing: antialiased !important;
+          -moz-osx-font-smoothing: grayscale !important;
         }
         
         /* Popup styling with brand colors */

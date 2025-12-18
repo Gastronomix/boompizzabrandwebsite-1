@@ -73,6 +73,7 @@ const Hero: React.FC = () => {
 
   return (
     <section 
+      id="home"
       ref={sectionRef}
       className="relative bg-primary-red w-full overflow-hidden" 
       style={{ minHeight: '85vh', paddingBottom: '100px' }}
