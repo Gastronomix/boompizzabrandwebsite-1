@@ -32,6 +32,9 @@ const Navbar: React.FC = () => {
                 src={logopng}
                 alt="Boom Pizza Logo"
                 className="h-16 md:h-20 w-auto"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
               />
             </div>
 

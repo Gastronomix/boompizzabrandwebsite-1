@@ -80,21 +80,25 @@ const Footer: React.FC = () => {
               <img
                 src={logopng}
                 alt="Boom Pizza Logo"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
+                fetchPriority="high"
                 style={{
-                  height: '120px',
+                  height: '108px',
                   width: 'auto',
+                  aspectRatio: 'auto',
                 }}
               />
               <img
                 src={gastronomixLogo}
                 alt="Gastronomix Logo"
-                loading="lazy"
+                loading="eager"
                 decoding="async"
+                fetchPriority="high"
                 style={{
-                  height: '120px',
+                  height: '108px',
                   width: 'auto',
+                  aspectRatio: 'auto',
                 }}
               />
             </div>
@@ -109,7 +113,7 @@ const Footer: React.FC = () => {
               <p 
                 className="font-body"
                 style={{
-                  fontSize: '20px',
+                  fontSize: '18px',
                   lineHeight: '1.5',
                   color: '#000000',
                 }}
@@ -119,7 +123,7 @@ const Footer: React.FC = () => {
               <p 
                 className="font-body"
                 style={{
-                  fontSize: '20px',
+                  fontSize: '18px',
                   lineHeight: '1.5',
                   color: '#000000',
                 }}
@@ -139,7 +143,7 @@ const Footer: React.FC = () => {
             <h3 
               className="font-heading uppercase"
               style={{
-                fontSize: '28px',
+                fontSize: '25.2px',
                 letterSpacing: '0.05em',
                 lineHeight: '1.1',
                 fontWeight: '700',
@@ -159,7 +163,7 @@ const Footer: React.FC = () => {
                 href="#featured"
                 className="font-body"
                 style={{
-                  fontSize: '22px',
+                  fontSize: '19.8px',
                   lineHeight: '1.5',
                   color: '#000000',
                   textDecoration: 'none',
@@ -174,7 +178,7 @@ const Footer: React.FC = () => {
                 href="#menu"
                 className="font-body"
                 style={{
-                  fontSize: '22px',
+                  fontSize: '19.8px',
                   lineHeight: '1.5',
                   color: '#000000',
                   textDecoration: 'none',
@@ -189,7 +193,7 @@ const Footer: React.FC = () => {
                 href="#franchise"
                 className="font-body"
                 style={{
-                  fontSize: '22px',
+                  fontSize: '19.8px',
                   lineHeight: '1.5',
                   color: '#000000',
                   textDecoration: 'none',
@@ -204,7 +208,7 @@ const Footer: React.FC = () => {
                 href="#stores"
                 className="font-body"
                 style={{
-                  fontSize: '22px',
+                  fontSize: '19.8px',
                   lineHeight: '1.5',
                   color: '#000000',
                   textDecoration: 'none',
@@ -228,7 +232,7 @@ const Footer: React.FC = () => {
             <h3 
               className="font-heading uppercase"
               style={{
-                fontSize: '28px',
+                fontSize: '25.2px',
                 letterSpacing: '0.05em',
                 lineHeight: '1.1',
                 fontWeight: '700',
@@ -250,7 +254,7 @@ const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className="flex items-center font-body"
                 style={{
-                  fontSize: '22px',
+                  fontSize: '19.8px',
                   lineHeight: '1.5',
                   color: '#000000',
                   textDecoration: 'none',
@@ -271,10 +275,12 @@ const Footer: React.FC = () => {
                   alt="Swiggy"
                   loading="lazy"
                   decoding="async"
+                  fetchPriority="low"
                   style={{
-                    height: '40px',
+                    height: '36px',
                     width: 'auto',
                     borderRadius: '8px',
+                    aspectRatio: 'auto',
                   }}
                 />
                 <span>Swiggy</span>
@@ -285,7 +291,7 @@ const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className="flex items-center font-body"
                 style={{
-                  fontSize: '22px',
+                  fontSize: '19.8px',
                   lineHeight: '1.5',
                   color: '#000000',
                   textDecoration: 'none',
@@ -306,10 +312,12 @@ const Footer: React.FC = () => {
                   alt="Zomato"
                   loading="lazy"
                   decoding="async"
+                  fetchPriority="low"
                   style={{
-                    height: '40px',
+                    height: '36px',
                     width: 'auto',
                     borderRadius: '8px',
+                    aspectRatio: 'auto',
                   }}
                 />
                 <span>Zomato</span>
@@ -327,7 +335,7 @@ const Footer: React.FC = () => {
             <h3 
               className="font-heading uppercase"
               style={{
-                fontSize: '28px',
+                fontSize: '25.2px',
                 letterSpacing: '0.05em',
                 lineHeight: '1.1',
                 fontWeight: '700',
@@ -347,7 +355,7 @@ const Footer: React.FC = () => {
                 href="#terms"
                 className="font-body"
                 style={{
-                  fontSize: '22px',
+                  fontSize: '19.8px',
                   lineHeight: '1.5',
                   color: '#000000',
                   textDecoration: 'none',
@@ -362,7 +370,7 @@ const Footer: React.FC = () => {
                 href="#privacy"
                 className="font-body"
                 style={{
-                  fontSize: '22px',
+                  fontSize: '19.8px',
                   lineHeight: '1.5',
                   color: '#000000',
                   textDecoration: 'none',
@@ -377,7 +385,7 @@ const Footer: React.FC = () => {
                 href="#refund"
                 className="font-body"
                 style={{
-                  fontSize: '22px',
+                  fontSize: '19.8px',
                   lineHeight: '1.5',
                   color: '#000000',
                   textDecoration: 'none',
@@ -401,7 +409,7 @@ const Footer: React.FC = () => {
             <h3 
               className="font-heading uppercase"
               style={{
-                fontSize: '28px',
+                fontSize: '25.2px',
                 letterSpacing: '0.05em',
                 lineHeight: '1.1',
                 fontWeight: '700',
@@ -439,8 +447,8 @@ const Footer: React.FC = () => {
               >
                 <InstagramIcon 
                   style={{
-                    width: '36px',
-                    height: '36px',
+                    width: '32.4px',
+                    height: '32.4px',
                     display: 'block',
                   }}
                 />
@@ -466,8 +474,8 @@ const Footer: React.FC = () => {
               >
                 <LinkedInIcon 
                   style={{
-                    width: '36px',
-                    height: '36px',
+                    width: '32.4px',
+                    height: '32.4px',
                     display: 'block',
                   }}
                 />
@@ -477,7 +485,7 @@ const Footer: React.FC = () => {
               href="tel:+919876543210"
               className="font-body"
               style={{
-                fontSize: '22px',
+                fontSize: '16.8px',
                 lineHeight: '1.5',
                 color: '#000000',
                 textDecoration: 'none',
@@ -492,7 +500,7 @@ const Footer: React.FC = () => {
               href="mailto:contact@boompizza.com"
               className="font-body"
               style={{
-                fontSize: '22px',
+                fontSize: '16.8px',
                 lineHeight: '1.5',
                 color: '#000000',
                 textDecoration: 'none',

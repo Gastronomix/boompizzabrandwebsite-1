@@ -58,6 +58,7 @@ const DecorativeGraphics: React.FC<DecorativeGraphicsProps> = ({
           className="absolute"
           loading="lazy"
           decoding="async"
+          fetchPriority="low"
           style={{
             top: `${graphic.top}%`,
             left: `${graphic.left}%`,
@@ -66,6 +67,7 @@ const DecorativeGraphics: React.FC<DecorativeGraphicsProps> = ({
             transform: `translateZ(0) rotate(${graphic.rotation}deg)`,
             opacity: graphic.opacity,
             zIndex: 1,
+            aspectRatio: '1 / 1',
           }}
         />
       ))}

@@ -177,11 +177,13 @@ const Hero: React.FC = () => {
             src={handImage}
             alt="Hand reaching for pizza"
             className="w-full h-full object-contain hand-shake"
-            loading="lazy"
+            loading="eager"
             decoding="async"
+            fetchPriority="high"
             style={{
               filter: 'drop-shadow(0 5px 20px rgba(0, 0, 0, 0.3))',
               transform: 'translateZ(0)',
+              aspectRatio: 'auto',
             }}
           />
         </div>
@@ -202,11 +204,13 @@ const Hero: React.FC = () => {
             src={rightHandImage}
             alt="Hand reaching for pizza"
             className="w-full h-full object-contain hand-shake"
-            loading="lazy"
+            loading="eager"
             decoding="async"
+            fetchPriority="high"
             style={{
               filter: 'drop-shadow(0 5px 20px rgba(0, 0, 0, 0.3))',
               transform: 'translateZ(0)',
+              aspectRatio: 'auto',
             }}
           />
         </div>
@@ -245,9 +249,11 @@ const Hero: React.FC = () => {
             className="w-full h-full object-contain pizza-rotate"
             loading="eager"
             decoding="async"
+            fetchPriority="high"
             style={{
               filter: 'drop-shadow(0 10px 40px rgba(0, 0, 0, 0.4))',
               transform: 'translateZ(0)',
+              aspectRatio: '1 / 1',
             }}
           />
         </div>

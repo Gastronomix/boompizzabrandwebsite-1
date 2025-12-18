@@ -35,7 +35,11 @@ const Card: React.FC<CardProps> = ({
             className="w-full h-full object-cover"
             loading="lazy"
             decoding="async"
-            style={{ transform: 'translateZ(0)' }}
+            fetchPriority="low"
+            style={{
+              transform: 'translateZ(0)',
+              aspectRatio: '4 / 3',
+            }}
           />
         </div>
       )}

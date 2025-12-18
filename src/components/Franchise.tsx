@@ -33,10 +33,12 @@ const Franchise: React.FC = () => {
           className="block w-full h-auto"
           loading="lazy"
           decoding="async"
+          fetchPriority="low"
           style={{
             filter: 'drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1))',
             transform: 'translateZ(0)',
             opacity: 0.75,
+            aspectRatio: 'auto',
           }}
         />
       </AnimatedSection>
@@ -61,10 +63,12 @@ const Franchise: React.FC = () => {
           className="block w-full h-auto"
           loading="lazy"
           decoding="async"
+          fetchPriority="low"
           style={{
             filter: 'drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1))',
             transform: 'translateZ(0)',
             opacity: 0.75,
+            aspectRatio: 'auto',
           }}
         />
       </AnimatedSection>

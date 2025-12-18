@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
 // Import images from assets (WebP format)
 import pizza01 from '../../assets/pizza-images-jpeg/03.webp'
@@ -55,7 +55,57 @@ const Catalogue: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null)
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
+  const [imagesLoaded, setImagesLoaded] = useState(false)
+  
+  // All images used in the catalogue section
+  const allCatalogueImages = [
+    pizza01,
+    pizza02,
+    outlet01,
+    outlet02,
+    graphic2,
+    graphic3,
+    graphic4,
+    graphic5,
+  ]
+  
+  const totalImages = allCatalogueImages.length
 
+  // Preload all catalogue images before showing the section
+  useEffect(() => {
+    let loadedCount = 0
+    const imageElements: HTMLImageElement[] = []
+    
+    // Preload all images
+    allCatalogueImages.forEach((src) => {
+      const img = new Image()
+      img.fetchPriority = 'high'
+      
+      img.onload = () => {
+        loadedCount++
+        
+        // Keep image in memory
+        imageElements.push(img)
+        
+        // All images loaded
+        if (loadedCount >= totalImages) {
+          setImagesLoaded(true)
+        }
+      }
+      
+      img.onerror = () => {
+        loadedCount++
+        
+        // Still count errors as "loaded" to prevent blocking
+        if (loadedCount >= totalImages) {
+          setImagesLoaded(true)
+        }
+      }
+      
+      img.src = src
+    })
+  }, [])
+  
   useEffect(() => {
     const section = sectionRef.current
     const scrollContainer = scrollContainerRef.current
@@ -274,13 +324,16 @@ const Catalogue: React.FC = () => {
                     src={graphic3}
                     alt="Decorative graphic"
                     className="block"
-                    loading="lazy"
+                    loading="eager"
                     decoding="async"
+                    fetchPriority="high"
                     style={{
                       width: 'clamp(120px, 18vw, 200px)',
                       height: 'auto',
                       filter: 'drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15))',
                       transform: 'translateZ(0)',
+                      opacity: imagesLoaded ? 1 : 0,
+                      transition: 'opacity 0.3s ease-in-out',
                     }}
                   />
                 </div>
@@ -305,20 +358,27 @@ const Catalogue: React.FC = () => {
                           style={{
                             borderRadius: 'var(--radius-lg)',
                             boxShadow: '0 8px 32px rgba(0, 0, 0, 0.18)',
+                            backgroundColor: '#F8F7F3',
+                            minHeight: 'clamp(225px, 27.5vw, 350px)',
                           }}
                         >
                           <img
                             src={item.image}
                             alt={`Pizza ${index + 1}`}
                             className="block object-cover"
-                            loading={index < 2 ? 'eager' : 'lazy'}
+                            loading="eager"
                             decoding="async"
+                            fetchPriority="high"
                             style={{
-                              width: 'clamp(250px, 31.25vw, 425px)',
-                              height: 'auto',
-                              maxHeight: 'clamp(225px, 27.5vw, 350px)',
+                              width: '100%',
+                              height: '100%',
+                              minHeight: 'clamp(225px, 27.5vw, 350px)',
+                              objectFit: 'cover',
                               transform: 'translateZ(0)',
                               contain: 'layout style paint',
+                              opacity: imagesLoaded ? 1 : 0,
+                              transition: 'opacity 0.3s ease-in-out',
+                              aspectRatio: '4 / 3',
                             }}
                             onMouseEnter={(e) => {
                               requestAnimationFrame(() => {
@@ -365,20 +425,27 @@ const Catalogue: React.FC = () => {
                           style={{
                             borderRadius: 'var(--radius-lg)',
                             boxShadow: '0 8px 32px rgba(0, 0, 0, 0.18)',
+                            backgroundColor: '#F8F7F3',
+                            minHeight: 'clamp(225px, 27.5vw, 350px)',
                           }}
                         >
                           <img
                             src={item.image}
                             alt={`Pizza ${index + 1}`}
                             className="block object-cover"
-                            loading={index < 2 ? 'eager' : 'lazy'}
+                            loading="eager"
                             decoding="async"
+                            fetchPriority="high"
                             style={{
-                              width: 'clamp(250px, 31.25vw, 425px)',
-                              height: 'auto',
-                              maxHeight: 'clamp(225px, 27.5vw, 350px)',
+                              width: '100%',
+                              height: '100%',
+                              minHeight: 'clamp(225px, 27.5vw, 350px)',
+                              objectFit: 'cover',
                               transform: 'translateZ(0)',
                               contain: 'layout style paint',
+                              opacity: imagesLoaded ? 1 : 0,
+                              transition: 'opacity 0.3s ease-in-out',
+                              aspectRatio: '4 / 3',
                             }}
                             onMouseEnter={(e) => {
                               requestAnimationFrame(() => {
@@ -423,14 +490,17 @@ const Catalogue: React.FC = () => {
                         src={[graphic4, graphic5, graphic2][index % 3]}
                         alt="Decorative graphic"
                         className="block"
-                        loading="lazy"
+                        loading="eager"
                         decoding="async"
+                        fetchPriority="high"
                         style={{
                           width: '100%',
                           height: 'auto',
                           maxWidth: 'clamp(100px, 12vw, 180px)',
                           filter: 'drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1))',
                           transform: 'translateZ(0)',
+                          opacity: imagesLoaded ? 1 : 0,
+                          transition: 'opacity 0.3s ease-in-out',
                         }}
                       />
                     </div>

@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
 import LoadingScreen from './components/LoadingScreen'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -9,13 +9,83 @@ import Franchise from './components/Franchise'
 import StoreLocator from './components/StoreLocator'
 import InstagramFeed from './components/InstagramFeed'
 import Footer from './components/Footer'
+import Terms from './components/Terms'
+import Privacy from './components/Privacy'
+import Refund from './components/Refund'
 
 function App() {
   const [isLoading, setIsLoading] = useState(true)
+  const [currentPage, setCurrentPage] = useState<string>('home')
 
   const handleLoadingComplete = useCallback(() => {
     setIsLoading(false)
   }, [])
+
+  // Handle hash-based routing
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash.slice(1) // Remove the #
+      if (hash === 'terms' || hash === 'privacy' || hash === 'refund') {
+        setCurrentPage(hash)
+        // Scroll to top when navigating to legal pages
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      } else {
+        setCurrentPage('home')
+      }
+    }
+
+    // Check initial hash
+    handleHashChange()
+
+    // Listen for hash changes
+    window.addEventListener('hashchange', handleHashChange)
+    return () => window.removeEventListener('hashchange', handleHashChange)
+  }, [])
+
+  // Render legal pages or landing page
+  const renderContent = () => {
+    if (currentPage === 'terms') {
+      return (
+        <>
+          <Navbar />
+          <Terms />
+          <Footer />
+        </>
+      )
+    }
+    if (currentPage === 'privacy') {
+      return (
+        <>
+          <Navbar />
+          <Privacy />
+          <Footer />
+        </>
+      )
+    }
+    if (currentPage === 'refund') {
+      return (
+        <>
+          <Navbar />
+          <Refund />
+          <Footer />
+        </>
+      )
+    }
+    // Landing page
+    return (
+      <>
+        <Navbar />
+        <Hero />
+        <BrandDevelopment />
+        <Catalogue />
+        <Testimonials />
+        <Franchise />
+        <StoreLocator />
+        <InstagramFeed />
+        <Footer />
+      </>
+    )
+  }
 
   return (
     <>
@@ -27,15 +97,7 @@ function App() {
           transition: 'opacity 0.3s ease-out',
         }}
       >
-        <Navbar />
-        <Hero />
-        <BrandDevelopment />
-        <Catalogue />
-        <Testimonials />
-        <Franchise />
-        <StoreLocator />
-        <InstagramFeed />
-        <Footer />
+        {renderContent()}
       </div>
     </>
   )

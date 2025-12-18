@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react'
+import React, { useEffect, useState, useRef, useMemo } from 'react'
 import logopng from '../../assets/logopng.webp'
 
 // Hero section images
@@ -56,49 +56,53 @@ import moreImage15 from '../../assets/moreimages/unnamed (15).webp'
 import outlet03 from '../../assets/outlet-images/IMG_20250920_182619.webp'
 import outlet04 from '../../assets/outlet-images/WhatsApp Image 2025-09-29 at 5.31.13 PM.webp'
 
+// Brand development video
+import ovenVideo from '../../assets/ovenvideo.mp4'
+
 interface LoadingScreenProps {
   onLoadingComplete: () => void
 }
 
-// Store preloaded images in memory to prevent garbage collection
+// Store preloaded images and video in memory to prevent garbage collection
 const imageCache: HTMLImageElement[] = []
+const videoCache: HTMLVideoElement[] = []
 
 const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
   const [isExiting, setIsExiting] = useState(false)
   const hasCompletedRef = useRef(false)
 
-  // All important images to preload
-  const imagesToPreload = [
-    // Hero - highest priority
+  // Priority 1: Hero section images (highest priority)
+  const priority1Images = useMemo(() => [
     heroImage,
     leftHand,
     rightHand,
     logopng,
-    // Catalogue & Testimonials
-    pizza03,
-    pizza07,
-    pizza15,
-    pizza26,
-    // Outlet images
-    outlet01,
-    outlet02,
-    outlet03,
-    outlet04,
-    // Graphics
-    graphic1,
-    graphic2,
-    graphic3,
-    graphic4,
-    graphic5,
-    graphic6,
-    // Logos
-    gastronomixLogo,
-    swiggyLogo,
-    zomatoLogo,
-    // Decorative
-    mushroomsImg,
-    pizzaDipImg,
-    // Instagram feed images
+  ], [])
+
+  // Priority 2: Brand development video
+  const priority2Video = useMemo(() => ovenVideo, [])
+
+  // Priority 3: Catalogue section images
+  const priority3Images = useMemo(() => [
+    pizza03,  // Used in catalogue
+    pizza07,  // Used in catalogue
+    outlet01, // Used in catalogue
+    outlet02, // Used in catalogue
+    graphic2, // Used in catalogue
+    graphic3, // Used in catalogue
+    graphic4, // Used in catalogue
+    graphic5, // Used in catalogue
+  ], [])
+
+  // Priority 4: Testimonials images
+  const priority4Images = useMemo(() => [
+    pizza15,  // Sourdough pizza testimonial
+    pizza26,  // Tiramisu testimonial
+    pizza03,  // Calzone testimonial (already in priority 3, but will be cached)
+  ], [])
+
+  // Priority 5: Instagram scroll images
+  const priority5Images = useMemo(() => [
     moreImage00,
     moreImage01,
     moreImage02,
@@ -115,16 +119,33 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
     moreImage13,
     moreImage14,
     moreImage15,
-  ]
+    outlet03,
+    outlet04,
+  ], [])
 
-  const totalImages = imagesToPreload.length
+  // Other images (graphics, logos, decorative) - lower priority
+  const otherImages = useMemo(() => [
+    graphic1,
+    graphic6,
+    graphic7,
+    gastronomixLogo,
+    swiggyLogo,
+    zomatoLogo,
+    mushroomsImg,
+    pizzaDipImg,
+  ], [])
+
+  const totalAssets = useMemo(() => 
+    priority1Images.length + 1 + priority3Images.length + priority4Images.length + priority5Images.length + otherImages.length,
+    [priority1Images.length, priority3Images.length, priority4Images.length, priority5Images.length, otherImages.length]
+  )
 
   useEffect(() => {
-    let loadedImages = 0
+    let loadedAssets = 0
     const startTime = Date.now()
     const MIN_LOADING_TIME = 4000 // Minimum 4 seconds
     const MAX_LOADING_TIME = 5500 // Maximum 5.5 seconds
-    let allImagesLoaded = false
+    let allAssetsLoaded = false
 
     const completeLoading = () => {
       if (hasCompletedRef.current) return
@@ -147,34 +168,103 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
       }, remainingTime)
     }
 
-    // Preload all images and keep them in memory
-    imagesToPreload.forEach((src) => {
+    const loadImage = (src: string, priority: 'high' | 'low' = 'low') => {
       const img = new Image()
       
       img.onload = () => {
-        loadedImages++
+        loadedAssets++
         // Keep image in cache to prevent garbage collection
         imageCache.push(img)
         
-        // Check if all images are loaded
-        if (loadedImages >= totalImages && !allImagesLoaded) {
-          allImagesLoaded = true
+        // Check if all assets are loaded
+        if (loadedAssets >= totalAssets && !allAssetsLoaded) {
+          allAssetsLoaded = true
           completeLoading()
         }
       }
       
       img.onerror = () => {
-        loadedImages++
+        loadedAssets++
         
-        // Check if all images are loaded (including errors)
-        if (loadedImages >= totalImages && !allImagesLoaded) {
-          allImagesLoaded = true
+        // Check if all assets are loaded (including errors)
+        if (loadedAssets >= totalAssets && !allAssetsLoaded) {
+          allAssetsLoaded = true
           completeLoading()
         }
       }
       
       img.src = src
+      img.fetchPriority = priority
+    }
+
+    const loadVideo = (src: string) => {
+      const video = document.createElement('video')
+      video.preload = 'auto'
+      video.muted = true
+      
+      video.onloadeddata = () => {
+        loadedAssets++
+        // Keep video in cache to prevent garbage collection
+        videoCache.push(video)
+        
+        // Check if all assets are loaded
+        if (loadedAssets >= totalAssets && !allAssetsLoaded) {
+          allAssetsLoaded = true
+          completeLoading()
+        }
+      }
+      
+      video.onerror = () => {
+        loadedAssets++
+        
+        // Check if all assets are loaded (including errors)
+        if (loadedAssets >= totalAssets && !allAssetsLoaded) {
+          allAssetsLoaded = true
+          completeLoading()
+        }
+      }
+      
+      video.src = src
+    }
+
+    // Load in priority order with small delays between batches
+    // Priority 1: Hero section images (load immediately, high priority)
+    priority1Images.forEach((src) => {
+      loadImage(src, 'high')
     })
+
+    // Priority 2: Brand development video (load after a small delay)
+    setTimeout(() => {
+      loadVideo(priority2Video)
+    }, 100)
+
+    // Priority 3: Catalogue section images (load after video starts)
+    setTimeout(() => {
+      priority3Images.forEach((src) => {
+        loadImage(src, 'high')
+      })
+    }, 200)
+
+    // Priority 4: Testimonials images (load after catalogue)
+    setTimeout(() => {
+      priority4Images.forEach((src) => {
+        loadImage(src, 'high')
+      })
+    }, 300)
+
+    // Priority 5: Instagram scroll images (load last, low priority)
+    setTimeout(() => {
+      priority5Images.forEach((src) => {
+        loadImage(src, 'low')
+      })
+    }, 400)
+
+    // Other images (load in background)
+    setTimeout(() => {
+      otherImages.forEach((src) => {
+        loadImage(src, 'low')
+      })
+    }, 500)
 
     // Maximum loading time: 5.5 seconds
     const maxTimer = setTimeout(() => {
@@ -186,7 +276,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
     return () => {
       clearTimeout(maxTimer)
     }
-  }, [onLoadingComplete, totalImages])
+  }, [onLoadingComplete, totalAssets, priority1Images, priority2Video, priority3Images, priority4Images, priority5Images, otherImages])
 
   return (
     <div

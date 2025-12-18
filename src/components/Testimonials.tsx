@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useMemo, memo } from 'react'
 import AnimatedSection from './AnimatedSection'
 
 // Import images
@@ -14,7 +14,7 @@ interface TestimonialData {
   itemType: string
 }
 
-const testimonials: TestimonialData[] = [
+const testimonialsData: TestimonialData[] = [
   {
     id: 1,
     image: sourdoughPizza,
@@ -38,51 +38,58 @@ const testimonials: TestimonialData[] = [
   }
 ]
 
-const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }> = ({ testimonial, index }) => {
+const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }> = memo(({ testimonial, index }) => {
+  const cardStyle = useMemo(() => ({
+    background: '#FAFAFA',
+    borderRadius: 'var(--radius-xl, 48px)',
+    padding: 'var(--space-6, 24px)',
+    maxWidth: '360px',
+    margin: '0 auto',
+    border: '2px solid rgba(229, 36, 19, 0.08)',
+    contain: 'layout style paint' as const,
+  }), [])
+
+  const imageContainerStyle = useMemo(() => ({
+    borderRadius: 'var(--radius-md, 20px)',
+    aspectRatio: '4 / 3',
+    overflow: 'hidden' as const,
+    marginBottom: 'var(--space-5, 20px)',
+    contain: 'layout style paint' as const,
+  }), [])
+
+  const transformStyle = useMemo(() => ({
+    transform: index === 1 ? 'translateY(var(--space-6, 24px))' : 'none',
+  }), [index])
+
   return (
     <AnimatedSection
       animation="fade-up"
       delay={index * 150}
       duration={500}
       className="flex flex-col"
-      style={{
-        transform: index === 1 ? 'translateY(var(--space-6, 24px))' : 'none',
-      }}
+      style={transformStyle}
     >
       {/* Testimonial Card - Using standard large border-radius */}
-      <div
-        style={{
-          background: '#FAFAFA',
-          borderRadius: 'var(--radius-xl, 48px)',
-          padding: 'var(--space-6, 24px)',
-          maxWidth: '360px',
-          margin: '0 auto',
-          border: '2px solid rgba(229, 36, 19, 0.08)',
-        }}
-      >
+      <div style={cardStyle}>
         {/* Item Image */}
-        <div
-          className="overflow-hidden mb-5"
-          style={{
-            borderRadius: '20px',
-            aspectRatio: '4 / 3',
-          }}
-        >
+        <div style={imageContainerStyle}>
           <img
             src={testimonial.image}
             alt={testimonial.itemType}
             className="w-full h-full object-cover"
-            loading="lazy"
+            loading={index === 0 ? 'eager' : 'lazy'}
             decoding="async"
+            fetchPriority={index === 0 ? 'high' : 'low'}
+            style={{
+              willChange: 'auto',
+              backfaceVisibility: 'hidden' as const,
+              aspectRatio: '4 / 3',
+            }}
           />
         </div>
 
         {/* Quote */}
-        <div
-          style={{
-            marginBottom: 'var(--space-4, 16px)',
-          }}
-        >
+        <div style={{ marginBottom: 'var(--space-4, 16px)' }}>
           <p
             className="font-body"
             style={{
@@ -132,20 +139,35 @@ const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }>
       </div>
     </AnimatedSection>
   )
-}
+})
+
+TestimonialCard.displayName = 'TestimonialCard'
 
 const Testimonials: React.FC = () => {
+  const testimonials = useMemo(() => testimonialsData, [])
+
+  const sectionStyle = useMemo(() => ({
+    background: 'var(--color-white, #FFFFFF)',
+    paddingTop: 'var(--section-padding-y, 80px)',
+    paddingBottom: 'var(--section-padding-y, 80px)',
+    zIndex: 2,
+    position: 'relative' as const,
+    contain: 'layout style' as const,
+  }), [])
+
+  const gridStyle = useMemo(() => ({
+    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+    maxWidth: '1200px',
+    margin: '0 auto',
+    gap: 'var(--space-8, 32px)',
+    contain: 'layout style' as const,
+  }), [])
+
   return (
     <section
       id="testimonials"
       className="relative"
-      style={{
-        background: 'var(--color-white, #FFFFFF)',
-        paddingTop: 'var(--section-padding-y, 80px)',
-        paddingBottom: 'var(--section-padding-y, 80px)',
-        zIndex: 2,
-        position: 'relative',
-      }}
+      style={sectionStyle}
     >
       <div className="container-custom relative z-10">
         {/* Section Heading */}
@@ -188,12 +210,8 @@ const Testimonials: React.FC = () => {
 
         {/* Testimonials Grid - Staggered Layout */}
         <div
-          className="grid gap-8 lg:gap-10"
-          style={{
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            maxWidth: '1200px',
-            margin: '0 auto',
-          }}
+          className="grid"
+          style={gridStyle}
         >
           {testimonials.map((testimonial, index) => (
             <TestimonialCard

@@ -239,11 +239,13 @@ const InstagramFeed: React.FC = () => {
                   alt={`Instagram post ${(index % shuffledImages.length) + 1}`}
                   loading={index < 10 ? 'eager' : 'lazy'}
                   decoding="async"
+                  fetchPriority={index < 5 ? 'high' : 'low'}
                   style={{
                     width: '100%',
                     height: '100%',
                     objectFit: 'cover',
                     display: 'block',
+                    aspectRatio: '1 / 1',
                   }}
                 />
               </div>

@@ -141,7 +141,7 @@ const BrandDevelopment: React.FC = () => {
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="auto"
                 className="w-full h-auto"
                 style={{
                   display: 'block',
