@@ -54,37 +54,92 @@ const catalogueItems: CatalogueItem[] = [
 const Catalogue: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null)
   const scrollContainerRef = useRef<HTMLDivElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const section = sectionRef.current
     const scrollContainer = scrollContainerRef.current
-    if (!section || !scrollContainer) return
+    const content = contentRef.current
+    if (!section || !scrollContainer || !content) return
 
     let ticking = false
+    let rafId: number | null = null
+    
+    // Cache dimensions to avoid repeated calculations
+    let cachedSectionHeight = section.offsetHeight
+    let cachedWindowHeight = window.innerHeight
+    let cachedMaxScroll = 0
+    
+    const updateCachedDimensions = () => {
+      cachedSectionHeight = section.offsetHeight
+      cachedWindowHeight = window.innerHeight
+      cachedMaxScroll = content.scrollWidth - scrollContainer.clientWidth
+    }
+    
+    // Initial cache
+    updateCachedDimensions()
+    
+    // Update cache on resize
+    const handleResize = () => {
+      updateCachedDimensions()
+    }
+    window.addEventListener('resize', handleResize, { passive: true })
+
+    let lastProgress = 0
 
     const handleScroll = () => {
       if (ticking) return
       ticking = true
 
-      requestAnimationFrame(() => {
-        const rect = section.getBoundingClientRect()
-        const sectionTop = rect.top
-        const sectionHeight = rect.height
-        const windowHeight = window.innerHeight
+      rafId = requestAnimationFrame(() => {
+        const sectionTop = section.getBoundingClientRect().top
+        const sectionBottom = sectionTop + cachedSectionHeight
         
-        // Calculate max horizontal scroll
-        const maxScrollLeft = scrollContainer.scrollWidth - scrollContainer.clientWidth
+        // Check if section is in the "lock zone" (visible in viewport)
+        const shouldLock = sectionTop <= 0 && sectionTop > -(cachedSectionHeight - cachedWindowHeight)
         
-        // Check if section is in the "lock zone"
-        const shouldLock = sectionTop <= 0 && sectionTop > -(sectionHeight - windowHeight)
+        // Check if we've scrolled past the section (below it)
+        const isPastSection = sectionTop < -(cachedSectionHeight - cachedWindowHeight)
         
-        if (shouldLock && maxScrollLeft > 0) {
-          // Calculate progress through the section (0 to 1)
-          const progress = Math.abs(sectionTop) / (sectionHeight - windowHeight)
-          const clampedProgress = Math.max(0, Math.min(1, progress))
+        // Check if we're above the section (before it)
+        const isBeforeSection = sectionBottom > cachedWindowHeight
+        
+        if (shouldLock && cachedMaxScroll > 0) {
+          // We're in the lock zone - smoothly scroll horizontally
+          content.style.transition = 'none' // Disable transition during active scrolling
           
-          // Set horizontal scroll based on vertical scroll progress
-          scrollContainer.scrollLeft = clampedProgress * maxScrollLeft
+          // Calculate progress through the section (0 to 1)
+          const progress = Math.abs(sectionTop) / (cachedSectionHeight - cachedWindowHeight)
+          const clampedProgress = Math.max(0, Math.min(1, progress))
+          lastProgress = clampedProgress
+          
+          // Use transform instead of scrollLeft for smoother performance
+          const translateX = -clampedProgress * cachedMaxScroll
+          content.style.transform = `translate3d(${translateX}px, 0, 0)`
+        } else if (isPastSection) {
+          // We've scrolled past - keep it at the end
+          if (lastProgress < 1) {
+            // Only add transition if we need to move to the end
+            content.style.transition = 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)'
+            content.style.transform = `translate3d(${-cachedMaxScroll}px, 0, 0)`
+            lastProgress = 1
+          } else {
+            // Already at the end, no transition needed
+            content.style.transition = 'none'
+            content.style.transform = `translate3d(${-cachedMaxScroll}px, 0, 0)`
+          }
+        } else if (isBeforeSection) {
+          // We're before the section - smoothly reset to start
+          if (lastProgress > 0) {
+            // Only add transition if we need to move back to start
+            content.style.transition = 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)'
+            content.style.transform = 'translate3d(0, 0, 0)'
+            lastProgress = 0
+          } else {
+            // Already at start, no transition needed
+            content.style.transition = 'none'
+            content.style.transform = 'translate3d(0, 0, 0)'
+          }
         }
         
         ticking = false
@@ -94,7 +149,11 @@ const Catalogue: React.FC = () => {
     window.addEventListener('scroll', handleScroll, { passive: true })
     handleScroll()
 
-    return () => window.removeEventListener('scroll', handleScroll)
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleResize)
+      if (rafId !== null) cancelAnimationFrame(rafId)
+    }
   }, [])
 
   return (
@@ -103,6 +162,7 @@ const Catalogue: React.FC = () => {
       className="relative"
       style={{ 
         height: '350vh',
+        zIndex: 1,
       }}
     >
       {/* Sticky container */}
@@ -111,6 +171,8 @@ const Catalogue: React.FC = () => {
         style={{ 
           height: '100vh',
           maxHeight: '800px',
+          zIndex: 1,
+          backgroundColor: '#F8F7F3',
         }}
       >
         {/* Top organic wavy edge - White wave overlapping the off-white section */}
@@ -142,23 +204,29 @@ const Catalogue: React.FC = () => {
             backgroundColor: '#F8F7F3',
             paddingTop: 'clamp(70px, 11vw, 110px)',
             paddingBottom: 'clamp(70px, 11vw, 110px)',
+            position: 'relative',
+            zIndex: 1,
           }}
         >
           {/* Horizontally scrollable content */}
           <div 
             ref={scrollContainerRef}
-            className="flex-1 overflow-x-auto overflow-y-hidden catalogue-scroll flex items-center"
+            className="flex-1 overflow-hidden catalogue-scroll flex items-center"
             style={{ 
-              scrollBehavior: 'auto',
-              WebkitOverflowScrolling: 'touch',
+              position: 'relative',
             }}
           >
             <div 
+              ref={contentRef}
               className="flex items-center gap-8 md:gap-16 lg:gap-24 h-full"
               style={{ 
                 minWidth: 'max-content',
                 paddingLeft: 'clamp(48px, 8vw, 120px)',
                 paddingRight: 'clamp(24px, 4vw, 60px)',
+                willChange: 'transform',
+                transform: 'translate3d(0, 0, 0)',
+                backfaceVisibility: 'hidden',
+                perspective: '1000px',
               }}
             >
               {/* Opening text block with graphic */}
@@ -199,8 +267,7 @@ const Catalogue: React.FC = () => {
                       opacity: 0.7,
                       zIndex: 1,
                       pointerEvents: 'none',
-                      transition: 'transform var(--duration-slow) var(--ease-organic), opacity var(--duration-normal)',
-                      willChange: 'transform',
+                      contain: 'layout style paint',
                     }}
                 >
                   <img
@@ -227,8 +294,7 @@ const Catalogue: React.FC = () => {
                     style={{ 
                       width: 'clamp(275px, 35vw, 475px)',
                       transform: `translate3d(0, ${item.offsetY}, 0) rotate(${item.rotate})`,
-                      transition: 'transform var(--duration-slow) var(--ease-organic)',
-                      willChange: 'transform',
+                      contain: 'layout style paint',
                     }}
                   >
                     {item.layout === 'image-top' ? (
@@ -251,15 +317,18 @@ const Catalogue: React.FC = () => {
                               width: 'clamp(250px, 31.25vw, 425px)',
                               height: 'auto',
                               maxHeight: 'clamp(225px, 27.5vw, 350px)',
-                              transition: 'transform var(--duration-normal) var(--ease-bounce)',
                               transform: 'translateZ(0)',
-                              willChange: 'transform',
+                              contain: 'layout style paint',
                             }}
                             onMouseEnter={(e) => {
-                              e.currentTarget.style.transform = 'translateZ(0) scale(1.08)'
+                              requestAnimationFrame(() => {
+                                e.currentTarget.style.transform = 'translateZ(0) scale(1.08)'
+                              })
                             }}
                             onMouseLeave={(e) => {
-                              e.currentTarget.style.transform = 'translateZ(0) scale(1)'
+                              requestAnimationFrame(() => {
+                                e.currentTarget.style.transform = 'translateZ(0) scale(1)'
+                              })
                             }}
                           />
                         </div>
@@ -308,15 +377,18 @@ const Catalogue: React.FC = () => {
                               width: 'clamp(250px, 31.25vw, 425px)',
                               height: 'auto',
                               maxHeight: 'clamp(225px, 27.5vw, 350px)',
-                              transition: 'transform var(--duration-normal) var(--ease-bounce)',
                               transform: 'translateZ(0)',
-                              willChange: 'transform',
+                              contain: 'layout style paint',
                             }}
                             onMouseEnter={(e) => {
-                              e.currentTarget.style.transform = 'translateZ(0) scale(1.08)'
+                              requestAnimationFrame(() => {
+                                e.currentTarget.style.transform = 'translateZ(0) scale(1.08)'
+                              })
                             }}
                             onMouseLeave={(e) => {
-                              e.currentTarget.style.transform = 'translateZ(0) scale(1)'
+                              requestAnimationFrame(() => {
+                                e.currentTarget.style.transform = 'translateZ(0) scale(1)'
+                              })
                             }}
                           />
                         </div>
@@ -332,16 +404,19 @@ const Catalogue: React.FC = () => {
                         width: 'clamp(120px, 15vw, 200px)',
                         transform: `translate3d(0, ${index % 2 === 0 ? '30px' : '-20px'}, 0) rotate(${index % 2 === 0 ? '5deg' : '-3deg'})`,
                         opacity: 0.7,
-                        transition: 'transform var(--duration-slow) var(--ease-organic), opacity var(--duration-normal)',
-                        willChange: 'transform',
+                        contain: 'layout style paint',
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.transform = `translate3d(0, ${index % 2 === 0 ? '30px' : '-20px'}, 0) rotate(${index % 2 === 0 ? '8deg' : '-6deg'}) scale(1.1)`
-                        e.currentTarget.style.opacity = '0.9'
+                        requestAnimationFrame(() => {
+                          e.currentTarget.style.transform = `translate3d(0, ${index % 2 === 0 ? '30px' : '-20px'}, 0) rotate(${index % 2 === 0 ? '8deg' : '-6deg'}) scale(1.1)`
+                          e.currentTarget.style.opacity = '0.9'
+                        })
                       }}
                       onMouseLeave={(e) => {
-                        e.currentTarget.style.transform = `translate3d(0, ${index % 2 === 0 ? '30px' : '-20px'}, 0) rotate(${index % 2 === 0 ? '5deg' : '-3deg'}) scale(1)`
-                        e.currentTarget.style.opacity = '0.7'
+                        requestAnimationFrame(() => {
+                          e.currentTarget.style.transform = `translate3d(0, ${index % 2 === 0 ? '30px' : '-20px'}, 0) rotate(${index % 2 === 0 ? '5deg' : '-3deg'}) scale(1)`
+                          e.currentTarget.style.opacity = '0.7'
+                        })
                       }}
                     >
                       <img
@@ -393,15 +468,23 @@ const Catalogue: React.FC = () => {
         </div>
       </div>
 
-      {/* Hide scrollbar styles */}
+      {/* Performance optimization styles */}
       <style>{`
         .catalogue-scroll {
           scrollbar-width: none;
           -ms-overflow-style: none;
+          contain: layout style paint;
         }
         
         .catalogue-scroll::-webkit-scrollbar {
           display: none;
+        }
+        
+        /* GPU acceleration for smoother scrolling */
+        .catalogue-scroll > div {
+          transform: translate3d(0, 0, 0);
+          backface-visibility: hidden;
+          perspective: 1000px;
         }
       `}</style>
     </section>

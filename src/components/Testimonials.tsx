@@ -146,6 +146,8 @@ const Testimonials: React.FC = () => {
         background: 'var(--color-white, #FFFFFF)',
         paddingTop: 'var(--section-padding-y, 80px)',
         paddingBottom: 'var(--section-padding-y, 80px)',
+        zIndex: 2,
+        position: 'relative',
       }}
     >
       <div className="container-custom relative z-10">
