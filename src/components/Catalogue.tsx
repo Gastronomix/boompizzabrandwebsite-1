@@ -1,16 +1,16 @@
 import React, { useEffect, useRef } from 'react'
 
-// Import images from assets (JPEG only)
-import pizza01 from '../../assets/pizza-images-jpeg/03.jpg'
-import pizza02 from '../../assets/pizza-images-jpeg/07.jpg'
-import outlet01 from '../../assets/outlet-images/IMG_20250720_190905.jpg'
-import outlet02 from '../../assets/outlet-images/IMG_20250829_202339.jpg'
+// Import images from assets (WebP format)
+import pizza01 from '../../assets/pizza-images-jpeg/03.webp'
+import pizza02 from '../../assets/pizza-images-jpeg/07.webp'
+import outlet01 from '../../assets/outlet-images/IMG_20250720_190905.webp'
+import outlet02 from '../../assets/outlet-images/IMG_20250829_202339.webp'
 
 // Import graphics
-import graphic2 from '../../assets/graphics/Graphic2.png'
-import graphic3 from '../../assets/graphics/Graphic3.png'
-import graphic4 from '../../assets/graphics/Graphic4.png'
-import graphic5 from '../../assets/graphics/Graphic5.png'
+import graphic2 from '../../assets/graphics/Graphic2.webp'
+import graphic3 from '../../assets/graphics/Graphic3.webp'
+import graphic4 from '../../assets/graphics/Graphic4.webp'
+import graphic5 from '../../assets/graphics/Graphic5.webp'
 
 interface CatalogueItem {
   image: string

@@ -1,9 +1,9 @@
 import React from 'react'
 import SectionDivider from './SectionDivider'
-import logopng from '../../assets/logopng.png'
-import gastronomixLogo from '../../assets/gastronomix-logo.png'
-import swiggyLogo from '../../assets/swiggy.png'
-import zomatoLogo from '../../assets/square_zomato_logo_new.png'
+import logopng from '../../assets/logopng.webp'
+import gastronomixLogo from '../../assets/gastronomix-logo.webp'
+import swiggyLogo from '../../assets/swiggy.webp'
+import zomatoLogo from '../../assets/square_zomato_logo_new.webp'
 
 // Social Media Icons
 const InstagramIcon: React.FC<{ className?: string; style?: React.CSSProperties }> = ({ className, style }) => (

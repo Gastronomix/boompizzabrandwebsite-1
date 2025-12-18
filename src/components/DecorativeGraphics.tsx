@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react'
-import mushroomsImg from '../../assets/Mushrooms-sm-768x768.png'
-import pizzaDipImg from '../../assets/Pizza-dip-sm-768x768.png'
+import mushroomsImg from '../../assets/Mushrooms-sm-768x768.webp'
+import pizzaDipImg from '../../assets/Pizza-dip-sm-768x768.webp'
 
 interface DecorativeGraphicsProps {
   count?: number

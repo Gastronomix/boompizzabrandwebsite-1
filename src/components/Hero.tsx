@@ -1,27 +1,82 @@
-import React, { useEffect, useState } from 'react'
-import heroImage from '../../assets/heroimage.png'
-import handImage from '../../assets/lefthand.png'
-import rightHandImage from '../../assets/righthand.png'
+import React, { useEffect, useState, useRef } from 'react'
+import heroImage from '../../assets/heroimage.webp'
+import handImage from '../../assets/lefthand.webp'
+import rightHandImage from '../../assets/righthand.webp'
 
 const Hero: React.FC = () => {
   const [scrollY, setScrollY] = useState(0)
+  const sectionRef = useRef<HTMLElement>(null)
+  const pizzaRef = useRef<HTMLDivElement>(null)
+  const handsRef = useRef<HTMLDivElement>(null)
+  const waveRef = useRef<SVGSVGElement>(null)
 
+  // Optimized scroll handler - only update when section is visible
   useEffect(() => {
     let ticking = false
+    let lastScrollY = 0
+    let rafId: number | null = null
+    
     const handleScroll = () => {
       if (ticking) return
       ticking = true
-      requestAnimationFrame(() => {
-        setScrollY(window.scrollY)
+      
+      rafId = requestAnimationFrame(() => {
+        const currentScrollY = window.scrollY
+        // Only update if scroll changed significantly (throttle more aggressively)
+        if (Math.abs(currentScrollY - lastScrollY) > 5) {
+          setScrollY(currentScrollY)
+          lastScrollY = currentScrollY
+        }
         ticking = false
       })
     }
+    
     window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      if (rafId !== null) cancelAnimationFrame(rafId)
+    }
+  }, [])
+
+  // Pause animations when section is off-screen using IntersectionObserver
+  useEffect(() => {
+    if (!sectionRef.current || !pizzaRef.current || !handsRef.current) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const isVisible = entry.isIntersecting && entry.intersectionRatio > 0.1
+          
+          // Pause/resume pizza rotation
+          if (pizzaRef.current) {
+            const pizzaImg = pizzaRef.current.querySelector('.pizza-rotate') as HTMLElement
+            if (pizzaImg) {
+              pizzaImg.style.animationPlayState = isVisible ? 'running' : 'paused'
+            }
+          }
+          
+          // Pause/resume hand shake animations
+          if (handsRef.current) {
+            const handImgs = handsRef.current.querySelectorAll('.hand-shake')
+            handImgs.forEach((hand) => {
+              (hand as HTMLElement).style.animationPlayState = isVisible ? 'running' : 'paused'
+            })
+          }
+        })
+      },
+      { threshold: [0, 0.1, 1], rootMargin: '100px' }
+    )
+
+    observer.observe(sectionRef.current)
+    return () => observer.disconnect()
   }, [])
 
   return (
-    <section className="relative bg-primary-red w-full overflow-hidden" style={{ minHeight: '85vh', paddingBottom: '100px' }}>
+    <section 
+      ref={sectionRef}
+      className="relative bg-primary-red w-full overflow-hidden" 
+      style={{ minHeight: '85vh', paddingBottom: '100px' }}
+    >
       {/* Background "NAMMAMI" text - Subtle watermark effect - 4 evenly spaced rows */}
       {/* Row 1 - Top */}
       <div 
@@ -104,54 +159,57 @@ const Hero: React.FC = () => {
       </div>
       
 
-      {/* Hand reaching from left side - Outside container to align with browser edge */}
-      <div 
-        className="absolute left-0 hand-container"
-        style={{
-          zIndex: 25,
-          top: '75%',
-          transform: 'translateY(-50%)',
-          width: 'clamp(276.25px, 34.53125vw, 483.4375px)',
-          height: 'auto',
-          left: '0'
-        }}
-      >
-        <img
-          src={handImage}
-          alt="Hand reaching for pizza"
-          className="w-full h-full object-contain hand-shake"
-          loading="lazy"
-          decoding="async"
+      {/* Hands container for animation control */}
+      <div ref={handsRef}>
+        {/* Hand reaching from left side - Outside container to align with browser edge */}
+        <div 
+          className="absolute left-0 hand-container"
           style={{
-            filter: 'drop-shadow(0 5px 20px rgba(0, 0, 0, 0.3))',
-            transform: 'translateZ(0)',
+            zIndex: 25,
+            top: '75%',
+            transform: 'translateY(-50%)',
+            width: 'clamp(276.25px, 34.53125vw, 483.4375px)',
+            height: 'auto',
+            left: '0'
           }}
-        />
-      </div>
+        >
+          <img
+            src={handImage}
+            alt="Hand reaching for pizza"
+            className="w-full h-full object-contain hand-shake"
+            loading="lazy"
+            decoding="async"
+            style={{
+              filter: 'drop-shadow(0 5px 20px rgba(0, 0, 0, 0.3))',
+              transform: 'translateZ(0)',
+            }}
+          />
+        </div>
 
-      {/* Hand reaching from right side - Outside container to align with browser edge */}
-      <div 
-        className="absolute right-0 hand-container"
-        style={{
-          zIndex: 25,
-          top: '75%',
-          transform: 'translateY(-50%)',
-          width: 'clamp(276.25px, 34.53125vw, 483.4375px)',
-          height: 'auto',
-          right: '0'
-        }}
-      >
-        <img
-          src={rightHandImage}
-          alt="Hand reaching for pizza"
-          className="w-full h-full object-contain hand-shake"
-          loading="lazy"
-          decoding="async"
+        {/* Hand reaching from right side - Outside container to align with browser edge */}
+        <div 
+          className="absolute right-0 hand-container"
           style={{
-            filter: 'drop-shadow(0 5px 20px rgba(0, 0, 0, 0.3))',
-            transform: 'translateZ(0)',
+            zIndex: 25,
+            top: '75%',
+            transform: 'translateY(-50%)',
+            width: 'clamp(276.25px, 34.53125vw, 483.4375px)',
+            height: 'auto',
+            right: '0'
           }}
-        />
+        >
+          <img
+            src={rightHandImage}
+            alt="Hand reaching for pizza"
+            className="w-full h-full object-contain hand-shake"
+            loading="lazy"
+            decoding="async"
+            style={{
+              filter: 'drop-shadow(0 5px 20px rgba(0, 0, 0, 0.3))',
+              transform: 'translateZ(0)',
+            }}
+          />
+        </div>
       </div>
 
       <div className="container-custom h-full flex flex-col items-center justify-center py-16 md:py-20 relative">
@@ -171,6 +229,7 @@ const Hero: React.FC = () => {
 
         {/* Rotating Pizza Image - Overlaps top text, overlapped by bottom text */}
         <div 
+          ref={pizzaRef}
           className="relative pizza-container"
           style={{
             zIndex: 20,
@@ -241,7 +300,7 @@ const Hero: React.FC = () => {
         </div>
       </div>
 
-      {/* Animated Wavy Section Divider at bottom - smooth wave that moves as you scroll */}
+      {/* Animated Wavy Section Divider at bottom - optimized SVG */}
       <div 
         className="absolute bottom-0 left-0 right-0 overflow-hidden" 
         style={{ 
@@ -249,15 +308,16 @@ const Hero: React.FC = () => {
         }}
       >
         <svg
+          ref={waveRef}
           viewBox="0 0 2880 120"
           preserveAspectRatio="none"
           className="block h-24 md:h-40"
           xmlns="http://www.w3.org/2000/svg"
           style={{
-            transform: `translate3d(${-scrollY * 1.2}px, 0, 0)`,
-            width: '400%',
-            minWidth: '4000px',
-            willChange: 'transform',
+            transform: `translate3d(${-scrollY * 0.8}px, 0, 0)`,
+            width: '200%',
+            minWidth: '2000px',
+            willChange: 'auto',
           }}
         >
           <path
@@ -289,7 +349,7 @@ const Hero: React.FC = () => {
 
         .pizza-rotate {
           animation: pizzaRotate 20s linear infinite;
-          will-change: transform;
+          will-change: auto;
           backface-visibility: hidden;
         }
 
@@ -334,7 +394,7 @@ const Hero: React.FC = () => {
 
         .hand-shake {
           animation: handShake 3s ease-in-out infinite;
-          will-change: transform;
+          will-change: auto;
           backface-visibility: hidden;
         }
 

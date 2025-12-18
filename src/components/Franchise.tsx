@@ -1,6 +1,6 @@
 import React from 'react'
-import graphic1 from '../../assets/graphics/Graphic1.png'
-import graphic6 from '../../assets/graphics/Graphic6.png'
+import graphic1 from '../../assets/graphics/Graphic1.webp'
+import graphic6 from '../../assets/graphics/Graphic6.webp'
 import AnimatedSection from './AnimatedSection'
 
 const Franchise: React.FC = () => {

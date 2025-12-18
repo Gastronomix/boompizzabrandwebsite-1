@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import Button from './Button'
-import logopng from '../../assets/logopng.png'
+import logopng from '../../assets/logopng.webp'
 
 const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)

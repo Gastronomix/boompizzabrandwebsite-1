@@ -2,9 +2,9 @@ import React from 'react'
 import AnimatedSection from './AnimatedSection'
 
 // Import images
-import sourdoughPizza from '../../assets/pizza-images-jpeg/15.jpg'
-import tiramisu from '../../assets/pizza-images-jpeg/26.jpg'
-import calzone from '../../assets/pizza-images-jpeg/03.jpg'
+import sourdoughPizza from '../../assets/pizza-images-jpeg/15.webp'
+import tiramisu from '../../assets/pizza-images-jpeg/26.webp'
+import calzone from '../../assets/pizza-images-jpeg/03.webp'
 
 interface TestimonialData {
   id: number

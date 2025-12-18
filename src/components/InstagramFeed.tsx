@@ -19,10 +19,10 @@ import moreImage14 from '../../assets/moreimages/unnamed (14).webp'
 import moreImage15 from '../../assets/moreimages/unnamed (15).webp'
 
 // Import outlet images
-import outlet01 from '../../assets/outlet-images/IMG_20250720_190905.jpg'
-import outlet02 from '../../assets/outlet-images/IMG_20250829_202339.jpg'
-import outlet03 from '../../assets/outlet-images/IMG_20250920_182619.jpg'
-import outlet04 from '../../assets/outlet-images/WhatsApp Image 2025-09-29 at 5.31.13 PM.jpeg'
+import outlet01 from '../../assets/outlet-images/IMG_20250720_190905.webp'
+import outlet02 from '../../assets/outlet-images/IMG_20250829_202339.webp'
+import outlet03 from '../../assets/outlet-images/IMG_20250920_182619.webp'
+import outlet04 from '../../assets/outlet-images/WhatsApp Image 2025-09-29 at 5.31.13 PM.webp'
 
 // Instagram Icon Component
 const InstagramIcon: React.FC<{ className?: string; style?: React.CSSProperties }> = ({ className, style }) => (
