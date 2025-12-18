@@ -1,6 +1,7 @@
 import React from 'react'
 import graphic1 from '../../assets/graphics/Graphic1.png'
 import graphic6 from '../../assets/graphics/Graphic6.png'
+import AnimatedSection from './AnimatedSection'
 
 const Franchise: React.FC = () => {
   return (
@@ -13,11 +14,13 @@ const Franchise: React.FC = () => {
       }}
     >
       {/* Left Side Graphic */}
-      <div 
+      <AnimatedSection
+        animation="fade-right"
+        delay={200}
+        duration={600}
         className="absolute left-0 pointer-events-none hidden md:block"
         style={{
           zIndex: 1,
-          opacity: 0.75,
           top: '50%',
           transform: 'translateY(-50%) rotate(-12deg)',
           width: 'clamp(80px, 12vw, 180px)',
@@ -33,16 +36,19 @@ const Franchise: React.FC = () => {
           style={{
             filter: 'drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1))',
             transform: 'translateZ(0)',
+            opacity: 0.75,
           }}
         />
-      </div>
+      </AnimatedSection>
 
       {/* Right Side Graphic */}
-      <div 
+      <AnimatedSection
+        animation="fade-left"
+        delay={200}
+        duration={600}
         className="absolute right-0 pointer-events-none hidden md:block"
         style={{
           zIndex: 1,
-          opacity: 0.75,
           top: '50%',
           transform: 'translateY(-50%) rotate(12deg)',
           width: 'clamp(80px, 12vw, 180px)',
@@ -58,9 +64,10 @@ const Franchise: React.FC = () => {
           style={{
             filter: 'drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1))',
             transform: 'translateZ(0)',
+            opacity: 0.75,
           }}
         />
-      </div>
+      </AnimatedSection>
 
       <div className="container-custom relative z-10">
         <div 
@@ -72,94 +79,100 @@ const Franchise: React.FC = () => {
           }}
         >
           {/* Heading - 2 lines, centered */}
-          <h2 
-            className="font-heading uppercase"
-            style={{
-              fontSize: 'var(--text-h3, clamp(1.5rem, 4vw, 2.5rem))',
-              color: 'var(--color-text-primary, #000000)',
-              fontWeight: 'bold',
-              letterSpacing: 'var(--tracking-wide, 0.05em)',
-              lineHeight: 'var(--leading-tight, 1.1)',
-              marginBottom: 'var(--space-4, 16px)',
-            }}
-          >
-            <div>Ready to bring the boom to your city?</div>
-            <div 
-              className="font-body"
-              style={{ 
-                color: 'var(--color-primary-red, #E52413)',
-                fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
+          <AnimatedSection animation="fade-up" delay={0} duration={500}>
+            <h2 
+              className="font-heading uppercase"
+              style={{
+                fontSize: 'var(--text-h3, clamp(1.5rem, 4vw, 2.5rem))',
+                color: 'var(--color-text-primary, #000000)',
+                fontWeight: 'bold',
+                letterSpacing: 'var(--tracking-wide, 0.05em)',
+                lineHeight: 'var(--leading-tight, 1.1)',
+                marginBottom: 'var(--space-4, 16px)',
               }}
             >
-              Let's make it happen.
-            </div>
-          </h2>
+              <div>Ready to bring the boom to your city?</div>
+              <div 
+                className="font-body"
+                style={{ 
+                  color: 'var(--color-primary-red, #E52413)',
+                  fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
+                }}
+              >
+                Let's make it happen.
+              </div>
+            </h2>
+          </AnimatedSection>
 
           {/* Short paragraph */}
-          <p 
-            className="font-body"
-            style={{
-              fontSize: 'var(--text-lg, 1.25rem)',
-              color: 'var(--color-text-primary, #000000)',
-              lineHeight: 'var(--leading-normal, 1.5)',
-              maxWidth: '600px',
-              marginBottom: 'var(--space-2, 8px)',
-              fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
-            }}
-          >
-            Join the Boom Pizza family and bring authentic Neapolitan wood-fired pizza to your neighborhood. We're looking for passionate partners who share our commitment to quality and community.
-          </p>
-
-          {/* Franchise CTA Button */}
-          <div style={{ marginTop: 'var(--space-4, 16px)' }}>
-            <a
-              href="#contact"
-              className="btn-organic btn-primary"
+          <AnimatedSection animation="fade-up" delay={100} duration={500}>
+            <p 
+              className="font-body"
               style={{
                 fontSize: 'var(--text-lg, 1.25rem)',
-                paddingTop: 'var(--space-4, 16px)',
-                paddingBottom: 'var(--space-4, 16px)',
-                paddingLeft: 'var(--space-8, 32px)',
-                paddingRight: 'var(--space-8, 32px)',
-                fontWeight: '700',
-                letterSpacing: '0.02em',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 'var(--space-3, 12px)',
-                width: 'fit-content',
-                borderRadius: '40% 60% 55% 45% / 55% 45% 60% 40%',
-                textDecoration: 'none',
+                color: 'var(--color-text-primary, #000000)',
+                lineHeight: 'var(--leading-normal, 1.5)',
+                maxWidth: '600px',
+                marginBottom: 'var(--space-2, 8px)',
                 fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
-                transition: 'all var(--duration-normal, 0.3s) var(--ease-bounce)',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'scale(1.05)'
-                e.currentTarget.style.boxShadow = 'var(--shadow-lg, 0 8px 32px rgba(229, 36, 19, 0.3))'
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'scale(1)'
-                e.currentTarget.style.boxShadow = 'none'
               }}
             >
-              <span>Become a Franchise Partner</span>
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                style={{ flexShrink: 0 }}
+              Join the Boom Pizza family and bring authentic Neapolitan wood-fired pizza to your neighborhood. We're looking for passionate partners who share our commitment to quality and community.
+            </p>
+          </AnimatedSection>
+
+          {/* Franchise CTA Button */}
+          <AnimatedSection animation="fade-up" delay={200} duration={500}>
+            <div style={{ marginTop: 'var(--space-4, 16px)' }}>
+              <a
+                href="#contact"
+                className="btn-organic btn-primary"
+                style={{
+                  fontSize: 'var(--text-lg, 1.25rem)',
+                  paddingTop: 'var(--space-4, 16px)',
+                  paddingBottom: 'var(--space-4, 16px)',
+                  paddingLeft: 'var(--space-8, 32px)',
+                  paddingRight: 'var(--space-8, 32px)',
+                  fontWeight: '700',
+                  letterSpacing: '0.02em',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 'var(--space-3, 12px)',
+                  width: 'fit-content',
+                  borderRadius: '40% 60% 55% 45% / 55% 45% 60% 40%',
+                  textDecoration: 'none',
+                  fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
+                  transition: 'all var(--duration-normal, 0.3s) var(--ease-bounce)',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = 'scale(1.05)'
+                  e.currentTarget.style.boxShadow = 'var(--shadow-lg, 0 8px 32px rgba(229, 36, 19, 0.3))'
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = 'scale(1)'
+                  e.currentTarget.style.boxShadow = 'none'
+                }}
               >
-                <path
-                  d="M9 5l7 7-7 7"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </a>
-          </div>
+                <span>Become a Franchise Partner</span>
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  style={{ flexShrink: 0 }}
+                >
+                  <path
+                    d="M9 5l7 7-7 7"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </a>
+            </div>
+          </AnimatedSection>
         </div>
       </div>
     </section>
@@ -167,4 +180,3 @@ const Franchise: React.FC = () => {
 }
 
 export default Franchise
-

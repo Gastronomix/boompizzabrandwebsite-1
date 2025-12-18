@@ -3,6 +3,7 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
 import { DivIcon } from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { stores, Store } from '../data/stores'
+import AnimatedSection from './AnimatedSection'
 
 // Custom red marker creator with organic shape - using design system colors
 const createRedMarker = (number: number, isSelected: boolean = false): DivIcon => {
@@ -132,7 +133,7 @@ const StoreLocator: React.FC = () => {
             style={{ gap: 'var(--space-8, 32px)' }}
           >
             {/* Main Heading */}
-            <div style={{ maxWidth: '500px' }}>
+            <AnimatedSection animation="fade-up" delay={0} duration={500} style={{ maxWidth: '500px' }}>
               <h2 
                 className="font-body uppercase"
                 style={{
@@ -173,7 +174,7 @@ const StoreLocator: React.FC = () => {
               >
                 Find your nearest outlet and secure that perfectly blistered crust.
               </p>
-            </div>
+            </AnimatedSection>
 
             {/* Select Location Dropdown */}
             <div 
@@ -453,7 +454,10 @@ const StoreLocator: React.FC = () => {
           </div>
 
           {/* Right Side - Map */}
-          <div 
+          <AnimatedSection 
+            animation="fade-left" 
+            delay={200} 
+            duration={600}
             className="relative order-1 lg:order-2" 
             style={{ 
               height: '550px', 
@@ -522,7 +526,7 @@ const StoreLocator: React.FC = () => {
                 </Marker>
               ))}
             </MapContainer>
-          </div>
+          </AnimatedSection>
         </div>
       </div>
 

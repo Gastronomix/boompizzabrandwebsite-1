@@ -1,4 +1,5 @@
 import React from 'react'
+import AnimatedSection from './AnimatedSection'
 
 // Import images
 import sourdoughPizza from '../../assets/pizza-images-jpeg/15.jpg'
@@ -38,15 +39,11 @@ const testimonials: TestimonialData[] = [
 ]
 
 const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }> = ({ testimonial, index }) => {
-  // Organic radius only for images
-  const imageRadii = [
-    '20px 20px 20px 20px',
-    '20px 20px 20px 20px',
-    '20px 20px 20px 20px',
-  ]
-
   return (
-    <div
+    <AnimatedSection
+      animation="fade-up"
+      delay={index * 150}
+      duration={500}
       className="flex flex-col"
       style={{
         transform: index === 1 ? 'translateY(var(--space-6, 24px))' : 'none',
@@ -67,7 +64,7 @@ const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }>
         <div
           className="overflow-hidden mb-5"
           style={{
-            borderRadius: imageRadii[index],
+            borderRadius: '20px',
             aspectRatio: '4 / 3',
           }}
         >
@@ -133,7 +130,7 @@ const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }>
           </p>
         </div>
       </div>
-    </div>
+    </AnimatedSection>
   )
 }
 
@@ -152,7 +149,10 @@ const Testimonials: React.FC = () => {
     >
       <div className="container-custom relative z-10">
         {/* Section Heading */}
-        <div
+        <AnimatedSection
+          animation="fade-up"
+          delay={0}
+          duration={500}
           className="text-center"
           style={{
             marginBottom: 'var(--space-16, 64px)',
@@ -184,7 +184,7 @@ const Testimonials: React.FC = () => {
           >
             Real love from real pizza lovers in Bangalore
           </p>
-        </div>
+        </AnimatedSection>
 
         {/* Testimonials Grid - Staggered Layout */}
         <div
