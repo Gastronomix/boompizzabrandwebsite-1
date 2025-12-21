@@ -84,10 +84,10 @@ function App() {
         <Hero />
         <BrandDevelopment />
         <Catalogue />
-        <Testimonials />
-        <Franchise />
         <StoreLocator />
         <FeaturedPizzas />
+        <Franchise />
+        <Testimonials />
         <InstagramFeed />
         <Footer />
       </>

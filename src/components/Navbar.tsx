@@ -11,7 +11,7 @@ const Navbar: React.FC = () => {
 
   const navLinks = [
     { label: 'Home', href: '#home' },
-    { label: 'Featured', href: '#featured' },
+    { label: 'Featured', href: '#featured-pizzas' },
     { label: 'Menu', href: '#menu' },
     { label: 'Franchise', href: '#franchise' },
     { label: 'Locations', href: '#stores' },

@@ -15,26 +15,26 @@ interface TestimonialData {
   itemType: string
 }
 
-// Card positioning config for staggered, playful layout with paper-like edges
+  // Card positioning config for staggered, playful layout with paper-like edges
 const cardConfigs = [
   { 
-    offsetY: '-50px', // Higher up
+    offsetY: '-45px', // Increased by 12% from -40px
     rotate: '-4.25deg',
-    borderRadius: '38px 52px 42px 56px / 48px 44px 54px 40px',
+    borderRadius: '34px 47px 38px 50px / 43px 39px 48px 36px', // Increased by 12%
     tapeRotate: '12deg',
     tapeOffsetX: '-18%',
   },
   { 
-    offsetY: '70px', // Lower down
+    offsetY: '63px', // Increased by 12% from 56px
     rotate: '5.1deg',
-    borderRadius: '54px 40px 58px 44px / 42px 56px 38px 52px',
+    borderRadius: '48px 36px 52px 39px / 38px 50px 34px 47px', // Increased by 12%
     tapeRotate: '-15deg',
     tapeOffsetX: '15%',
   },
   { 
-    offsetY: '-25px', // Slightly above middle
+    offsetY: '-22px', // Increased by 12% from -20px
     rotate: '-3.4deg',
-    borderRadius: '44px 58px 38px 50px / 52px 40px 48px 56px',
+    borderRadius: '39px 52px 34px 45px / 47px 36px 43px 50px', // Increased by 12%
     tapeRotate: '8deg',
     tapeOffsetX: '-5%',
   },
@@ -70,26 +70,26 @@ const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }>
   const cardStyle = useMemo(() => ({
     background: '#FAFAFA',
     borderRadius: config.borderRadius,
-    padding: 'var(--space-6, 24px)',
-    maxWidth: '360px',
+    padding: 'calc(var(--space-6, 24px) * 0.896)', // Increased by 12% from 0.8
+    maxWidth: '323px', // Increased by 12% from 288px
     margin: '0 auto',
-    border: '2.5px solid rgba(229, 36, 19, 0.12)',
-    boxShadow: '0 12px 40px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.06)',
+    border: '2px solid rgba(229, 36, 19, 0.12)',
+    boxShadow: '0 10px 32px rgba(0, 0, 0, 0.1), 0 3px 10px rgba(0, 0, 0, 0.06)',
     position: 'relative' as const,
   }), [config.borderRadius])
 
-  // More playful, uneven image container borders
+  // More playful, uneven image container borders (increased by 12%)
   const imageRadii = [
-    '22px 28px 24px 32px / 28px 22px 32px 24px',
-    '28px 22px 32px 24px / 24px 28px 22px 32px',
-    '24px 32px 22px 28px / 26px 24px 30px 28px',
+    '20px 25px 21px 29px / 25px 20px 29px 21px',
+    '25px 20px 29px 21px / 21px 25px 20px 29px',
+    '21px 29px 20px 25px / 24px 21px 27px 25px',
   ]
 
   const imageContainerStyle = useMemo(() => ({
     borderRadius: imageRadii[index % 3],
     aspectRatio: '4 / 3',
     overflow: 'hidden' as const,
-    marginBottom: 'var(--space-5, 20px)',
+    marginBottom: 'calc(var(--space-5, 20px) * 0.896)', // Increased by 12% from 0.8
     contain: 'layout style paint' as const,
     boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.08)',
   }), [index])
@@ -102,10 +102,10 @@ const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }>
 
   const tapeStyle = useMemo(() => ({
     position: 'absolute' as const,
-    top: '-65px',
+    top: '-58px', // Increased by 12% from -52px
     left: '50%',
     transform: `translateX(calc(-50% + ${config.tapeOffsetX})) rotate(${config.tapeRotate})`,
-    width: 'clamp(120px, 24vw, 170px)',
+    width: 'clamp(108px, 21.5vw, 152px)', // Increased by 12% from 96px/136px
     height: 'auto',
     zIndex: 10,
     pointerEvents: 'none' as const,
@@ -150,11 +150,11 @@ const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }>
         </div>
 
         {/* Quote */}
-        <div style={{ marginBottom: 'var(--space-4, 16px)' }}>
+        <div style={{ marginBottom: 'calc(var(--space-4, 16px) * 0.896)' }}>
           <p
             className="font-body"
             style={{
-              fontSize: 'var(--text-base, 1rem)',
+              fontSize: 'calc(var(--text-base, 1rem) * 0.896)', // Increased by 12% from 0.8
               lineHeight: 'var(--leading-normal, 1.5)',
               color: 'var(--color-text-primary, #000000)',
               fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
@@ -167,20 +167,20 @@ const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }>
         {/* Testimonee Info */}
         <div
           style={{
-            paddingTop: 'var(--space-4, 16px)',
-            marginTop: 'var(--space-2, 8px)',
+            paddingTop: 'calc(var(--space-4, 16px) * 0.896)',
+            marginTop: 'calc(var(--space-2, 8px) * 0.896)',
           }}
         >
           {/* Name */}
           <p
             className="font-heading uppercase"
             style={{
-              fontSize: 'var(--text-lg, 1.25rem)',
+              fontSize: 'calc(var(--text-lg, 1.25rem) * 0.896)', // Increased by 12% from 0.8
               fontWeight: 'bold',
               color: 'var(--color-text-primary, #000000)',
               letterSpacing: 'var(--tracking-wide, 0.05em)',
               fontFamily: 'var(--font-heading, "Crossfit Bold", sans-serif)',
-              marginBottom: 'var(--space-1, 4px)',
+              marginBottom: 'calc(var(--space-1, 4px) * 0.896)',
             }}
           >
             {testimonial.name}
@@ -189,7 +189,7 @@ const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }>
           <p
             className="font-body"
             style={{
-              fontSize: 'var(--text-sm, 0.875rem)',
+              fontSize: 'calc(var(--text-sm, 0.875rem) * 0.896)', // Increased by 12% from 0.8
               color: 'var(--color-primary-red, #E52413)',
               fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
             }}
@@ -215,15 +215,17 @@ const Testimonials: React.FC = () => {
     zIndex: 2,
     position: 'relative' as const,
     contain: 'layout style' as const,
+    borderTop: 'none',
+    borderBottom: 'none',
   }), [])
 
   const gridStyle = useMemo(() => ({
-    gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(269px, 1fr))', // Increased by 12% from 240px
     maxWidth: '1200px',
     margin: '0 auto',
-    gap: 'clamp(32px, 5vw, 48px)',
-    paddingTop: '110px', // Space for tape sticking out
-    paddingBottom: '120px', // Space for staggered cards
+    gap: 'clamp(29px, 4.5vw, 43px)', // Increased by 12% from 26px/38px
+    paddingTop: '60px',
+    paddingBottom: '108px', // Increased by 12% from 96px
     paddingLeft: 'var(--space-4, 16px)',
     paddingRight: 'var(--space-4, 16px)',
     contain: 'layout style' as const,
@@ -244,8 +246,8 @@ const Testimonials: React.FC = () => {
           duration={500}
           className="text-center"
           style={{
-            marginTop: 'var(--space-18, 64px)',
-            marginBottom: 'var(--space-2, 0px)',
+            marginTop: 'var(--space-8, 32px)', // Reduced from 64px to bring closer
+            marginBottom: 'var(--space-4, 16px)', // Added margin to separate from cards
           }}
         >
           <h2
@@ -257,7 +259,7 @@ const Testimonials: React.FC = () => {
               letterSpacing: 'var(--tracking-wide, 0.05em)',
               lineHeight: 'var(--leading-tight, 1.1)',
               fontFamily: 'var(--font-heading, "Crossfit Bold", sans-serif)',
-              marginBottom: 'var(--space-4, 16px)',
+              marginBottom: 'var(--space-3, 12px)', // Reduced spacing
             }}
           >
             WHAT THE GANG SAYS
@@ -270,6 +272,7 @@ const Testimonials: React.FC = () => {
               fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
               maxWidth: '500px',
               margin: '0 auto',
+              marginBottom: 'var(--space-2, 8px)', // Reduced spacing
             }}
           >
             Real love from real pizza lovers in Bangalore
@@ -295,9 +298,9 @@ const Testimonials: React.FC = () => {
           @media (max-width: 768px) {
             .testimonials-grid {
               grid-template-columns: 1fr !important;
-              padding-top: 80px !important;
-              padding-bottom: 60px !important;
-              gap: var(--space-8, 32px) !important;
+              padding-top: 40px !important;
+              padding-bottom: 54px !important; // Increased by 12% from 48px
+              gap: calc(var(--space-8, 32px) * 0.896) !important; // Increased by 12% from 0.8
             }
             
             .testimonial-card-wrapper {

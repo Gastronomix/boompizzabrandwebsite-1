@@ -13,6 +13,8 @@ const Franchise: React.FC = () => {
       style={{
         paddingTop: 'var(--section-padding-y, 80px)',
         paddingBottom: 'var(--section-padding-y, 80px)',
+        borderTop: 'none',
+        borderBottom: 'none',
       }}
     >
       {/* Left Side Graphic */}

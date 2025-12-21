@@ -429,11 +429,12 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
         className="floating-graphic graphic-1"
         style={{
           position: 'absolute',
-          top: '15%',
-          left: '8%',
+          top: '10%',
+          left: '5%',
           width: 'clamp(60px, 8vw, 100px)',
           height: 'auto',
           opacity: 0.15,
+          zIndex: 0,
         }}
       />
       <img
@@ -442,11 +443,12 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
         className="floating-graphic graphic-2"
         style={{
           position: 'absolute',
-          bottom: '20%',
-          right: '12%',
+          bottom: '18%',
+          right: '8%',
           width: 'clamp(50px, 7vw, 85px)',
           height: 'auto',
           opacity: 0.12,
+          zIndex: 0,
         }}
       />
       <img
@@ -455,11 +457,12 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
         className="floating-graphic graphic-3"
         style={{
           position: 'absolute',
-          top: '60%',
-          left: '5%',
+          bottom: '35%',
+          left: '3%',
           width: 'clamp(55px, 7.5vw, 90px)',
           height: 'auto',
           opacity: 0.18,
+          zIndex: 0,
         }}
       />
       <img
@@ -468,11 +471,12 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
         className="floating-graphic graphic-4"
         style={{
           position: 'absolute',
-          top: '25%',
-          right: '8%',
+          top: '22%',
+          right: '5%',
           width: 'clamp(45px, 6vw, 75px)',
           height: 'auto',
           opacity: 0.14,
+          zIndex: 0,
         }}
       />
       <img
@@ -481,11 +485,12 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
         className="floating-graphic graphic-5"
         style={{
           position: 'absolute',
-          bottom: '15%',
-          left: '10%',
+          bottom: '12%',
+          left: '12%',
           width: 'clamp(50px, 7vw, 80px)',
           height: 'auto',
           opacity: 0.16,
+          zIndex: 0,
         }}
       />
       <img
@@ -494,11 +499,12 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
         className="floating-graphic graphic-6"
         style={{
           position: 'absolute',
-          top: '45%',
-          right: '5%',
+          top: '50%',
+          right: '3%',
           width: 'clamp(55px, 7.5vw, 95px)',
           height: 'auto',
           opacity: 0.13,
+          zIndex: 0,
         }}
       />
       <img
@@ -507,11 +513,12 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
         className="floating-graphic graphic-7"
         style={{
           position: 'absolute',
-          bottom: '30%',
-          left: '3%',
+          top: '65%',
+          left: '8%',
           width: 'clamp(48px, 6.5vw, 78px)',
           height: 'auto',
           opacity: 0.17,
+          zIndex: 0,
         }}
       />
 
@@ -675,6 +682,77 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
 
         .circle-3 {
           animation-delay: 0.8s;
+        }
+
+        /* Prevent graphics overlap on smaller screens */
+        @media (max-width: 768px) {
+          .floating-graphic {
+            width: clamp(40px, 6vw, 65px) !important;
+          }
+          
+          .graphic-1 {
+            top: 8% !important;
+            left: 2% !important;
+          }
+          
+          .graphic-2 {
+            bottom: 15% !important;
+            right: 3% !important;
+          }
+          
+          .graphic-3 {
+            bottom: 30% !important;
+            left: 1% !important;
+          }
+          
+          .graphic-4 {
+            top: 18% !important;
+            right: 2% !important;
+          }
+          
+          .graphic-5 {
+            bottom: 10% !important;
+            left: 8% !important;
+          }
+          
+          .graphic-6 {
+            top: 45% !important;
+            right: 1% !important;
+          }
+          
+          .graphic-7 {
+            top: 60% !important;
+            left: 5% !important;
+          }
+        }
+
+        @media (max-width: 480px) {
+          /* Hide some graphics on very small screens to prevent overlap */
+          .graphic-3,
+          .graphic-5,
+          .graphic-7 {
+            display: none;
+          }
+          
+          .graphic-1 {
+            top: 10% !important;
+            left: 5% !important;
+          }
+          
+          .graphic-2 {
+            bottom: 15% !important;
+            right: 5% !important;
+          }
+          
+          .graphic-4 {
+            top: 20% !important;
+            right: 5% !important;
+          }
+          
+          .graphic-6 {
+            top: 50% !important;
+            right: 5% !important;
+          }
         }
       `}</style>
     </div>
