@@ -58,6 +58,8 @@ import outlet04 from '../../assets/outlet-images/WhatsApp Image 2025-09-29 at 5.
 
 // Brand development video
 import ovenVideo from '../../assets/ovenvideo.mp4'
+// Catalogue video
+import doughVideo from '../../assets/C0024.mp4'
 
 interface LoadingScreenProps {
   onLoadingComplete: () => void
@@ -82,17 +84,19 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
   // Priority 2: Brand development video
   const priority2Video = useMemo(() => ovenVideo, [])
 
-  // Priority 3: Catalogue section images
+  // Priority 3: Catalogue section images and video
   const priority3Images = useMemo(() => [
     pizza03,  // Used in catalogue
     pizza07,  // Used in catalogue
-    outlet01, // Used in catalogue
-    outlet02, // Used in catalogue
+    outlet02, // Used in catalogue (outlet01 replaced with video)
     graphic2, // Used in catalogue
     graphic3, // Used in catalogue
     graphic4, // Used in catalogue
     graphic5, // Used in catalogue
   ], [])
+  
+  // Priority 3.5: Catalogue video (load after images start, but before testimonials)
+  const priority3Video = useMemo(() => doughVideo, [])
 
   // Priority 4: Testimonials images
   const priority4Images = useMemo(() => [
@@ -136,7 +140,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
   ], [])
 
   const totalAssets = useMemo(() => 
-    priority1Images.length + 1 + priority3Images.length + priority4Images.length + priority5Images.length + otherImages.length,
+    priority1Images.length + 1 + priority3Images.length + 1 + priority4Images.length + priority5Images.length + otherImages.length,
     [priority1Images.length, priority3Images.length, priority4Images.length, priority5Images.length, otherImages.length]
   )
 
@@ -197,9 +201,9 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
       img.fetchPriority = priority
     }
 
-    const loadVideo = (src: string) => {
+    const loadVideo = (src: string, preloadType: 'auto' | 'metadata' = 'auto') => {
       const video = document.createElement('video')
-      video.preload = 'auto'
+      video.preload = preloadType
       video.muted = true
       
       video.onloadeddata = () => {
@@ -245,26 +249,31 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
       })
     }, 200)
 
+    // Priority 3.5: Catalogue video (load after catalogue images start, with metadata only for optimization)
+    setTimeout(() => {
+      loadVideo(priority3Video, 'metadata')
+    }, 400)
+
     // Priority 4: Testimonials images (load after catalogue)
     setTimeout(() => {
       priority4Images.forEach((src) => {
         loadImage(src, 'high')
       })
-    }, 300)
+    }, 500)
 
     // Priority 5: Instagram scroll images (load last, low priority)
     setTimeout(() => {
       priority5Images.forEach((src) => {
         loadImage(src, 'low')
       })
-    }, 400)
+    }, 600)
 
     // Other images (load in background)
     setTimeout(() => {
       otherImages.forEach((src) => {
         loadImage(src, 'low')
       })
-    }, 500)
+    }, 700)
 
     // Maximum loading time: 5.5 seconds
     const maxTimer = setTimeout(() => {
@@ -276,7 +285,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
     return () => {
       clearTimeout(maxTimer)
     }
-  }, [onLoadingComplete, totalAssets, priority1Images, priority2Video, priority3Images, priority4Images, priority5Images, otherImages])
+  }, [onLoadingComplete, totalAssets, priority1Images, priority2Video, priority3Images, priority3Video, priority4Images, priority5Images, otherImages])
 
   return (
     <div

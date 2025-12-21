@@ -284,7 +284,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
                     Email
                   </p>
                   <a
-                    href="mailto:contact@boompizza.com"
+                    href="mailto:contact@boompizza.in"
                     className="font-body"
                     style={{
                       fontSize: 'var(--text-lg, 1.25rem)',
@@ -297,7 +297,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
                     onMouseEnter={(e) => e.currentTarget.style.opacity = '0.8'}
                     onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
                   >
-                    contact@boompizza.com
+                    contact@boompizza.in
                   </a>
                 </div>
               </div>

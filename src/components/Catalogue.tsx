@@ -3,8 +3,8 @@ import React, { useEffect, useRef, useState } from 'react'
 // Import images from assets (WebP format)
 import pizza01 from '../../assets/pizza-images-jpeg/03.webp'
 import pizza02 from '../../assets/pizza-images-jpeg/07.webp'
-import outlet01 from '../../assets/outlet-images/IMG_20250720_190905.webp'
 import outlet02 from '../../assets/outlet-images/IMG_20250829_202339.webp'
+import doughVideo from '../../assets/C0024.mp4'
 
 // Import graphics
 import graphic2 from '../../assets/graphics/Graphic2.webp'
@@ -13,7 +13,8 @@ import graphic4 from '../../assets/graphics/Graphic4.webp'
 import graphic5 from '../../assets/graphics/Graphic5.webp'
 
 interface CatalogueItem {
-  image: string
+  image?: string
+  video?: string
   text: string
   layout: 'image-top' | 'text-top'
   offsetY: string // For uneven positioning
@@ -29,7 +30,7 @@ const catalogueItems: CatalogueItem[] = [
     rotate: '-2deg',
   },
   {
-    image: outlet01,
+    video: doughVideo,
     text: "Fresh dough stretched by hand, never rolled.",
     layout: 'text-top',
     offsetY: '-15px',
@@ -56,12 +57,12 @@ const Catalogue: React.FC = () => {
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
   const [imagesLoaded, setImagesLoaded] = useState(false)
+  const doughVideoRef = useRef<HTMLVideoElement>(null)
   
   // All images used in the catalogue section
   const allCatalogueImages = [
     pizza01,
     pizza02,
-    outlet01,
     outlet02,
     graphic2,
     graphic3,
@@ -104,6 +105,33 @@ const Catalogue: React.FC = () => {
       
       img.src = src
     })
+  }, [])
+
+  // Handle video loading with IntersectionObserver for lazy loading
+  useEffect(() => {
+    const video = doughVideoRef.current
+    if (!video) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            // Video is visible, start loading and playing
+            if (video.readyState === 0) {
+              video.load()
+            }
+            observer.unobserve(video)
+          }
+        })
+      },
+      { rootMargin: '100px' }
+    )
+
+    observer.observe(video)
+
+    return () => {
+      observer.disconnect()
+    }
   }, [])
   
   useEffect(() => {
@@ -209,18 +237,15 @@ const Catalogue: React.FC = () => {
   return (
     <section 
       ref={sectionRef}
-      className="relative"
+      className="relative catalogue-section"
       style={{ 
-        height: '350vh',
         zIndex: 1,
       }}
     >
       {/* Sticky container */}
       <div 
-        className="sticky top-0 left-0 w-full overflow-hidden"
+        className="sticky top-0 left-0 w-full overflow-hidden catalogue-sticky"
         style={{ 
-          height: '100vh',
-          maxHeight: '800px',
           zIndex: 1,
           backgroundColor: '#F8F7F3',
         }}
@@ -281,7 +306,7 @@ const Catalogue: React.FC = () => {
             >
               {/* Opening text block with graphic */}
               <div 
-                className="flex-shrink-0 relative"
+                className="flex-shrink-0 relative catalogue-text-block"
                 style={{ 
                   width: 'clamp(350px, 55vw, 700px)',
                   paddingRight: 'clamp(40px, 8vw, 120px)',
@@ -291,7 +316,7 @@ const Catalogue: React.FC = () => {
                 }}
               >
                 <h2 
-                  className="font-heading uppercase"
+                  className="font-heading uppercase catalogue-heading"
                   style={{ 
                     fontSize: 'clamp(2rem, 5vw, 4rem)',
                     color: 'var(--color-black)',
@@ -320,22 +345,22 @@ const Catalogue: React.FC = () => {
                       contain: 'layout style paint',
                     }}
                 >
-                  <img
-                    src={graphic3}
-                    alt="Decorative graphic"
-                    className="block"
-                    loading="eager"
-                    decoding="async"
-                    fetchPriority="high"
-                    style={{
-                      width: 'clamp(120px, 18vw, 200px)',
-                      height: 'auto',
-                      filter: 'drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15))',
-                      transform: 'translateZ(0)',
-                      opacity: imagesLoaded ? 1 : 0,
-                      transition: 'opacity 0.3s ease-in-out',
-                    }}
-                  />
+                    <img
+                      src={graphic3}
+                      alt="Decorative graphic"
+                      className="block catalogue-graphic"
+                      loading="eager"
+                      decoding="async"
+                      fetchPriority="high"
+                      style={{
+                        width: 'clamp(120px, 18vw, 200px)',
+                        height: 'auto',
+                        filter: 'drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15))',
+                        transform: 'translateZ(0)',
+                        opacity: imagesLoaded ? 1 : 0,
+                        transition: 'opacity 0.3s ease-in-out',
+                      }}
+                    />
                 </div>
               </div>
 
@@ -343,18 +368,23 @@ const Catalogue: React.FC = () => {
               {catalogueItems.map((item, index) => (
                 <React.Fragment key={index}>
                   <div 
-                    className="flex-shrink-0 flex flex-col items-center"
+                    className="flex-shrink-0 catalogue-item-outer"
                     style={{ 
-                      width: 'clamp(275px, 35vw, 475px)',
                       transform: `translate3d(0, ${item.offsetY}, 0) rotate(${item.rotate})`,
                       contain: 'layout style paint',
                     }}
                   >
+                    <div 
+                      className="flex flex-col items-center catalogue-item-inner"
+                      style={{ 
+                        width: 'clamp(275px, 35vw, 475px)',
+                      }}
+                    >
                     {item.layout === 'image-top' ? (
                       <>
-                        {/* Image on top */}
+                        {/* Image or Video on top */}
                         <div 
-                          className="relative overflow-hidden"
+                          className="relative overflow-hidden catalogue-image-container"
                           style={{
                             borderRadius: 'var(--radius-lg)',
                             boxShadow: '0 8px 32px rgba(0, 0, 0, 0.18)',
@@ -362,39 +392,73 @@ const Catalogue: React.FC = () => {
                             minHeight: 'clamp(225px, 27.5vw, 350px)',
                           }}
                         >
-                          <img
-                            src={item.image}
-                            alt={`Pizza ${index + 1}`}
-                            className="block object-cover"
-                            loading="eager"
-                            decoding="async"
-                            fetchPriority="high"
-                            style={{
-                              width: '100%',
-                              height: '100%',
-                              minHeight: 'clamp(225px, 27.5vw, 350px)',
-                              objectFit: 'cover',
-                              transform: 'translateZ(0)',
-                              contain: 'layout style paint',
-                              opacity: imagesLoaded ? 1 : 0,
-                              transition: 'opacity 0.3s ease-in-out',
-                              aspectRatio: '4 / 3',
-                            }}
-                            onMouseEnter={(e) => {
-                              requestAnimationFrame(() => {
-                                e.currentTarget.style.transform = 'translateZ(0) scale(1.08)'
-                              })
-                            }}
-                            onMouseLeave={(e) => {
-                              requestAnimationFrame(() => {
-                                e.currentTarget.style.transform = 'translateZ(0) scale(1)'
-                              })
-                            }}
-                          />
+                          {item.video ? (
+                            <video
+                              ref={index === 1 ? doughVideoRef : null}
+                              autoPlay
+                              muted
+                              loop
+                              playsInline
+                              preload="metadata"
+                              className="block object-cover"
+                              style={{
+                                width: '100%',
+                                height: '100%',
+                                minHeight: 'clamp(225px, 27.5vw, 350px)',
+                                objectFit: 'cover',
+                                transform: 'translateZ(0)',
+                                contain: 'layout style paint',
+                                aspectRatio: '4 / 3',
+                              }}
+                              onMouseEnter={(e) => {
+                                requestAnimationFrame(() => {
+                                  e.currentTarget.style.transform = 'translateZ(0) scale(1.08)'
+                                })
+                              }}
+                              onMouseLeave={(e) => {
+                                requestAnimationFrame(() => {
+                                  e.currentTarget.style.transform = 'translateZ(0) scale(1)'
+                                })
+                              }}
+                            >
+                              <source src={item.video} type="video/mp4" />
+                              Your browser does not support the video tag.
+                            </video>
+                          ) : (
+                            <img
+                              src={item.image}
+                              alt={`Pizza ${index + 1}`}
+                              className="block object-cover"
+                              loading="eager"
+                              decoding="async"
+                              fetchPriority="high"
+                              style={{
+                                width: '100%',
+                                height: '100%',
+                                minHeight: 'clamp(225px, 27.5vw, 350px)',
+                                objectFit: 'cover',
+                                transform: 'translateZ(0)',
+                                contain: 'layout style paint',
+                                opacity: imagesLoaded ? 1 : 0,
+                                transition: 'opacity 0.3s ease-in-out',
+                                aspectRatio: '4 / 3',
+                              }}
+                              onMouseEnter={(e) => {
+                                requestAnimationFrame(() => {
+                                  e.currentTarget.style.transform = 'translateZ(0) scale(1.08)'
+                                })
+                              }}
+                              onMouseLeave={(e) => {
+                                requestAnimationFrame(() => {
+                                  e.currentTarget.style.transform = 'translateZ(0) scale(1)'
+                                })
+                              }}
+                            />
+                          )}
                         </div>
                         {/* Text below */}
                         <p 
-                          className="font-body text-center mt-6"
+                          className="font-body text-center mt-6 catalogue-text"
                           style={{
                             fontSize: 'clamp(1.25rem, 2.5vw, 1.6875rem)',
                             color: 'var(--color-text-primary)',
@@ -409,7 +473,7 @@ const Catalogue: React.FC = () => {
                       <>
                         {/* Text on top */}
                         <p 
-                          className="font-body text-center mb-6"
+                          className="font-body text-center mb-6 catalogue-text"
                           style={{
                             fontSize: 'clamp(1.25rem, 2.5vw, 1.6875rem)',
                             color: 'var(--color-text-primary)',
@@ -419,9 +483,9 @@ const Catalogue: React.FC = () => {
                         >
                           {item.text}
                         </p>
-                        {/* Image below */}
+                        {/* Image or Video below */}
                         <div 
-                          className="relative overflow-hidden"
+                          className="relative overflow-hidden catalogue-image-container"
                           style={{
                             borderRadius: 'var(--radius-lg)',
                             boxShadow: '0 8px 32px rgba(0, 0, 0, 0.18)',
@@ -429,38 +493,73 @@ const Catalogue: React.FC = () => {
                             minHeight: 'clamp(225px, 27.5vw, 350px)',
                           }}
                         >
-                          <img
-                            src={item.image}
-                            alt={`Pizza ${index + 1}`}
-                            className="block object-cover"
-                            loading="eager"
-                            decoding="async"
-                            fetchPriority="high"
-                            style={{
-                              width: '100%',
-                              height: '100%',
-                              minHeight: 'clamp(225px, 27.5vw, 350px)',
-                              objectFit: 'cover',
-                              transform: 'translateZ(0)',
-                              contain: 'layout style paint',
-                              opacity: imagesLoaded ? 1 : 0,
-                              transition: 'opacity 0.3s ease-in-out',
-                              aspectRatio: '4 / 3',
-                            }}
-                            onMouseEnter={(e) => {
-                              requestAnimationFrame(() => {
-                                e.currentTarget.style.transform = 'translateZ(0) scale(1.08)'
-                              })
-                            }}
-                            onMouseLeave={(e) => {
-                              requestAnimationFrame(() => {
-                                e.currentTarget.style.transform = 'translateZ(0) scale(1)'
-                              })
-                            }}
-                          />
+                          {item.video ? (
+                            <video
+                              ref={index === 1 ? doughVideoRef : null}
+                              autoPlay
+                              muted
+                              loop
+                              playsInline
+                              preload="metadata"
+                              className="block object-cover"
+                              style={{
+                                width: '100%',
+                                height: '100%',
+                                minHeight: 'clamp(225px, 27.5vw, 350px)',
+                                objectFit: 'cover',
+                                transform: 'translateZ(0)',
+                                contain: 'layout style paint',
+                                aspectRatio: '4 / 3',
+                              }}
+                              onMouseEnter={(e) => {
+                                requestAnimationFrame(() => {
+                                  e.currentTarget.style.transform = 'translateZ(0) scale(1.08)'
+                                })
+                              }}
+                              onMouseLeave={(e) => {
+                                requestAnimationFrame(() => {
+                                  e.currentTarget.style.transform = 'translateZ(0) scale(1)'
+                                })
+                              }}
+                            >
+                              <source src={item.video} type="video/mp4" />
+                              Your browser does not support the video tag.
+                            </video>
+                          ) : (
+                            <img
+                              src={item.image}
+                              alt={`Pizza ${index + 1}`}
+                              className="block object-cover"
+                              loading="eager"
+                              decoding="async"
+                              fetchPriority="high"
+                              style={{
+                                width: '100%',
+                                height: '100%',
+                                minHeight: 'clamp(225px, 27.5vw, 350px)',
+                                objectFit: 'cover',
+                                transform: 'translateZ(0)',
+                                contain: 'layout style paint',
+                                opacity: imagesLoaded ? 1 : 0,
+                                transition: 'opacity 0.3s ease-in-out',
+                                aspectRatio: '4 / 3',
+                              }}
+                              onMouseEnter={(e) => {
+                                requestAnimationFrame(() => {
+                                  e.currentTarget.style.transform = 'translateZ(0) scale(1.08)'
+                                })
+                              }}
+                              onMouseLeave={(e) => {
+                                requestAnimationFrame(() => {
+                                  e.currentTarget.style.transform = 'translateZ(0) scale(1)'
+                                })
+                              }}
+                            />
+                          )}
                         </div>
                       </>
                     )}
+                    </div>
                   </div>
                   
                   {/* Decorative graphics between items */}
@@ -489,7 +588,7 @@ const Catalogue: React.FC = () => {
                       <img
                         src={[graphic4, graphic5, graphic2][index % 3]}
                         alt="Decorative graphic"
-                        className="block"
+                        className="block catalogue-graphic"
                         loading="eager"
                         decoding="async"
                         fetchPriority="high"
@@ -540,6 +639,26 @@ const Catalogue: React.FC = () => {
 
       {/* Performance optimization styles */}
       <style>{`
+        .catalogue-section {
+          height: 350vh;
+        }
+        
+        .catalogue-sticky {
+          height: 100vh;
+          max-height: 800px;
+        }
+        
+        @media (max-width: 768px) {
+          .catalogue-section {
+            height: 242vh;
+          }
+          
+          .catalogue-sticky {
+            height: 70vh;
+            max-height: 600px;
+          }
+        }
+        
         .catalogue-scroll {
           scrollbar-width: none;
           -ms-overflow-style: none;

@@ -112,7 +112,17 @@ const Navbar: React.FC = () => {
 
           {/* Mobile Menu */}
           {isMenuOpen && (
-            <div className="lg:hidden mt-4 pb-4 border-t-2 border-primary-red/20 pt-4">
+            <div 
+              className="lg:hidden mt-4 pt-4 -mx-6 px-6 pb-6 bg-white border-t-2 border-primary-red/20"
+              style={{
+                marginBottom: '-30px',
+                position: 'relative',
+                zIndex: 10,
+                borderRadius: '0',
+                borderBottomLeftRadius: '0',
+                borderBottomRightRadius: '0',
+              }}
+            >
               <div className="flex flex-col gap-4">
                 {navLinks.map((link) => (
                   <a

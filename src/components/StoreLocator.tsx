@@ -5,6 +5,33 @@ import 'leaflet/dist/leaflet.css'
 import { stores, Store } from '../data/stores'
 import AnimatedSection from './AnimatedSection'
 
+// Google Maps Icon Component
+const GoogleMapsIcon: React.FC<{ size?: number; className?: string }> = ({ size = 20, className }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+  >
+    <path
+      d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"
+      fill="currentColor"
+    />
+  </svg>
+)
+
+// Function to generate Google Maps URL
+const getGoogleMapsUrl = (lat: number, lng: number, address?: string): string => {
+  if (address) {
+    // Use address for better accuracy
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`
+  }
+  // Fallback to coordinates
+  return `https://www.google.com/maps?q=${lat},${lng}`
+}
+
 // Custom red marker creator with organic shape - using design system colors
 const createRedMarker = (number: number, isSelected: boolean = false): DivIcon => {
   const size = isSelected ? 50 : 42
@@ -449,6 +476,43 @@ const StoreLocator: React.FC = () => {
                     </div>
                   )}
                 </div>
+
+                {/* Google Maps Link - Always show when location is selected, below Average Price */}
+                <div style={{ marginTop: 'var(--space-4, 16px)' }}>
+                  <a
+                    href={getGoogleMapsUrl(selectedStore.lat, selectedStore.lng, selectedStore.address)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 'var(--space-2, 8px)',
+                      color: 'var(--color-primary-red, #E52413)',
+                      textDecoration: 'none',
+                      fontSize: 'var(--text-base, 1rem)',
+                      fontFamily: 'var(--font-body)',
+                      fontWeight: 'bold',
+                      padding: 'var(--space-2, 8px) var(--space-4, 16px)',
+                      borderRadius: 'var(--radius-organic-1, 40% 60% 55% 45% / 55% 45% 60% 40%)',
+                      border: '2px solid var(--color-primary-red, #E52413)',
+                      background: 'transparent',
+                      transition: 'all var(--duration-normal, 300ms) var(--ease-bounce)',
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.background = 'var(--color-primary-red, #E52413)'
+                      e.currentTarget.style.color = 'var(--color-white, #FFFFFF)'
+                      e.currentTarget.style.transform = 'scale(1.05)'
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.background = 'transparent'
+                      e.currentTarget.style.color = 'var(--color-primary-red, #E52413)'
+                      e.currentTarget.style.transform = 'scale(1)'
+                    }}
+                  >
+                    <GoogleMapsIcon size={20} />
+                    <span>Open in Google Maps</span>
+                  </a>
+                </div>
               </div>
             )}
           </div>
@@ -513,7 +577,7 @@ const StoreLocator: React.FC = () => {
                       </p>
                       {store.hours && (
                         <p style={{ 
-                          marginBottom: '4px', 
+                          marginBottom: '8px', 
                           color: 'rgba(0, 0, 0, 0.6)', 
                           fontSize: 'var(--text-sm, 0.9rem)',
                           fontFamily: 'var(--font-body)',
@@ -521,6 +585,36 @@ const StoreLocator: React.FC = () => {
                           {store.hours}
                         </p>
                       )}
+                      <a
+                        href={getGoogleMapsUrl(store.lat, store.lng, store.address)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '6px',
+                          color: 'var(--color-primary-red, #E52413)',
+                          textDecoration: 'none',
+                          fontSize: 'var(--text-sm, 0.875rem)',
+                          fontFamily: 'var(--font-body)',
+                          fontWeight: 'bold',
+                          padding: '4px 8px',
+                          borderRadius: 'var(--radius-sm, 8px)',
+                          transition: 'all var(--duration-fast, 150ms) var(--ease-default)',
+                          marginTop: '4px',
+                        }}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.background = 'var(--color-hover-bg, rgba(229, 36, 19, 0.1))'
+                          e.currentTarget.style.transform = 'scale(1.05)'
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.background = 'transparent'
+                          e.currentTarget.style.transform = 'scale(1)'
+                        }}
+                      >
+                        <GoogleMapsIcon size={16} />
+                        <span>View on Google Maps</span>
+                      </a>
                     </div>
                   </Popup>
                 </Marker>

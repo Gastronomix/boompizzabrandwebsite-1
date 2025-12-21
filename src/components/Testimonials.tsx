@@ -5,6 +5,7 @@ import AnimatedSection from './AnimatedSection'
 import sourdoughPizza from '../../assets/pizza-images-jpeg/15.webp'
 import tiramisu from '../../assets/pizza-images-jpeg/26.webp'
 import calzone from '../../assets/pizza-images-jpeg/03.webp'
+import whiteTape from '../../assets/white-tape-on-transparent-background-free-png.png'
 
 interface TestimonialData {
   id: number
@@ -13,6 +14,31 @@ interface TestimonialData {
   name: string
   itemType: string
 }
+
+// Card positioning config for staggered, playful layout with paper-like edges
+const cardConfigs = [
+  { 
+    offsetY: '-50px', // Higher up
+    rotate: '-4.25deg',
+    borderRadius: '38px 52px 42px 56px / 48px 44px 54px 40px',
+    tapeRotate: '12deg',
+    tapeOffsetX: '-18%',
+  },
+  { 
+    offsetY: '70px', // Lower down
+    rotate: '5.1deg',
+    borderRadius: '54px 40px 58px 44px / 42px 56px 38px 52px',
+    tapeRotate: '-15deg',
+    tapeOffsetX: '15%',
+  },
+  { 
+    offsetY: '-25px', // Slightly above middle
+    rotate: '-3.4deg',
+    borderRadius: '44px 58px 38px 50px / 52px 40px 48px 56px',
+    tapeRotate: '8deg',
+    tapeOffsetX: '-5%',
+  },
+]
 
 const testimonialsData: TestimonialData[] = [
   {
@@ -39,27 +65,53 @@ const testimonialsData: TestimonialData[] = [
 ]
 
 const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }> = memo(({ testimonial, index }) => {
+  const config = cardConfigs[index % cardConfigs.length]
+  
   const cardStyle = useMemo(() => ({
     background: '#FAFAFA',
-    borderRadius: 'var(--radius-xl, 48px)',
+    borderRadius: config.borderRadius,
     padding: 'var(--space-6, 24px)',
     maxWidth: '360px',
     margin: '0 auto',
-    border: '2px solid rgba(229, 36, 19, 0.08)',
-    contain: 'layout style paint' as const,
-  }), [])
+    border: '2.5px solid rgba(229, 36, 19, 0.12)',
+    boxShadow: '0 12px 40px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.06)',
+    position: 'relative' as const,
+  }), [config.borderRadius])
+
+  // More playful, uneven image container borders
+  const imageRadii = [
+    '22px 28px 24px 32px / 28px 22px 32px 24px',
+    '28px 22px 32px 24px / 24px 28px 22px 32px',
+    '24px 32px 22px 28px / 26px 24px 30px 28px',
+  ]
 
   const imageContainerStyle = useMemo(() => ({
-    borderRadius: 'var(--radius-md, 20px)',
+    borderRadius: imageRadii[index % 3],
     aspectRatio: '4 / 3',
     overflow: 'hidden' as const,
     marginBottom: 'var(--space-5, 20px)',
     contain: 'layout style paint' as const,
-  }), [])
-
-  const transformStyle = useMemo(() => ({
-    transform: index === 1 ? 'translateY(var(--space-6, 24px))' : 'none',
+    boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.08)',
   }), [index])
+
+  const innerWrapperStyle = useMemo(() => ({
+    transform: `translateY(${config.offsetY}) rotate(${config.rotate})`,
+    position: 'relative' as const,
+    willChange: 'transform',
+  }), [config.offsetY, config.rotate])
+
+  const tapeStyle = useMemo(() => ({
+    position: 'absolute' as const,
+    top: '-65px',
+    left: '50%',
+    transform: `translateX(calc(-50% + ${config.tapeOffsetX})) rotate(${config.tapeRotate})`,
+    width: 'clamp(120px, 24vw, 170px)',
+    height: 'auto',
+    zIndex: 10,
+    pointerEvents: 'none' as const,
+    filter: 'drop-shadow(0 3px 6px rgba(0, 0, 0, 0.15))',
+    opacity: 0.95,
+  }), [config.tapeOffsetX, config.tapeRotate])
 
   return (
     <AnimatedSection
@@ -67,10 +119,19 @@ const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }>
       delay={index * 150}
       duration={500}
       className="flex flex-col"
-      style={transformStyle}
     >
-      {/* Testimonial Card - Using standard large border-radius */}
-      <div style={cardStyle}>
+      <div className="testimonial-card-wrapper" style={innerWrapperStyle}>
+        {/* White Tape on top */}
+        <img 
+          src={whiteTape} 
+          alt="" 
+          style={tapeStyle}
+          loading="lazy"
+          decoding="async"
+        />
+        
+        {/* Testimonial Card - Slightly organic border-radius */}
+        <div style={cardStyle}>
         {/* Item Image */}
         <div style={imageContainerStyle}>
           <img
@@ -106,8 +167,8 @@ const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }>
         {/* Testimonee Info */}
         <div
           style={{
-            borderTop: '2px solid rgba(229, 36, 19, 0.1)',
             paddingTop: 'var(--space-4, 16px)',
+            marginTop: 'var(--space-2, 8px)',
           }}
         >
           {/* Name */}
@@ -137,6 +198,7 @@ const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }>
           </p>
         </div>
       </div>
+      </div>
     </AnimatedSection>
   )
 })
@@ -149,7 +211,7 @@ const Testimonials: React.FC = () => {
   const sectionStyle = useMemo(() => ({
     background: 'var(--color-white, #FFFFFF)',
     paddingTop: 'var(--section-padding-y, 80px)',
-    paddingBottom: 'var(--section-padding-y, 80px)',
+    paddingBottom: 'calc(var(--section-padding-y, 80px) + 40px)',
     zIndex: 2,
     position: 'relative' as const,
     contain: 'layout style' as const,
@@ -159,8 +221,13 @@ const Testimonials: React.FC = () => {
     gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
     maxWidth: '1200px',
     margin: '0 auto',
-    gap: 'var(--space-8, 32px)',
+    gap: 'clamp(32px, 5vw, 48px)',
+    paddingTop: '110px', // Space for tape sticking out
+    paddingBottom: '120px', // Space for staggered cards
+    paddingLeft: 'var(--space-4, 16px)',
+    paddingRight: 'var(--space-4, 16px)',
     contain: 'layout style' as const,
+    alignItems: 'start',
   }), [])
 
   return (
@@ -177,7 +244,8 @@ const Testimonials: React.FC = () => {
           duration={500}
           className="text-center"
           style={{
-            marginBottom: 'var(--space-16, 64px)',
+            marginTop: 'var(--space-18, 64px)',
+            marginBottom: 'var(--space-2, 0px)',
           }}
         >
           <h2
@@ -208,9 +276,9 @@ const Testimonials: React.FC = () => {
           </p>
         </AnimatedSection>
 
-        {/* Testimonials Grid - Staggered Layout */}
+        {/* Testimonials Grid - Staggered Playful Layout */}
         <div
-          className="grid"
+          className="grid testimonials-grid"
           style={gridStyle}
         >
           {testimonials.map((testimonial, index) => (
@@ -221,6 +289,34 @@ const Testimonials: React.FC = () => {
             />
           ))}
         </div>
+
+        {/* Mobile styles */}
+        <style>{`
+          @media (max-width: 768px) {
+            .testimonials-grid {
+              grid-template-columns: 1fr !important;
+              padding-top: 80px !important;
+              padding-bottom: 60px !important;
+              gap: var(--space-8, 32px) !important;
+            }
+            
+            .testimonial-card-wrapper {
+              transform: translateY(0) !important;
+            }
+            
+            .testimonial-card-wrapper:nth-child(1) {
+              transform: translateY(0) rotate(-2deg) !important;
+            }
+            
+            .testimonial-card-wrapper:nth-child(2) {
+              transform: translateY(0) rotate(1.5deg) !important;
+            }
+            
+            .testimonial-card-wrapper:nth-child(3) {
+              transform: translateY(0) rotate(-1.5deg) !important;
+            }
+          }
+        `}</style>
       </div>
     </section>
   )

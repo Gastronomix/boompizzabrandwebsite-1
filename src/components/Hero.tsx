@@ -78,7 +78,9 @@ const Hero: React.FC = () => {
       className="relative bg-primary-red w-full overflow-hidden" 
       style={{ minHeight: '85vh', paddingBottom: '100px' }}
     >
-      {/* Background "NAMMAMI" text - Subtle watermark effect - 4 evenly spaced rows */}
+      {/* Background "BOOMBOOMBOOM" text - Subtle watermark effect */}
+      {/* Desktop: 4 rows, Mobile: 6 rows with smaller text */}
+      
       {/* Row 1 - Top */}
       <div 
         className="absolute left-0 right-0 flex justify-center pointer-events-none"
@@ -87,7 +89,7 @@ const Hero: React.FC = () => {
         <h1 
           className="font-heading uppercase tracking-wide leading-tight"
           style={{ 
-            fontSize: 'clamp(10rem, 20vw, 18rem)',
+            fontSize: 'clamp(10rem,20vw, 18rem)',
             color: 'rgba(200, 20, 10, 0.31)',
             fontWeight: 'bold',
             letterSpacing: '0.1em',
@@ -107,7 +109,7 @@ const Hero: React.FC = () => {
         <h1 
           className="font-heading uppercase tracking-wide leading-tight"
           style={{ 
-            fontSize: 'clamp(10rem, 20vw, 18rem)',
+            fontSize: 'clamp(10rem,20vw, 18rem)',
             color: 'rgba(200, 20, 10, 0.31)',
             fontWeight: 'bold',
             letterSpacing: '0.1em',
@@ -127,7 +129,7 @@ const Hero: React.FC = () => {
         <h1 
           className="font-heading uppercase tracking-wide leading-tight"
           style={{ 
-            fontSize: 'clamp(10rem, 20vw, 18rem)',
+            fontSize: 'clamp(10rem,20vw, 18rem)',
             color: 'rgba(200, 20, 10, 0.31)',
             fontWeight: 'bold',
             letterSpacing: '0.1em',
@@ -139,7 +141,7 @@ const Hero: React.FC = () => {
         </h1>
       </div>
       
-      {/* Row 4 - Bottom */}
+      {/* Row 4 - Bottom (Desktop) / Middle (Mobile) */}
       <div 
         className="absolute left-0 right-0 flex justify-center pointer-events-none"
         style={{ zIndex: 1, top: '80%' }}
@@ -147,7 +149,88 @@ const Hero: React.FC = () => {
         <h1 
           className="font-heading uppercase tracking-wide leading-tight"
           style={{ 
-            fontSize: 'clamp(10rem, 20vw, 18rem)',
+            fontSize: 'clamp(10rem,20vw, 18rem)',
+            color: 'rgba(200, 20, 10, 0.31)',
+            fontWeight: 'bold',
+            letterSpacing: '0.1em',
+            userSelect: 'none',
+            whiteSpace: 'nowrap'
+          }}
+        >
+          BOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOM..
+        </h1>
+      </div>
+      
+      {/* Additional rows for mobile only */}
+      {/* Row 5 - Mobile only */}
+      <div 
+        className="absolute left-0 right-0 flex justify-center pointer-events-none md:hidden"
+        style={{ zIndex: 1, top: '15%' }}
+      >
+        <h1 
+          className="font-heading uppercase tracking-wide leading-tight"
+          style={{ 
+            fontSize: 'clamp(4rem, 8vw, 18rem)',
+            color: 'rgba(200, 20, 10, 0.31)',
+            fontWeight: 'bold',
+            letterSpacing: '0.1em',
+            userSelect: 'none',
+            whiteSpace: 'nowrap'
+          }}
+        >
+          BOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOM..
+        </h1>
+      </div>
+      
+      {/* Row 6 - Mobile only */}
+      <div 
+        className="absolute left-0 right-0 flex justify-center pointer-events-none md:hidden"
+        style={{ zIndex: 1, top: '41%' }}
+      >
+        <h1 
+          className="font-heading uppercase tracking-wide leading-tight"
+          style={{ 
+            fontSize: 'clamp(4rem, 8vw, 18rem)',
+            color: 'rgba(200, 20, 10, 0.31)',
+            fontWeight: 'bold',
+            letterSpacing: '0.1em',
+            userSelect: 'none',
+            whiteSpace: 'nowrap'
+          }}
+        >
+          BOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOM..
+        </h1>
+      </div>
+      
+      {/* Row 7 - Mobile only */}
+      <div 
+        className="absolute left-0 right-0 flex justify-center pointer-events-none md:hidden"
+        style={{ zIndex: 1, top: '67%' }}
+      >
+        <h1 
+          className="font-heading uppercase tracking-wide leading-tight"
+          style={{ 
+            fontSize: 'clamp(4rem, 8vw, 18rem)',
+            color: 'rgba(200, 20, 10, 0.31)',
+            fontWeight: 'bold',
+            letterSpacing: '0.1em',
+            userSelect: 'none',
+            whiteSpace: 'nowrap'
+          }}
+        >
+          BOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOM..
+        </h1>
+      </div>
+      
+      {/* Row 8 - Mobile only */}
+      <div 
+        className="absolute left-0 right-0 flex justify-center pointer-events-none md:hidden"
+        style={{ zIndex: 1, top: '93%' }}
+      >
+        <h1 
+          className="font-heading uppercase tracking-wide leading-tight"
+          style={{ 
+            fontSize: 'clamp(4rem, 8vw, 18rem)',
             color: 'rgba(200, 20, 10, 0.31)',
             fontWeight: 'bold',
             letterSpacing: '0.1em',
@@ -160,8 +243,8 @@ const Hero: React.FC = () => {
       </div>
       
 
-      {/* Hands container for animation control */}
-      <div ref={handsRef}>
+      {/* Hands container for animation control - Hidden on mobile */}
+      <div ref={handsRef} className="hidden md:block">
         {/* Hand reaching from left side - Outside container to align with browser edge */}
         <div 
           className="absolute left-0 hand-container"
@@ -224,7 +307,7 @@ const Hero: React.FC = () => {
           className="font-heading text-white uppercase tracking-wide leading-tight relative z-10"
           style={{ 
             fontSize: 'clamp(3.81225rem, 10.166vw, 7.6245rem)',
-            marginBottom: '-1.275rem',
+            marginBottom: '0.45rem',
             marginTop: '1%',
             textShadow: '0 4px 20px rgba(0, 0, 0, 0.3)'
           }}

@@ -8,6 +8,7 @@ import Testimonials from './components/Testimonials'
 import Franchise from './components/Franchise'
 import StoreLocator from './components/StoreLocator'
 import InstagramFeed from './components/InstagramFeed'
+import FeaturedPizzas from './components/FeaturedPizzas'
 import Footer from './components/Footer'
 import Terms from './components/Terms'
 import Privacy from './components/Privacy'
@@ -19,6 +20,11 @@ function App() {
 
   const handleLoadingComplete = useCallback(() => {
     setIsLoading(false)
+  }, [])
+
+  // Scroll to top on page refresh/load
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }, [])
 
   // Handle hash-based routing
@@ -81,6 +87,7 @@ function App() {
         <Testimonials />
         <Franchise />
         <StoreLocator />
+        <FeaturedPizzas />
         <InstagramFeed />
         <Footer />
       </>

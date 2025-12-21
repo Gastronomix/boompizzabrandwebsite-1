@@ -497,7 +497,7 @@ const Footer: React.FC = () => {
               +91 98765 43210
             </a>
             <a
-              href="mailto:contact@boompizza.com"
+              href="mailto:contact@boompizza.in"
               className="font-body"
               style={{
                 fontSize: '16.8px',
@@ -510,7 +510,7 @@ const Footer: React.FC = () => {
               onMouseEnter={(e) => e.currentTarget.style.color = '#E52413'}
               onMouseLeave={(e) => e.currentTarget.style.color = '#000000'}
             >
-              contact@boompizza.com
+              contact@boompizza.in
             </a>
           </div>
         </div>
