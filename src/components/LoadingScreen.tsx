@@ -13,7 +13,6 @@ import pizza15 from '../../assets/pizza-images-jpeg/15.webp'
 import pizza26 from '../../assets/pizza-images-jpeg/26.webp'
 
 // Outlet images
-import outlet01 from '../../assets/outlet-images/IMG_20250720_190905.webp'
 import outlet02 from '../../assets/outlet-images/IMG_20250829_202339.webp'
 
 // Graphics
