@@ -70,6 +70,7 @@ const Navbar: React.FC = () => {
             {/* Right: Action Buttons */}
             <div className="flex items-center gap-3 md:gap-4 flex-shrink-0">
               <Button
+                id="navbar-order-button"
                 variant="primary"
                 size="md"
                 className="hidden sm:inline-flex"

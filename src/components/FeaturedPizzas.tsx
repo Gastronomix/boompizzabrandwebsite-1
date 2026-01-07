@@ -4,9 +4,15 @@ import SectionDivider from './SectionDivider'
 
 // Import images
 import pizzaPan from '../../assets/pizza-pan-Photoroom.png'
-import margheritaPizza from '../../assets/heroimage.webp'
-import meatLoversPizza from '../../assets/pizza-images-png/17.png'
-import cheesyCalzone from '../../assets/pizza-images-png/04.png'
+import verdurePizza from '../../assets/pizza-images-png/07.png'
+import margheritaPizza from '../../assets/heroimage.png'
+import pestoPaneerPizza from '../../assets/pizza-images-png/16.png'
+import smokyPBMPizza from '../../assets/pizza-images-png/10.png'
+import boomSaladPizza from '../../assets/pizza-images-png/11.png'
+import desiButterChickenPizza from '../../assets/pizza-images-png/15.png'
+import chickenGheeRoastPizza from '../../assets/pizza-images-png/13.png'
+import cheesyGarlicBread from '../../assets/pizza-images-png/02.png'
+import capreseCalzone from '../../assets/pizza-images-png/03.png'
 
 interface PizzaData {
   id: number
@@ -20,27 +26,84 @@ interface PizzaData {
 const pizzasData: PizzaData[] = [
   {
     id: 1,
-    name: "MARGHERITA",
-    tagline: "The timeless classic that started it all",
-    description: "The OG classic! San Marzano tomatoes, fresh mozzarella, fragrant basil, and our signature wood-fired crust. Simple. Perfect. Legendary.",
-    price: 300,
-    image: margheritaPizza,
+    name: 'VERDURE PIZZA',
+    tagline: 'All the colours of the garden on one crust.',
+    description:
+      'A veggie explosion—broccoli, peppers, tomatoes, and cilantro pesto drizzle for the final punch.',
+    price: 299,
+    image: verdurePizza,
   },
   {
     id: 2,
-    name: "MEAT LOVERS",
-    tagline: "A carnivore's dream come true",
-    description: "For the carnivore crew! Loaded with pepperoni, spicy salami, red chilies, and gooey mozzarella on our blistered crust. Absolute fire!",
-    price: 350,
-    image: meatLoversPizza,
+    name: 'MARGHERITA PIZZA',
+    tagline: 'The classic that proves less really is more.',
+    description:
+      'Tomatoes, basil, and cheese—the holy trinity of pizza, straight from the wood-fired oven.',
+    price: 199,
+    image: margheritaPizza,
   },
   {
     id: 3,
-    name: "CHEESY CALZONE",
-    tagline: "Pizza's delicious folded cousin",
-    description: "A crispy, golden-brown pocket of pure cheesy perfection! Stuffed with melty mozzarella, ricotta, and your favorite toppings, folded and baked to perfection. It's like a pizza hug!",
-    price: 320,
-    image: cheesyCalzone,
+    name: 'PESTO PANEER PIZZA',
+    tagline: 'Paneer, pesto, and pure chaos—in the best way.',
+    description:
+      'Basil pesto, paneer, sun-dried tomatoes & olives—a desi-Italian power move.',
+    price: 299,
+    image: pestoPaneerPizza,
+  },
+  {
+    id: 4,
+    name: 'SMOKY PBM PIZZA',
+    tagline: 'Paneer Butter Masala, officially promoted to main character.',
+    description:
+      'Paneer Butter Masala, but on a pizza. Smoky, creamy, and totally addictive—like the curry you lick clean, but with crispy edges.',
+    price: 325,
+    image: smokyPBMPizza,
+  },
+  {
+    id: 5,
+    name: 'BOOM SALAD PIZZA',
+    tagline: 'Technically a salad. Emotionally, a full-blown cheat meal.',
+    description:
+      'Adding one green leaf to anything turns it into a salad. This is a salad, just with a tad bit more burrata and parmesan.',
+    price: 425,
+    image: boomSaladPizza,
+  },
+  {
+    id: 6,
+    name: 'DESI BUTTER CHICKEN PIZZA',
+    tagline: 'Your comfort curry, now on crispy sourdough.',
+    description:
+      'Comforting and smoky Butter Chicken to soothe your soul? This pizza is the answer. Comes with red paprika to add the right kick.',
+    price: 339,
+    image: desiButterChickenPizza,
+  },
+  {
+    id: 7,
+    name: 'CHICKEN GHEE ROAST PIZZA',
+    tagline: 'Coastal spice, city slice, and lots of cashews.',
+    description:
+      'Straight from Coastal Karnataka, this is our take on the Ghee Roast. We didn’t skimp on the cashews either.',
+    price: 349,
+    image: chickenGheeRoastPizza,
+  },
+  {
+    id: 8,
+    name: 'CHEESY GARLIC BREAD',
+    tagline: 'Garlic bread, but make it dangerously cheesy.',
+    description:
+      'Like the classic, but cheesier. Because restraint is overrated—and garlic deserves a spotlight.',
+    price: 129,
+    image: cheesyGarlicBread,
+  },
+  {
+    id: 9,
+    name: 'CAPRESE CALZONE',
+    tagline: 'All the Caprese vibes, secretly smuggled into a pocket.',
+    description:
+      'Marinara, fresh mozzarella, and basil wrapped up like a love letter from Naples—sealed warm and melty.',
+    price: 149,
+    image: capreseCalzone,
   },
 ]
 
@@ -464,12 +527,12 @@ const FeaturedPizzas: React.FC = () => {
                 }}
               >
                 <span
-                  className="font-heading"
+                  className="font-body"
                   style={{
                     fontSize: 'clamp(1.75rem, 4vw, 2.5rem)',
                     color: 'var(--color-white, #FFFFFF)',
-                    fontWeight: 'bold',
-                    fontFamily: 'var(--font-heading, "Crossfit Bold", sans-serif)',
+                    fontWeight: 800,
+                    fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
                     letterSpacing: '0.02em',
                   }}
                 >

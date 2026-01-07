@@ -3,6 +3,14 @@ import ovenVideo from '../../assets/ovenvideo.mp4'
 import AnimatedSection from './AnimatedSection'
 
 const BrandDevelopment: React.FC = () => {
+  const handleOrderClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    const navbarOrderButton = document.getElementById('navbar-order-button') as HTMLButtonElement | null
+    if (navbarOrderButton) {
+      navbarOrderButton.click()
+    }
+  }
+
   return (
     <section className="relative bg-white overflow-hidden" style={{ paddingTop: 'clamp(4rem, 8vw, 8rem)', paddingBottom: 'clamp(4rem, 8vw, 8rem)' }}>
       <div className="container-custom">
@@ -92,6 +100,7 @@ const BrandDevelopment: React.FC = () => {
                 {/* Secondary CTA */}
                 <a
                   href="#order"
+                  onClick={handleOrderClick}
                   className="btn-organic btn-secondary"
                   style={{
                     fontSize: 'var(--text-button-md, 1rem)',
