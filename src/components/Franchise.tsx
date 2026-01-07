@@ -99,7 +99,7 @@ const Franchise: React.FC = () => {
                 marginBottom: 'var(--space-4, 16px)',
               }}
             >
-              <div>Ready to bring the boom to your city?</div>
+              <div>Ready to bring the boom to your community?</div>
               <div 
                 className="font-body"
                 style={{ 
