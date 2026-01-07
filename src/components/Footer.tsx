@@ -113,8 +113,8 @@ const Footer: React.FC = () => {
               <p 
                 className="font-body"
                 style={{
-                  fontSize: '18px',
-                  lineHeight: '1.5',
+                  fontSize: 'var(--text-footer-link, 1rem)',
+                  lineHeight: 'var(--leading-normal, 1.5)',
                   color: '#000000',
                 }}
               >
@@ -123,8 +123,8 @@ const Footer: React.FC = () => {
               <p 
                 className="font-body"
                 style={{
-                  fontSize: '18px',
-                  lineHeight: '1.5',
+                  fontSize: 'var(--text-footer-link, 1rem)',
+                  lineHeight: 'var(--leading-normal, 1.5)',
                   color: '#000000',
                 }}
               >
@@ -143,9 +143,9 @@ const Footer: React.FC = () => {
             <h3 
               className="font-heading uppercase"
               style={{
-                fontSize: '25.2px',
-                letterSpacing: '0.05em',
-                lineHeight: '1.1',
+                fontSize: 'var(--text-footer-heading, 1.25rem)',
+                letterSpacing: 'var(--tracking-wide, 0.05em)',
+                lineHeight: 'var(--leading-tight, 1.1)',
                 fontWeight: '700',
                 color: '#000000',
                 marginBottom: '8px',
@@ -163,7 +163,7 @@ const Footer: React.FC = () => {
                 href="#featured"
                 className="font-body"
                 style={{
-                  fontSize: '19.8px',
+                  fontSize: 'var(--text-footer-link, 1rem)',
                   lineHeight: '1.5',
                   color: '#000000',
                   textDecoration: 'none',
@@ -178,7 +178,7 @@ const Footer: React.FC = () => {
                 href="#menu"
                 className="font-body"
                 style={{
-                  fontSize: '19.8px',
+                  fontSize: 'var(--text-footer-link, 1rem)',
                   lineHeight: '1.5',
                   color: '#000000',
                   textDecoration: 'none',
@@ -193,7 +193,7 @@ const Footer: React.FC = () => {
                 href="#franchise"
                 className="font-body"
                 style={{
-                  fontSize: '19.8px',
+                  fontSize: 'var(--text-footer-link, 1rem)',
                   lineHeight: '1.5',
                   color: '#000000',
                   textDecoration: 'none',
@@ -208,7 +208,7 @@ const Footer: React.FC = () => {
                 href="#stores"
                 className="font-body"
                 style={{
-                  fontSize: '19.8px',
+                  fontSize: 'var(--text-footer-link, 1rem)',
                   lineHeight: '1.5',
                   color: '#000000',
                   textDecoration: 'none',
@@ -232,7 +232,7 @@ const Footer: React.FC = () => {
             <h3 
               className="font-heading uppercase"
               style={{
-                fontSize: '25.2px',
+                fontSize: 'var(--text-footer-heading, 1.25rem)',
                 letterSpacing: '0.05em',
                 lineHeight: '1.1',
                 fontWeight: '700',
@@ -254,7 +254,7 @@ const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className="flex items-center font-body"
                 style={{
-                  fontSize: '19.8px',
+                  fontSize: 'var(--text-footer-link, 1rem)',
                   lineHeight: '1.5',
                   color: '#000000',
                   textDecoration: 'none',
@@ -291,7 +291,7 @@ const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className="flex items-center font-body"
                 style={{
-                  fontSize: '19.8px',
+                  fontSize: 'var(--text-footer-link, 1rem)',
                   lineHeight: '1.5',
                   color: '#000000',
                   textDecoration: 'none',
@@ -335,7 +335,7 @@ const Footer: React.FC = () => {
             <h3 
               className="font-heading uppercase"
               style={{
-                fontSize: '25.2px',
+                fontSize: 'var(--text-footer-heading, 1.25rem)',
                 letterSpacing: '0.05em',
                 lineHeight: '1.1',
                 fontWeight: '700',
@@ -355,7 +355,7 @@ const Footer: React.FC = () => {
                 href="#terms"
                 className="font-body"
                 style={{
-                  fontSize: '19.8px',
+                  fontSize: 'var(--text-footer-link, 1rem)',
                   lineHeight: '1.5',
                   color: '#000000',
                   textDecoration: 'none',
@@ -370,7 +370,7 @@ const Footer: React.FC = () => {
                 href="#privacy"
                 className="font-body"
                 style={{
-                  fontSize: '19.8px',
+                  fontSize: 'var(--text-footer-link, 1rem)',
                   lineHeight: '1.5',
                   color: '#000000',
                   textDecoration: 'none',
@@ -385,7 +385,7 @@ const Footer: React.FC = () => {
                 href="#refund"
                 className="font-body"
                 style={{
-                  fontSize: '19.8px',
+                  fontSize: 'var(--text-footer-link, 1rem)',
                   lineHeight: '1.5',
                   color: '#000000',
                   textDecoration: 'none',
@@ -409,7 +409,7 @@ const Footer: React.FC = () => {
             <h3 
               className="font-heading uppercase"
               style={{
-                fontSize: '25.2px',
+                fontSize: 'var(--text-footer-heading, 1.25rem)',
                 letterSpacing: '0.05em',
                 lineHeight: '1.1',
                 fontWeight: '700',
@@ -485,7 +485,7 @@ const Footer: React.FC = () => {
               href="tel:+919876543210"
               className="font-body"
               style={{
-                fontSize: '16.8px',
+                fontSize: 'var(--text-footer-caption, 0.875rem)',
                 lineHeight: '1.5',
                 color: '#000000',
                 textDecoration: 'none',
@@ -500,7 +500,7 @@ const Footer: React.FC = () => {
               href="mailto:contact@boompizza.in"
               className="font-body"
               style={{
-                fontSize: '16.8px',
+                fontSize: 'var(--text-footer-caption, 0.875rem)',
                 lineHeight: '1.5',
                 color: '#000000',
                 textDecoration: 'none',

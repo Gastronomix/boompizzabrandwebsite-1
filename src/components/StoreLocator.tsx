@@ -84,6 +84,37 @@ const MapViewUpdater: React.FC<{ center: [number, number], zoom: number }> = ({ 
   return null
 }
 
+// Component to handle map clicks (not on markers) to reset view
+const MapClickHandler: React.FC<{ 
+  onMapClick: () => void 
+}> = ({ onMapClick }) => {
+  const map = useMap()
+  
+  useEffect(() => {
+    const handleMapClick = (e: any) => {
+      // Check if the click target is the map itself (not a marker or popup)
+      const target = e.originalEvent?.target
+      if (target) {
+        // Check if click is on map tile or map pane, not on marker/popup
+        const isMarkerClick = target.closest('.leaflet-marker-icon') || 
+                              target.closest('.leaflet-popup') ||
+                              target.closest('.leaflet-popup-content-wrapper')
+        
+        if (!isMarkerClick) {
+          onMapClick()
+        }
+      }
+    }
+    
+    map.on('click', handleMapClick)
+    return () => {
+      map.off('click', handleMapClick)
+    }
+  }, [map, onMapClick])
+  
+  return null
+}
+
 const StoreLocator: React.FC = () => {
   const [selectedStore, setSelectedStore] = useState<Store | null>(null)
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
@@ -98,14 +129,13 @@ const StoreLocator: React.FC = () => {
     return [avgLat, avgLng]
   }, [])
 
-  const [mapCenter, setMapCenter] = useState<[number, number]>(() => {
-    if (stores.length === 0) return [12.9716, 77.5946]
-    const avgLat = stores.reduce((sum, store) => sum + store.lat, 0) / stores.length
-    const avgLng = stores.reduce((sum, store) => sum + store.lng, 0) / stores.length
-    return [avgLat, avgLng]
-  })
+  // Store initial center and zoom for reset functionality
+  const initialCenter = React.useMemo(() => calculateCenter(), [calculateCenter])
+  const initialZoom = 11
+
+  const [mapCenter, setMapCenter] = useState<[number, number]>(initialCenter)
   // Initial zoom set to show all main locations clearly
-  const [mapZoom, setMapZoom] = useState(11)
+  const [mapZoom, setMapZoom] = useState(initialZoom)
 
   // Update map when store is selected
   useEffect(() => {
@@ -113,10 +143,19 @@ const StoreLocator: React.FC = () => {
       setMapCenter([selectedStore.lat, selectedStore.lng])
       setMapZoom(14) // Zoom in to show individual location
     } else {
-      setMapCenter(calculateCenter())
-      setMapZoom(11) // Zoom out to show all main locations
+      setMapCenter(initialCenter)
+      setMapZoom(initialZoom) // Zoom out to show all main locations
     }
-  }, [selectedStore, calculateCenter])
+  }, [selectedStore, initialCenter])
+
+  // Handle map click (not on marker) - reset view and deselect store
+  const handleMapClick = React.useCallback(() => {
+    if (selectedStore) {
+      setSelectedStore(null)
+      setMapCenter(initialCenter)
+      setMapZoom(initialZoom)
+    }
+  }, [selectedStore, initialCenter, initialZoom])
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -322,7 +361,7 @@ const StoreLocator: React.FC = () => {
                           alignItems: 'center',
                           justifyContent: 'center',
                           fontWeight: 'bold',
-                          fontSize: '14px',
+                          fontSize: 'var(--text-sm, 0.875rem)',
                           flexShrink: 0,
                         }}
                       >
@@ -540,6 +579,7 @@ const StoreLocator: React.FC = () => {
               attributionControl={false}
             >
               <MapViewUpdater center={mapCenter} zoom={mapZoom} />
+              <MapClickHandler onMapClick={handleMapClick} />
               
               <TileLayer
                 url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
@@ -579,7 +619,7 @@ const StoreLocator: React.FC = () => {
                         <p style={{ 
                           marginBottom: '8px', 
                           color: 'rgba(0, 0, 0, 0.6)', 
-                          fontSize: 'var(--text-sm, 0.9rem)',
+                          fontSize: 'var(--text-sm, 0.875rem)',
                           fontFamily: 'var(--font-body)',
                         }}>
                           {store.hours}

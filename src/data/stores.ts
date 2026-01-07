@@ -68,12 +68,23 @@ export const stores: Store[] = [
   },
   {
     id: '6',
-    name: 'Bommanahalli',
+    name: 'HSR Layout',
     address: 'BBMP South, 381, 15th Cross, 19th Main, HSR Layout, Sector 04, Bommanahalli, Bengaluru, Karnataka 560102',
     city: 'Bangalore',
     phone: '+91 80 1234 5683',
     lat: 12.9136598,
     lng: 77.6435646,
+    hours: '11:00 AM - 11:00 PM',
+    averagePricePerPerson: '₹200 - ₹400'
+  },
+  {
+    id: '7',
+    name: 'Whitefield',
+    address: 'Little India Food Court, Whitefield Main Rd, Prasanth Layout, Whitefield, Bengaluru, Karnataka 560066',
+    city: 'Bangalore',
+    phone: '+91 80 1234 5684',
+    lat: 12.9698,
+    lng: 77.7499,
     hours: '11:00 AM - 11:00 PM',
     averagePricePerPerson: '₹200 - ₹400'
   }

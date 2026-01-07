@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react'
 import AnimatedSection from './AnimatedSection'
+import SectionDivider from './SectionDivider'
 
 // Import images
 import pizzaPan from '../../assets/pizza-pan-Photoroom.png'
@@ -234,9 +235,9 @@ const FeaturedPizzas: React.FC = () => {
   }, [currentIndex, isTransitioning, resetProgress])
 
   const sectionStyle = useMemo(() => ({
-    background: 'var(--color-white, #FFFFFF)',
-    paddingTop: 'var(--section-padding-y, 80px)',
-    paddingBottom: 'var(--section-padding-y, 80px)',
+    background: 'var(--color-offwhite, #FFFBF7)', // Off-white background
+    paddingTop: 'var(--section-padding-y, 80px)', // Reduced padding
+    paddingBottom: 'var(--section-padding-y, 80px)', // Reduced padding
     position: 'relative' as const,
     overflow: 'hidden' as const,
   }), [])
@@ -252,6 +253,12 @@ const FeaturedPizzas: React.FC = () => {
       id="featured-pizzas"
       style={sectionStyle}
     >
+      {/* Top uneven edge - white fill (from white section above) */}
+      <SectionDivider color="white" position="top" />
+      
+      {/* Bottom uneven edge - white fill (to white section below) */}
+      <SectionDivider color="white" position="bottom" />
+
       <div style={containerStyle}>
         {/* Main Content - Left/Right Split */}
         <div

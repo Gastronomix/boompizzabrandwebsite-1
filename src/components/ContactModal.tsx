@@ -94,7 +94,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            fontSize: '24px',
+            fontSize: 'var(--text-xl, 1.5rem)',
             fontWeight: 'bold',
             transition: 'all var(--duration-fast, 150ms) var(--ease-default)',
             zIndex: 10,

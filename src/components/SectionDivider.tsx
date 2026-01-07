@@ -2,7 +2,7 @@ import React from 'react'
 import { cn } from '../utils/cn'
 
 export interface SectionDividerProps {
-  color?: 'red' | 'white'
+  color?: 'red' | 'white' | 'offwhite'
   position?: 'top' | 'bottom'
   className?: string
 }
@@ -13,8 +13,9 @@ const SectionDivider: React.FC<SectionDividerProps> = ({
   className,
 }) => {
   const fillColor = {
-    red: '#E52413',
-    white: '#FFFFFF',
+    red: 'var(--color-primary-red, #E52413)',
+    white: 'var(--color-white, #FFFFFF)',
+    offwhite: 'var(--color-offwhite, #FFFBF7)',
   }[color]
 
   return (

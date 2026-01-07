@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react'
 
 // Import images from assets (WebP format)
-import pizza01 from '../../assets/pizza-images-jpeg/03.webp'
-import pizza02 from '../../assets/pizza-images-jpeg/07.webp'
 import outlet02 from '../../assets/outlet-images/IMG_20250829_202339.webp'
-import doughVideo from '../../assets/C0024.mp4'
+import woodFiredImage from '../../assets/2025-12-22.webp'
+import doughVideo from '../../assets/C0034 (online-video-cutter.com).mp4'
+import toppingsImage from '../../assets/IMG_20251220_175118 (1).jpg'
 
 // Import graphics
 import graphic2 from '../../assets/graphics/Graphic2.webp'
@@ -23,7 +23,7 @@ interface CatalogueItem {
 
 const catalogueItems: CatalogueItem[] = [
   {
-    image: pizza01,
+    image: woodFiredImage,
     text: "Wood-fired to perfection, every single time.",
     layout: 'image-top',
     offsetY: '20px',
@@ -37,7 +37,7 @@ const catalogueItems: CatalogueItem[] = [
     rotate: '1.5deg',
   },
   {
-    image: pizza02,
+    image: toppingsImage,
     text: "Toppings that actually taste like something.",
     layout: 'image-top',
     offsetY: '35px',
@@ -61,8 +61,8 @@ const Catalogue: React.FC = () => {
   
   // All images used in the catalogue section
   const allCatalogueImages = [
-    pizza01,
-    pizza02,
+    woodFiredImage,
+    toppingsImage,
     outlet02,
     graphic2,
     graphic3,
@@ -318,7 +318,7 @@ const Catalogue: React.FC = () => {
                 <h2 
                   className="font-heading uppercase catalogue-heading"
                   style={{ 
-                    fontSize: 'clamp(2rem, 5vw, 4rem)',
+                    fontSize: 'var(--text-h2, clamp(2rem, 5vw, 3.5rem))',
                     color: 'var(--color-black)',
                     fontWeight: 'bold',
                     letterSpacing: 'var(--tracking-wide)',
@@ -389,7 +389,10 @@ const Catalogue: React.FC = () => {
                             borderRadius: 'var(--radius-lg)',
                             boxShadow: '0 8px 32px rgba(0, 0, 0, 0.18)',
                             backgroundColor: '#F8F7F3',
-                            minHeight: 'clamp(225px, 27.5vw, 350px)',
+                            minHeight: item.image === woodFiredImage ? 'clamp(280px, 38vw, 450px)' : 'clamp(225px, 27.5vw, 350px)',
+                            display: item.image === woodFiredImage ? 'flex' : 'block',
+                            alignItems: item.image === woodFiredImage ? 'center' : 'stretch',
+                            justifyContent: item.image === woodFiredImage ? 'center' : 'flex-start',
                           }}
                         >
                           {item.video ? (
@@ -428,20 +431,21 @@ const Catalogue: React.FC = () => {
                             <img
                               src={item.image}
                               alt={`Pizza ${index + 1}`}
-                              className="block object-cover"
+                              className="block"
                               loading="eager"
                               decoding="async"
                               fetchPriority="high"
                               style={{
-                                width: '100%',
-                                height: '100%',
-                                minHeight: 'clamp(225px, 27.5vw, 350px)',
-                                objectFit: 'cover',
+                                width: item.image === woodFiredImage ? 'auto' : '100%',
+                                height: item.image === woodFiredImage ? '100%' : '100%',
+                                maxWidth: '100%',
+                                maxHeight: item.image === woodFiredImage ? 'clamp(280px, 38vw, 450px)' : 'clamp(225px, 27.5vw, 350px)',
+                                objectFit: item.image === woodFiredImage ? 'contain' : 'cover',
                                 transform: 'translateZ(0)',
                                 contain: 'layout style paint',
                                 opacity: imagesLoaded ? 1 : 0,
                                 transition: 'opacity 0.3s ease-in-out',
-                                aspectRatio: '4 / 3',
+                                aspectRatio: item.image === woodFiredImage ? 'auto' : '4 / 3',
                               }}
                               onMouseEnter={(e) => {
                                 requestAnimationFrame(() => {
@@ -460,10 +464,12 @@ const Catalogue: React.FC = () => {
                         <p 
                           className="font-body text-center mt-6 catalogue-text"
                           style={{
-                            fontSize: 'clamp(1.25rem, 2.5vw, 1.6875rem)',
+                            fontSize: 'var(--text-lg, 1.25rem)',
                             color: 'var(--color-text-primary)',
                             lineHeight: 'var(--leading-normal)',
                             maxWidth: '90%',
+                            marginLeft: 'auto',
+                            marginRight: 'auto',
                           }}
                         >
                           {item.text}
@@ -475,7 +481,7 @@ const Catalogue: React.FC = () => {
                         <p 
                           className="font-body text-center mb-6 catalogue-text"
                           style={{
-                            fontSize: 'clamp(1.25rem, 2.5vw, 1.6875rem)',
+                            fontSize: 'var(--text-lg, 1.25rem)',
                             color: 'var(--color-text-primary)',
                             lineHeight: 'var(--leading-normal)',
                             maxWidth: '90%',

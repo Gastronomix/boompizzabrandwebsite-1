@@ -8,20 +8,25 @@ const BrandDevelopment: React.FC = () => {
       <div className="container-custom">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 lg:gap-16 xl:gap-20 items-center">
           {/* Text Content - Left on desktop, top on mobile */}
-          <div className="order-1 lg:order-1 space-y-6 md:space-y-8">
+          <div
+            className="order-1 lg:order-1 space-y-6 md:space-y-8"
+            style={{
+              paddingLeft: 'clamp(1.25rem, 3vw, 2.75rem)',
+            }}
+          >
             {/* Heading */}
             <AnimatedSection animation="fade-up" delay={0} duration={500}>
               <h2 
                 className="font-heading uppercase tracking-wide leading-tight"
                 style={{
-                  fontSize: 'clamp(2rem, 5vw, 3.5rem)',
+                  fontSize: 'var(--text-h2, clamp(2rem, 5vw, 3.5rem))',
                   color: 'var(--color-black)',
                   fontWeight: 'bold',
                 }}
               >
-                Crafted with passion,{' '}
+                Made with Love<br/>
                 <span style={{ color: 'var(--color-primary-red)' }}>
-                  served with pride.
+                  devoured with joy.
                 </span>
               </h2>
             </AnimatedSection>
@@ -31,15 +36,18 @@ const BrandDevelopment: React.FC = () => {
               <p 
                 className="font-body leading-relaxed"
                 style={{
-                  fontSize: 'clamp(1.125rem, 2.5vw, 1.375rem)',
+                  fontSize: 'var(--text-lg, 1.25rem)',
                   color: 'var(--color-text-primary)',
                   lineHeight: '1.65',
                   maxWidth: '600px',
                 }}
               >
-                Every pizza at Boom Pizza is more than just a meal—it's a testament to authentic 
-                Neapolitan craftsmanship. From our wood-fired ovens to hand-stretched dough, 
-                we bring the heart of Italy to Bangalore, one slice at a time.
+                Every pizza at Boom Pizza is more than just a meal—it's a delicious adventure 
+                crafted with authentic Neapolitan magic! From our wood-fired ovens to hand-stretched 
+                dough, we bring the heart of Italy to Bangalore, one slice at a time. Leaving you with nothing to say but{' '}
+                <span style={{ color: 'var(--color-primary-red)', whiteSpace: 'nowrap' }}>
+                  Nammmaa Miaaa!
+                </span>
               </p>
             </AnimatedSection>
 
@@ -51,7 +59,7 @@ const BrandDevelopment: React.FC = () => {
                   href="#stores"
                   className="btn-organic btn-primary"
                   style={{
-                    fontSize: 'clamp(1rem, 2.25vw, 1.25rem)',
+                    fontSize: 'var(--text-button-md, 1rem)',
                     paddingTop: 'clamp(0.875rem, 1.25vw, 1.125rem)',
                     paddingBottom: 'clamp(0.875rem, 1.25vw, 1.125rem)',
                     paddingLeft: 'clamp(1.25rem, 2.5vw, 2rem)',
@@ -86,7 +94,7 @@ const BrandDevelopment: React.FC = () => {
                   href="#order"
                   className="btn-organic btn-secondary"
                   style={{
-                    fontSize: 'clamp(1rem, 2.25vw, 1.25rem)',
+                    fontSize: 'var(--text-button-md, 1rem)',
                     paddingTop: 'clamp(0.875rem, 1.25vw, 1.125rem)',
                     paddingBottom: 'clamp(0.875rem, 1.25vw, 1.125rem)',
                     paddingLeft: 'clamp(1.25rem, 2.5vw, 2rem)',

@@ -19,6 +19,7 @@
   /* Primary Colors */
   --color-primary-red: #E52413;
   --color-white: #FFFFFF;
+  --color-offwhite: #FFFBF7;
   --color-black: #000000;
   
   /* Semantic Color Tokens */
@@ -44,7 +45,7 @@
   --font-heading: 'Crossfit Bold', 'Impact', sans-serif;
   --font-body: 'Lunchbox', 'Comic Sans MS', cursive, sans-serif;
   
-  /* Font Sizes - Headings */
+  /* Font Sizes - Headings (Unified Scale) */
   --text-hero: clamp(3rem, 8vw, 6rem);
   --text-h1: clamp(2.5rem, 6vw, 4.5rem);
   --text-h2: clamp(2rem, 5vw, 3.5rem);
@@ -52,12 +53,41 @@
   --text-h4: clamp(1.25rem, 3vw, 1.75rem);
   --text-h5: clamp(1rem, 2.5vw, 1.25rem);
   
-  /* Font Sizes - Body */
-  --text-xl: 1.5rem;
-  --text-lg: 1.25rem;
-  --text-base: 1rem;
-  --text-sm: 0.875rem;
-  --text-xs: 0.75rem;
+  /* Font Sizes - Body Text (Unified Scale) */
+  --text-xl: 1.5rem;      /* 24px - Large body text */
+  --text-lg: 1.25rem;    /* 20px - Medium body text */
+  --text-base: 1rem;     /* 16px - Base body text */
+  --text-sm: 0.875rem;   /* 14px - Small body text */
+  --text-xs: 0.75rem;    /* 12px - Extra small text */
+  
+  /* Font Sizes - Buttons (Unified Scale) */
+  --text-button-lg: 1.25rem;   /* 20px - Large buttons */
+  --text-button-md: 1rem;     /* 16px - Medium buttons (default) */
+  --text-button-sm: 0.875rem; /* 14px - Small buttons */
+  
+  /* Font Sizes - Cards & Components (Unified Scale) */
+  --text-card-title: 1.25rem;    /* 20px - Card titles */
+  --text-card-body: 1rem;        /* 16px - Card body text */
+  --text-card-caption: 0.875rem; /* 14px - Card captions */
+  
+  /* Font Sizes - Navigation (Unified Scale) */
+  --text-nav: 1.125rem;  /* 18px - Navigation links */
+  --text-nav-mobile: 1rem; /* 16px - Mobile navigation */
+  
+  /* Font Sizes - Modal & Forms (Unified Scale) */
+  --text-modal-title: clamp(1.5rem, 4vw, 2.5rem); /* Modal titles */
+  --text-modal-body: 1rem;      /* 16px - Modal body text */
+  --text-modal-label: 0.875rem; /* 14px - Form labels */
+  --text-modal-input: 1rem;     /* 16px - Form inputs */
+  
+  /* Font Sizes - Footer (Unified Scale) */
+  --text-footer-heading: 1.25rem;  /* 20px - Footer headings */
+  --text-footer-link: 1rem;        /* 16px - Footer links */
+  --text-footer-caption: 0.875rem; /* 14px - Footer captions */
+  
+  /* Font Sizes - Special Cases (Unified Scale) */
+  --text-tagline: 1.625rem;     /* 26px - Taglines/subheadings */
+  --text-price: clamp(1.75rem, 4vw, 2.5rem); /* Price display */
   
   /* Font Weights */
   --weight-regular: 400;

@@ -45,7 +45,7 @@ const Navbar: React.FC = () => {
               <img
                 src={logopng}
                 alt="Boom Pizza Logo"
-                className="h-16 md:h-20 w-auto"
+                className="h-20 md:h-24 w-auto"
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
@@ -53,13 +53,14 @@ const Navbar: React.FC = () => {
             </div>
 
             {/* Center: Navigation Links - Hidden on mobile, shown on desktop */}
-            <div className="hidden lg:flex items-center gap-8 xl:gap-10 flex-1 justify-center">
+            <div className="hidden lg:flex items-center gap-10 xl:gap-14 flex-1 justify-center">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className="text-lg md:text-xl font-body text-text-primary hover:text-primary-red transition-colors duration-normal cursor-pointer"
+                  className="font-body text-text-primary hover:text-primary-red transition-colors duration-normal cursor-pointer"
+                  style={{ fontSize: 'var(--text-nav, 1.125rem)', padding: '0 4px' }}
                 >
                   {link.label}
                 </a>
@@ -129,7 +130,8 @@ const Navbar: React.FC = () => {
                     key={link.href}
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className="text-base font-body text-text-primary hover:text-primary-red transition-colors duration-normal py-2 cursor-pointer"
+                    className="font-body text-text-primary hover:text-primary-red transition-colors duration-normal py-2 cursor-pointer"
+                    style={{ fontSize: 'var(--text-nav-mobile, 1rem)' }}
                   >
                     {link.label}
                   </a>

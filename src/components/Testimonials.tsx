@@ -267,7 +267,7 @@ const Testimonials: React.FC = () => {
           <p
             className="font-body"
             style={{
-              fontSize: '1.625rem',
+              fontSize: 'var(--text-tagline, 1.625rem)',
               color: 'var(--color-primary-red, #E52413)',
               fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
               maxWidth: '500px',
