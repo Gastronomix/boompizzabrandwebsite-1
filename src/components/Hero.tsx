@@ -78,6 +78,13 @@ const Hero: React.FC = () => {
       className="relative bg-primary-red w-full overflow-hidden" 
       style={{ minHeight: '85vh', paddingBottom: '100px' }}
     >
+      <style>{`
+        @media (max-width: 768px) {
+          section#home {
+            min-height: 40vh !important;
+          }
+        }
+      `}</style>
       {/* Background "BOOMBOOMBOOM" text - Subtle watermark effect */}
       {/* Desktop: 4 rows, Mobile: 6 rows with smaller text */}
       
@@ -161,88 +168,6 @@ const Hero: React.FC = () => {
         </h1>
       </div>
       
-      {/* Additional rows for mobile only */}
-      {/* Row 5 - Mobile only */}
-      <div 
-        className="absolute left-0 right-0 flex justify-center pointer-events-none md:hidden"
-        style={{ zIndex: 1, top: '15%' }}
-      >
-        <h1 
-          className="font-heading uppercase tracking-wide leading-tight"
-          style={{ 
-            fontSize: 'clamp(4rem, 8vw, 18rem)',
-            color: 'rgba(200, 20, 10, 0.31)',
-            fontWeight: 'bold',
-            letterSpacing: '0.1em',
-            userSelect: 'none',
-            whiteSpace: 'nowrap'
-          }}
-        >
-          BOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOM..
-        </h1>
-      </div>
-      
-      {/* Row 6 - Mobile only */}
-      <div 
-        className="absolute left-0 right-0 flex justify-center pointer-events-none md:hidden"
-        style={{ zIndex: 1, top: '41%' }}
-      >
-        <h1 
-          className="font-heading uppercase tracking-wide leading-tight"
-          style={{ 
-            fontSize: 'clamp(4rem, 8vw, 18rem)',
-            color: 'rgba(200, 20, 10, 0.31)',
-            fontWeight: 'bold',
-            letterSpacing: '0.1em',
-            userSelect: 'none',
-            whiteSpace: 'nowrap'
-          }}
-        >
-          BOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOM..
-        </h1>
-      </div>
-      
-      {/* Row 7 - Mobile only */}
-      <div 
-        className="absolute left-0 right-0 flex justify-center pointer-events-none md:hidden"
-        style={{ zIndex: 1, top: '67%' }}
-      >
-        <h1 
-          className="font-heading uppercase tracking-wide leading-tight"
-          style={{ 
-            fontSize: 'clamp(4rem, 8vw, 18rem)',
-            color: 'rgba(200, 20, 10, 0.31)',
-            fontWeight: 'bold',
-            letterSpacing: '0.1em',
-            userSelect: 'none',
-            whiteSpace: 'nowrap'
-          }}
-        >
-          BOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOM..
-        </h1>
-      </div>
-      
-      {/* Row 8 - Mobile only */}
-      <div 
-        className="absolute left-0 right-0 flex justify-center pointer-events-none md:hidden"
-        style={{ zIndex: 1, top: '93%' }}
-      >
-        <h1 
-          className="font-heading uppercase tracking-wide leading-tight"
-          style={{ 
-            fontSize: 'clamp(4rem, 8vw, 18rem)',
-            color: 'rgba(200, 20, 10, 0.31)',
-            fontWeight: 'bold',
-            letterSpacing: '0.1em',
-            userSelect: 'none',
-            whiteSpace: 'nowrap'
-          }}
-        >
-          BOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOMBOOM..
-        </h1>
-      </div>
-      
-
       {/* Hands container for animation control - Hidden on mobile */}
       <div ref={handsRef} className="hidden md:block">
         {/* Hand reaching from left side - Outside container to align with browser edge */}
