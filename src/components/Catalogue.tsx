@@ -24,28 +24,28 @@ interface CatalogueItem {
 const catalogueItems: CatalogueItem[] = [
   {
     image: woodFiredImage,
-    text: "Wood-fired to perfection, every single time.",
+    text: "Wood-fired to perfection, bringing you bold flavor every single time.",
     layout: 'image-top',
     offsetY: '20px',
     rotate: '-2deg',
   },
   {
     video: doughVideo,
-    text: "Fresh dough stretched by hand, never rolled.",
+    text: "Our signature 48-hour fermented dough, hand-stretched for the perfect crust—never rolled.",
     layout: 'text-top',
     offsetY: '-15px',
     rotate: '1.5deg',
   },
   {
     image: toppingsImage,
-    text: "Toppings that actually taste like something.",
+    text: "Vibrant, high-quality toppings that actually taste like something in every bite.",
     layout: 'image-top',
     offsetY: '35px',
     rotate: '-1deg',
   },
   {
     image: outlet02,
-    text: "Made with love, served with attitude.",
+    text: "Made with love and served with attitude, at each of our 7 outlets all across Bangalore.",
     layout: 'text-top',
     offsetY: '5px',
     rotate: '2.5deg',
@@ -244,10 +244,11 @@ const Catalogue: React.FC = () => {
     >
       {/* Sticky container */}
       <div 
-        className="sticky top-0 left-0 w-full overflow-hidden catalogue-sticky"
+        className="sticky catalogue-sticky left-0 w-full overflow-hidden"
         style={{ 
           zIndex: 1,
           backgroundColor: '#F8F7F3',
+          top: 0,
         }}
       >
         {/* Top organic wavy edge - White wave overlapping the off-white section */}
@@ -274,7 +275,7 @@ const Catalogue: React.FC = () => {
 
         {/* Main catalogue content area */}
         <div 
-          className="w-full h-full flex flex-col justify-center"
+          className="w-full h-full flex flex-col justify-center catalogue-content-area"
           style={{ 
             backgroundColor: '#F8F7F3',
             paddingTop: 'clamp(70px, 11vw, 110px)',
@@ -384,15 +385,19 @@ const Catalogue: React.FC = () => {
                       <>
                         {/* Image or Video on top */}
                         <div 
-                          className="relative overflow-hidden catalogue-image-container"
+                          className="relative catalogue-image-container"
                           style={{
                             borderRadius: 'var(--radius-lg)',
                             boxShadow: '0 8px 32px rgba(0, 0, 0, 0.18)',
-                            backgroundColor: '#F8F7F3',
+                            backgroundColor: 'transparent',
                             minHeight: item.image === woodFiredImage ? 'clamp(280px, 38vw, 450px)' : 'clamp(225px, 27.5vw, 350px)',
                             display: item.image === woodFiredImage ? 'flex' : 'block',
                             alignItems: item.image === woodFiredImage ? 'center' : 'stretch',
                             justifyContent: item.image === woodFiredImage ? 'center' : 'flex-start',
+                            overflow: 'hidden',
+                            border: 'none',
+                            outline: 'none',
+                            isolation: 'isolate',
                           }}
                         >
                           {item.video ? (
@@ -412,6 +417,7 @@ const Catalogue: React.FC = () => {
                                 transform: 'translateZ(0)',
                                 contain: 'layout style paint',
                                 aspectRatio: '4 / 3',
+                                borderRadius: 'var(--radius-lg)',
                               }}
                               onMouseEnter={(e) => {
                                 requestAnimationFrame(() => {
@@ -446,6 +452,9 @@ const Catalogue: React.FC = () => {
                                 opacity: imagesLoaded ? 1 : 0,
                                 transition: 'opacity 0.3s ease-in-out',
                                 aspectRatio: item.image === woodFiredImage ? 'auto' : '4 / 3',
+                                border: 'none',
+                                outline: 'none',
+                                display: 'block',
                               }}
                               onMouseEnter={(e) => {
                                 requestAnimationFrame(() => {
@@ -464,10 +473,10 @@ const Catalogue: React.FC = () => {
                         <p 
                           className="font-body text-center mt-6 catalogue-text"
                           style={{
-                            fontSize: 'var(--text-lg, 1.25rem)',
+                            fontSize: 'calc(var(--text-lg, 1.25rem) * 0.9)',
                             color: 'var(--color-text-primary)',
                             lineHeight: 'var(--leading-normal)',
-                            maxWidth: '90%',
+                            maxWidth: '95%',
                             marginLeft: 'auto',
                             marginRight: 'auto',
                           }}
@@ -481,22 +490,26 @@ const Catalogue: React.FC = () => {
                         <p 
                           className="font-body text-center mb-6 catalogue-text"
                           style={{
-                            fontSize: 'var(--text-lg, 1.25rem)',
+                            fontSize: 'calc(var(--text-lg, 1.25rem) * 0.9)',
                             color: 'var(--color-text-primary)',
                             lineHeight: 'var(--leading-normal)',
-                            maxWidth: '90%',
+                            maxWidth: '95%',
                           }}
                         >
                           {item.text}
                         </p>
                         {/* Image or Video below */}
                         <div 
-                          className="relative overflow-hidden catalogue-image-container"
+                          className="relative catalogue-image-container"
                           style={{
                             borderRadius: 'var(--radius-lg)',
                             boxShadow: '0 8px 32px rgba(0, 0, 0, 0.18)',
-                            backgroundColor: '#F8F7F3',
+                            backgroundColor: 'transparent',
                             minHeight: 'clamp(225px, 27.5vw, 350px)',
+                            overflow: 'hidden',
+                            border: 'none',
+                            outline: 'none',
+                            isolation: 'isolate',
                           }}
                         >
                           {item.video ? (
@@ -516,6 +529,9 @@ const Catalogue: React.FC = () => {
                                 transform: 'translateZ(0)',
                                 contain: 'layout style paint',
                                 aspectRatio: '4 / 3',
+                                border: 'none',
+                                outline: 'none',
+                                display: 'block',
                               }}
                               onMouseEnter={(e) => {
                                 requestAnimationFrame(() => {
@@ -549,6 +565,9 @@ const Catalogue: React.FC = () => {
                                 opacity: imagesLoaded ? 1 : 0,
                                 transition: 'opacity 0.3s ease-in-out',
                                 aspectRatio: '4 / 3',
+                                border: 'none',
+                                outline: 'none',
+                                display: 'block',
                               }}
                               onMouseEnter={(e) => {
                                 requestAnimationFrame(() => {
@@ -660,8 +679,14 @@ const Catalogue: React.FC = () => {
           }
           
           .catalogue-sticky {
-            height: 70vh;
-            max-height: 600px;
+            height: 85vh;
+            max-height: none;
+            top: 100px !important;
+          }
+          
+          .catalogue-content-area {
+            padding-top: clamp(90px, 13vw, 130px) !important;
+            padding-bottom: clamp(90px, 13vw, 130px) !important;
           }
         }
         
@@ -680,6 +705,19 @@ const Catalogue: React.FC = () => {
           transform: translate3d(0, 0, 0);
           backface-visibility: hidden;
           perspective: 1000px;
+        }
+        
+        /* Remove any default borders or outlines from images and videos */
+        .catalogue-image-container img,
+        .catalogue-image-container video {
+          border: none !important;
+          outline: none !important;
+          box-shadow: none !important;
+        }
+        
+        .catalogue-image-container {
+          border: none !important;
+          outline: none !important;
         }
       `}</style>
     </section>
