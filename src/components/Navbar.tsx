@@ -30,7 +30,7 @@ const Navbar: React.FC = () => {
     <div className="sticky top-0 z-sticky">
       {/* Main navbar with organic wavy bottom */}
       <nav 
-        className="relative bg-white w-full"
+        className={`relative bg-white w-full ${isMenuOpen ? 'mobile-menu-open' : ''}`}
         style={{
           clipPath: 'url(#navbar-wave-clip)',
           WebkitClipPath: 'url(#navbar-wave-clip)',
@@ -115,7 +115,7 @@ const Navbar: React.FC = () => {
           {/* Mobile Menu */}
           {isMenuOpen && (
             <div 
-              className="lg:hidden mt-4 pt-4 -mx-6 px-6 pb-6 bg-white border-t-2 border-primary-red/20"
+              className="lg:hidden mt-4 pt-4 -mx-6 px-6 pb-6 bg-white border-t-2 border-primary-red/20 mobile-menu-dropdown"
               style={{
                 marginBottom: '-30px',
                 position: 'relative',
@@ -175,6 +175,22 @@ const Navbar: React.FC = () => {
           </clipPath>
         </defs>
       </svg>
+
+      {/* CSS to remove uneven edges when mobile menu is open */}
+      <style>{`
+        @media (max-width: 1024px) {
+          nav.mobile-menu-open {
+            clip-path: none !important;
+            -webkit-clip-path: none !important;
+            padding-bottom: 0 !important;
+          }
+          
+          .mobile-menu-dropdown {
+            margin-bottom: 0 !important;
+            border-bottom: 2px solid rgba(229, 36, 19, 0.2) !important;
+          }
+        }
+      `}</style>
 
       {/* Contact Modal */}
       <ContactModal

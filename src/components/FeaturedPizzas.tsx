@@ -319,10 +319,48 @@ const FeaturedPizzas: React.FC = () => {
       {/* Top uneven edge - white fill (from white section above) */}
       <SectionDivider color="white" position="top" />
       
-      {/* Bottom uneven edge - white fill (to white section below) */}
-      <SectionDivider color="white" position="bottom" />
-
       <div style={containerStyle}>
+        {/* Section Heading */}
+        <AnimatedSection animation="fade-up" delay={0} duration={500} className="section-heading-wrapper">
+          <h2
+            className="font-heading uppercase"
+            style={{
+              fontSize: 'clamp(2rem, 6vw, 4rem)',
+              color: 'var(--color-primary-red, #E52413)',
+              fontWeight: 'bold',
+              letterSpacing: 'var(--tracking-wide, 0.05em)',
+              lineHeight: '1.1',
+              textAlign: 'center',
+              marginBottom: 'var(--space-8, 32px)',
+              fontFamily: 'var(--font-heading, "Crossfit Bold", sans-serif)',
+            }}
+          >
+            THE HALL OF FLAME
+          </h2>
+        </AnimatedSection>
+        
+        {/* Mobile-only Pizza Name - Above image */}
+        <h3
+          key={`name-mobile-${currentPizza.id}`}
+          className="font-heading uppercase pizza-name-mobile-only"
+          style={{
+            fontSize: 'clamp(1.8rem, 5.4vw, 2.7rem)',
+            color: 'var(--color-primary-red, #E52413)',
+            fontWeight: 'bold',
+            letterSpacing: 'var(--tracking-wide, 0.05em)',
+            lineHeight: '1.1',
+            fontFamily: 'var(--font-heading, "Crossfit Bold", sans-serif)',
+            marginBottom: 'var(--space-4, 16px)',
+            opacity: isTransitioning ? 0 : 1,
+            transform: isTransitioning ? 'translateY(20px)' : 'translateY(0)',
+            transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)',
+            display: 'none',
+            textAlign: 'center',
+          }}
+        >
+          {currentPizza.name}
+        </h3>
+        
         {/* Main Content - Left/Right Split */}
         <div
           className="featured-pizzas-content"
@@ -346,14 +384,6 @@ const FeaturedPizzas: React.FC = () => {
               alignItems: 'center',
             }}
           >
-            {/* Progress Dot Indicators - Above the pizza */}
-            <ProgressDotIndicator
-              total={pizzasData.length}
-              current={currentIndex}
-              progress={progress}
-              onSelect={handleDotSelect}
-            />
-
             {/* Pizza Tray with Pizza */}
             <div
               className="tray-container"
@@ -434,6 +464,57 @@ const FeaturedPizzas: React.FC = () => {
             </div>
           </AnimatedSection>
 
+          {/* Mobile-only Tagline and Price - Below image */}
+          <div className="mobile-tagline-price-container" style={{ display: 'none' }}>
+            {/* Mobile-only Tagline - Below image, black color */}
+            <p
+              key={`tagline-mobile-${currentPizza.id}`}
+              className="font-body pizza-tagline-mobile-only"
+              style={{
+                fontSize: 'clamp(1.215rem, 2.7vw, 1.6875rem)',
+                lineHeight: '1.4',
+                color: 'var(--color-text-primary, #000000)',
+                fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
+                marginBottom: 'var(--space-4, 16px)',
+                maxWidth: '100%',
+                opacity: isTransitioning ? 0 : 1,
+                transform: isTransitioning ? 'translateY(20px)' : 'translateY(0)',
+                transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.03s',
+                textAlign: 'center',
+              }}
+            >
+              {currentPizza.tagline}
+            </p>
+            
+            {/* Mobile-only Price - Below tagline */}
+            <div
+              key={`price-mobile-${currentPizza.id}`}
+              className="price-container-mobile-only"
+              style={{
+                display: 'inline-block',
+                background: 'var(--color-primary-red, #E52413)',
+                padding: 'clamp(10px, 2vw, 14px) clamp(20px, 4vw, 28px)',
+                borderRadius: '50% 45% 55% 48% / 48% 52% 45% 55%',
+                transform: 'rotate(1deg)',
+                opacity: isTransitioning ? 0 : 1,
+                transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.1s',
+              }}
+            >
+              <span
+                className="font-body"
+                style={{
+                  fontSize: 'clamp(1.25rem, 3.5vw, 1.75rem)',
+                  color: 'var(--color-white, #FFFFFF)',
+                  fontWeight: 800,
+                  fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
+                  letterSpacing: '0.02em',
+                }}
+              >
+                ₹{currentPizza.price}
+              </span>
+            </div>
+          </div>
+
           {/* RIGHT SIDE - Pizza Details */}
           <AnimatedSection
             animation="fade-left"
@@ -454,12 +535,12 @@ const FeaturedPizzas: React.FC = () => {
                 transform: 'rotate(-1deg)',
               }}
             >
-              {/* Pizza Name */}
+              {/* Pizza Name - Will be moved above image on mobile via CSS order */}
               <h3
                 key={`name-${currentPizza.id}`}
-                className="font-heading uppercase pizza-name"
+                className="font-heading uppercase pizza-name pizza-name-mobile-top"
                 style={{
-                  fontSize: 'clamp(2.5rem, 7vw, 5rem)',
+                  fontSize: 'clamp(2.25rem, 6.3vw, 4.5rem)',
                   color: 'var(--color-primary-red, #E52413)',
                   fontWeight: 'bold',
                   letterSpacing: 'var(--tracking-wide, 0.05em)',
@@ -479,7 +560,7 @@ const FeaturedPizzas: React.FC = () => {
                 key={`tagline-${currentPizza.id}`}
                 className="font-body pizza-tagline"
                 style={{
-                  fontSize: 'clamp(1.35rem, 3vw, 1.875rem)',
+                  fontSize: 'clamp(1.215rem, 2.7vw, 1.6875rem)',
                   lineHeight: '1.4',
                   color: 'var(--color-primary-red, #E52413)',
                   fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
@@ -543,9 +624,20 @@ const FeaturedPizzas: React.FC = () => {
           </AnimatedSection>
         </div>
       </div>
+      
+      {/* Bottom uneven edge - white fill (to white section below) */}
+      <SectionDivider color="white" position="bottom" />
 
       {/* CSS for responsive layout */}
       <style>{`
+        /* Hide mobile-only elements on desktop */
+        .pizza-name-mobile-only,
+        .mobile-tagline-price-container,
+        .pizza-tagline-mobile-only,
+        .price-container-mobile-only {
+          display: none;
+        }
+        
         /* Tablet and below */
         @media (max-width: 1024px) {
           .featured-pizzas-content {
@@ -559,17 +651,64 @@ const FeaturedPizzas: React.FC = () => {
 
         /* Mobile */
         @media (max-width: 768px) {
+          .section-heading-wrapper {
+            display: none !important;
+          }
+          
+          /* Show mobile-only pizza name */
+          .pizza-name-mobile-only {
+            display: block !important;
+            margin-bottom: var(--space-4, 16px) !important;
+          }
+          
+          /* Show mobile-only tagline and price container below image */
+          .mobile-tagline-price-container {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            margin-top: var(--space-4, 16px) !important;
+            order: 3 !important;
+          }
+          
+          .pizza-tagline-mobile-only {
+            display: block !important;
+            margin-bottom: var(--space-4, 16px) !important;
+            color: var(--color-text-primary, #000000) !important;
+          }
+          
+          .price-container-mobile-only {
+            display: inline-block !important;
+          }
+          
+          /* Hide pizza name, tagline, description, and price inside details-inner on mobile */
+          .details-inner .pizza-name,
+          .details-inner .pizza-tagline,
+          .details-inner .pizza-description,
+          .details-inner .price-container {
+            display: none !important;
+          }
+          
           .featured-pizzas-content {
             grid-template-columns: 1fr !important;
-            gap: var(--space-8, 32px) !important;
+            gap: var(--space-6, 24px) !important;
+            display: flex !important;
+            flex-direction: column !important;
+          }
+
+          .pizza-name-mobile-only {
+            order: 0 !important;
           }
 
           .visual-showcase {
-            order: 1;
+            order: 1 !important;
+          }
+          
+          .mobile-tagline-price-container {
+            order: 2 !important;
           }
 
           .pizza-details {
-            order: 2;
+            order: 3 !important;
             text-align: center;
             padding-right: 0 !important;
             padding-left: 0 !important;
@@ -582,22 +721,20 @@ const FeaturedPizzas: React.FC = () => {
             align-items: center;
           }
 
-          .pizza-name {
-            text-align: center;
-          }
-
           .pizza-tagline {
             text-align: center;
             max-width: 100% !important;
+            margin-bottom: var(--space-4, 16px) !important;
           }
 
           .pizza-description {
             text-align: center;
             max-width: 100% !important;
+            margin-bottom: var(--space-6, 24px) !important;
           }
 
           .tray-container {
-            max-width: 400px !important;
+            max-width: 340px !important;
           }
 
           .nav-controls {
@@ -609,7 +746,7 @@ const FeaturedPizzas: React.FC = () => {
         /* Small mobile */
         @media (max-width: 480px) {
           .tray-container {
-            max-width: 320px !important;
+            max-width: 272px !important;
           }
 
           .nav-arrow-btn {
