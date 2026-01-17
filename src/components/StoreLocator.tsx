@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
-import { DivIcon } from 'leaflet'
+import { DivIcon, latLngBounds } from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { stores, Store } from '../data/stores'
 import AnimatedSection from './AnimatedSection'
@@ -73,6 +73,32 @@ const createRedMarker = (number: number, isSelected: boolean = false): DivIcon =
   })
 }
 
+// Component to fit bounds to show all stores
+const FitBounds: React.FC<{ stores: Store[], selectedStore: Store | null }> = ({ stores, selectedStore }) => {
+  const map = useMap()
+  
+  useEffect(() => {
+    if (stores.length === 0) return
+    
+    if (selectedStore) {
+      // Zoom to selected store
+      map.setView([selectedStore.lat, selectedStore.lng], 14, { animate: true, duration: 0.5 })
+    } else {
+      // Fit all stores in view
+      const bounds = latLngBounds(
+        stores.map(store => [store.lat, store.lng] as [number, number])
+      )
+      map.fitBounds(bounds, {
+        padding: [50, 50],
+        animate: true,
+        duration: 0.5
+      })
+    }
+  }, [map, stores, selectedStore])
+  
+  return null
+}
+
 // Component to handle map view updates when store is selected
 const MapViewUpdater: React.FC<{ center: [number, number], zoom: number }> = ({ center, zoom }) => {
   const map = useMap()
@@ -80,6 +106,36 @@ const MapViewUpdater: React.FC<{ center: [number, number], zoom: number }> = ({ 
   useEffect(() => {
     map.setView(center, zoom, { animate: true, duration: 0.5 })
   }, [center, zoom, map])
+  
+  return null
+}
+
+// Component to handle scroll wheel zoom only when hovering over map
+const ScrollWheelZoomHandler: React.FC = () => {
+  const map = useMap()
+  const mapContainer = map.getContainer()
+  
+  useEffect(() => {
+    const handleMouseEnter = () => {
+      map.scrollWheelZoom.enable()
+    }
+    
+    const handleMouseLeave = () => {
+      map.scrollWheelZoom.disable()
+    }
+    
+    // Disable scroll wheel zoom by default
+    map.scrollWheelZoom.disable()
+    
+    // Enable only when hovering over the map
+    mapContainer.addEventListener('mouseenter', handleMouseEnter)
+    mapContainer.addEventListener('mouseleave', handleMouseLeave)
+    
+    return () => {
+      mapContainer.removeEventListener('mouseenter', handleMouseEnter)
+      mapContainer.removeEventListener('mouseleave', handleMouseLeave)
+    }
+  }, [map, mapContainer])
   
   return null
 }
@@ -137,25 +193,12 @@ const StoreLocator: React.FC = () => {
   // Initial zoom set to show all main locations clearly
   const [mapZoom, setMapZoom] = useState(initialZoom)
 
-  // Update map when store is selected
-  useEffect(() => {
-    if (selectedStore) {
-      setMapCenter([selectedStore.lat, selectedStore.lng])
-      setMapZoom(14) // Zoom in to show individual location
-    } else {
-      setMapCenter(initialCenter)
-      setMapZoom(initialZoom) // Zoom out to show all main locations
-    }
-  }, [selectedStore, initialCenter])
-
   // Handle map click (not on marker) - reset view and deselect store
   const handleMapClick = React.useCallback(() => {
     if (selectedStore) {
       setSelectedStore(null)
-      setMapCenter(initialCenter)
-      setMapZoom(initialZoom)
     }
-  }, [selectedStore, initialCenter, initialZoom])
+  }, [selectedStore])
 
   // Close dropdown when clicking outside
   useEffect(() => {
@@ -195,11 +238,11 @@ const StoreLocator: React.FC = () => {
           
           {/* Left Side - Quote, Text, and Dropdown */}
           <div 
-            className="flex flex-col order-2 lg:order-1"
+            className="flex flex-col order-2 lg:order-1 store-locator-content"
             style={{ gap: 'var(--space-8, 32px)' }}
           >
             {/* Main Heading */}
-            <AnimatedSection animation="fade-up" delay={0} duration={500} style={{ maxWidth: '500px' }}>
+            <AnimatedSection animation="fade-up" delay={0} duration={500} style={{ maxWidth: '500px' }} className="store-locator-heading">
               <h2 
                 className="font-body uppercase"
                 style={{
@@ -245,7 +288,7 @@ const StoreLocator: React.FC = () => {
             {/* Select Location Dropdown */}
             <div 
               ref={dropdownRef}
-              className="relative"
+              className="relative store-locator-dropdown"
               style={{ width: 'fit-content', minWidth: '280px' }}
             >
               {/* Dropdown Button */}
@@ -561,7 +604,7 @@ const StoreLocator: React.FC = () => {
             animation="fade-left" 
             delay={200} 
             duration={600}
-            className="relative order-1 lg:order-2" 
+            className="relative order-2 lg:order-2 store-locator-map" 
             style={{ 
               height: '550px', 
               borderRadius: 'var(--radius-lg, 32px)', 
@@ -575,10 +618,13 @@ const StoreLocator: React.FC = () => {
               center={mapCenter}
               zoom={mapZoom}
               style={{ height: '100%', width: '100%' }}
-              scrollWheelZoom={true}
+              scrollWheelZoom={false}
+              wheelPxPerZoomLevel={300}
               attributionControl={false}
+              zoomSnap={0.5}
             >
-              <MapViewUpdater center={mapCenter} zoom={mapZoom} />
+              <FitBounds stores={stores} selectedStore={selectedStore} />
+              <ScrollWheelZoomHandler />
               <MapClickHandler onMapClick={handleMapClick} />
               
               <TileLayer
@@ -874,6 +920,36 @@ const StoreLocator: React.FC = () => {
         /* Reduce visual clutter on map tiles */
         .leaflet-tile-pane {
           opacity: 0.95;
+        }
+        
+        /* Mobile: reduce map height by 30% and ensure proper order */
+        @media (max-width: 1024px) {
+          .store-locator-map {
+            height: 385px !important;
+            order: 2 !important;
+          }
+          
+          /* Center content on mobile */
+          .store-locator-content {
+            align-items: center !important;
+            text-align: center !important;
+          }
+          
+          .store-locator-heading {
+            margin-left: auto !important;
+            margin-right: auto !important;
+            text-align: center !important;
+          }
+          
+          .store-locator-heading h2,
+          .store-locator-heading p {
+            text-align: center !important;
+          }
+          
+          .store-locator-dropdown {
+            margin-left: auto !important;
+            margin-right: auto !important;
+          }
         }
       `}</style>
     </section>
