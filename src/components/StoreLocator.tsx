@@ -476,33 +476,6 @@ const StoreLocator: React.FC = () => {
                   gap: 'var(--space-4, 16px)',
                   marginBottom: 'var(--space-4, 16px)',
                 }}>
-                  {selectedStore.phone && (
-                    <div>
-                      <p 
-                        className="font-body"
-                        style={{
-                          fontSize: 'var(--text-sm, 0.875rem)',
-                          color: 'rgba(0, 0, 0, 0.7)',
-                          fontWeight: 'bold',
-                          marginBottom: 'var(--space-1, 4px)',
-                          textTransform: 'uppercase',
-                          letterSpacing: '0.5px',
-                        }}
-                      >
-                        Phone
-                      </p>
-                      <p 
-                        className="font-body"
-                        style={{
-                          fontSize: 'var(--text-base, 1rem)',
-                          color: 'var(--color-text-primary, #000000)',
-                        }}
-                      >
-                        {selectedStore.phone}
-                      </p>
-                    </div>
-                  )}
-
                   {selectedStore.hours && (
                     <div>
                       <p 
