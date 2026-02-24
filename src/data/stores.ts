@@ -87,6 +87,17 @@ export const stores: Store[] = [
     lng: 77.7499,
     hours: '11:00 AM - 11:00 PM',
     averagePricePerPerson: '₹200 - ₹400'
+  },
+  {
+    id: '8',
+    name: 'BTM Layout',
+    address: '10th Main Rd, opposite Bola\'s, Stage 2, BTM Layout 2nd Stage, BTM Layout, Bengaluru, Karnataka 560076',
+    city: 'Bangalore',
+    phone: '+91 80 1234 5685',
+    lat: 12.9140204,
+    lng: 77.6079323,
+    hours: '11:00 AM - 11:00 PM',
+    averagePricePerPerson: '₹200 - ₹400'
   }
 ]
 

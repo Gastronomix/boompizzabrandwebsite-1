@@ -341,7 +341,7 @@ const OrderModal: React.FC<OrderModalProps> = ({ isOpen, onClose }) => {
                 }}
               >
                 <a
-                  href="https://www.swiggy.com"
+                  href="https://www.swiggy.com/direct/brand/676492?source=swiggy-direct&subSource=generic"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-body"
@@ -379,7 +379,7 @@ const OrderModal: React.FC<OrderModalProps> = ({ isOpen, onClose }) => {
                 </a>
 
                 <a
-                  href="https://www.zomato.com"
+                  href="https://www.zomato.com/bangalore/boom-pizza-wood-fired-pizza-indiranagar-bangalore"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-body"

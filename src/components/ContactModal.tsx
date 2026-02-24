@@ -219,7 +219,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
                     Phone
                   </p>
                   <a
-                    href="tel:+919876543210"
+                    href="tel:+918296181110"
                     className="font-body"
                     style={{
                       fontSize: 'var(--text-lg, 1.25rem)',
@@ -231,7 +231,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
                     onMouseEnter={(e) => e.currentTarget.style.opacity = '0.8'}
                     onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
                   >
-                    +91 98765 43210
+                    +91 82961 81110
                   </a>
                 </div>
               </div>
@@ -284,7 +284,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
                     Email
                   </p>
                   <a
-                    href="mailto:contact@boompizza.in"
+                    href="mailto:info@gastronomix.life"
                     className="font-body"
                     style={{
                       fontSize: 'var(--text-lg, 1.25rem)',
@@ -297,7 +297,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
                     onMouseEnter={(e) => e.currentTarget.style.opacity = '0.8'}
                     onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
                   >
-                    contact@boompizza.in
+                    info@gastronomix.life
                   </a>
                 </div>
               </div>

@@ -249,7 +249,7 @@ const Footer: React.FC = () => {
               }}
             >
               <a
-                href="https://www.swiggy.com"
+                href="https://www.swiggy.com/direct/brand/676492?source=swiggy-direct&subSource=generic"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center font-body"
@@ -286,7 +286,7 @@ const Footer: React.FC = () => {
                 <span>Swiggy</span>
               </a>
               <a
-                href="https://www.zomato.com"
+                href="https://www.zomato.com/bangalore/boom-pizza-wood-fired-pizza-indiranagar-bangalore"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center font-body"
@@ -427,7 +427,7 @@ const Footer: React.FC = () => {
               }}
             >
               <a
-                href="https://www.instagram.com"
+                href="https://www.instagram.com/boompizza_india/"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -454,7 +454,7 @@ const Footer: React.FC = () => {
                 />
               </a>
               <a
-                href="https://www.linkedin.com"
+                href="https://www.linkedin.com/company/gastronomix1/"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -482,7 +482,7 @@ const Footer: React.FC = () => {
               </a>
             </div>
             <a
-              href="tel:+919876543210"
+              href="tel:+918296181110"
               className="font-body"
               style={{
                 fontSize: 'var(--text-footer-caption, 0.875rem)',
@@ -494,10 +494,10 @@ const Footer: React.FC = () => {
               onMouseEnter={(e) => e.currentTarget.style.color = '#E52413'}
               onMouseLeave={(e) => e.currentTarget.style.color = '#000000'}
             >
-              +91 98765 43210
+              +91 82961 81110
             </a>
             <a
-              href="mailto:contact@boompizza.in"
+              href="mailto:info@gastronomix.life"
               className="font-body"
               style={{
                 fontSize: 'var(--text-footer-caption, 0.875rem)',
@@ -510,7 +510,7 @@ const Footer: React.FC = () => {
               onMouseEnter={(e) => e.currentTarget.style.color = '#E52413'}
               onMouseLeave={(e) => e.currentTarget.style.color = '#000000'}
             >
-              contact@boompizza.in
+              info@gastronomix.life
             </a>
           </div>
         </div>
