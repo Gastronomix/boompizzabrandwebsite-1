@@ -325,7 +325,7 @@ const InstagramFeed: React.FC = () => {
                 fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
               }}
             >
-              Follow us
+              boompizza_india
             </span>
           </a>
         </div>

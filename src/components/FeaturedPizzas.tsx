@@ -5,13 +5,10 @@ import SectionDivider from './SectionDivider'
 // Import images
 import pizzaPan from '../../assets/pizza-pan-Photoroom.png'
 import verdurePizza from '../../assets/pizza-images-png/07.png'
-import margheritaPizza from '../../assets/heroimage.png'
 import pestoPaneerPizza from '../../assets/pizza-images-png/16.png'
 import smokyPBMPizza from '../../assets/pizza-images-png/10.png'
 import boomSaladPizza from '../../assets/pizza-images-png/11.png'
-import desiButterChickenPizza from '../../assets/pizza-images-png/15.png'
 import chickenGheeRoastPizza from '../../assets/pizza-images-png/13.png'
-import cheesyGarlicBread from '../../assets/pizza-images-png/02.png'
 import capreseCalzone from '../../assets/pizza-images-png/03.png'
 
 interface PizzaData {
@@ -32,15 +29,6 @@ const pizzasData: PizzaData[] = [
       'A veggie explosion—broccoli, peppers, tomatoes, and cilantro pesto drizzle for the final punch.',
     price: 299,
     image: verdurePizza,
-  },
-  {
-    id: 2,
-    name: 'MARGHERITA PIZZA',
-    tagline: 'The classic that proves less really is more.',
-    description:
-      'Tomatoes, basil, and cheese—the holy trinity of pizza, straight from the wood-fired oven.',
-    price: 199,
-    image: margheritaPizza,
   },
   {
     id: 3,
@@ -70,15 +58,6 @@ const pizzasData: PizzaData[] = [
     image: boomSaladPizza,
   },
   {
-    id: 6,
-    name: 'DESI BUTTER CHICKEN PIZZA',
-    tagline: 'Your comfort curry, now on crispy sourdough.',
-    description:
-      'Comforting and smoky Butter Chicken to soothe your soul? This pizza is the answer. Comes with red paprika to add the right kick.',
-    price: 339,
-    image: desiButterChickenPizza,
-  },
-  {
     id: 7,
     name: 'CHICKEN GHEE ROAST PIZZA',
     tagline: 'Coastal spice, city slice, and lots of cashews.',
@@ -86,15 +65,6 @@ const pizzasData: PizzaData[] = [
       'Straight from Coastal Karnataka, this is our take on the Ghee Roast. We didn’t skimp on the cashews either.',
     price: 349,
     image: chickenGheeRoastPizza,
-  },
-  {
-    id: 8,
-    name: 'CHEESY GARLIC BREAD',
-    tagline: 'Garlic bread, but make it dangerously cheesy.',
-    description:
-      'Like the classic, but cheesier. Because restraint is overrated—and garlic deserves a spotlight.',
-    price: 129,
-    image: cheesyGarlicBread,
   },
   {
     id: 9,
@@ -170,132 +140,46 @@ const NavArrow: React.FC<{
 // Auto-scroll duration in milliseconds
 const AUTO_SCROLL_DURATION = 5000
 
-// Progress dot indicator component with timer
-const ProgressDotIndicator: React.FC<{
-  total: number
-  current: number
-  progress: number // 0 to 1
-  onSelect: (index: number) => void
-}> = ({ total, current, progress, onSelect }) => {
-  return (
-    <div
-      style={{
-        display: 'flex',
-        gap: 'var(--space-3, 12px)',
-        justifyContent: 'center',
-        marginBottom: 'var(--space-6, 24px)',
-      }}
-    >
-      {Array.from({ length: total }).map((_, index) => {
-        const isActive = index === current
-        const dotWidth = isActive ? 48 : 12
-        
-        return (
-          <button
-            key={index}
-            onClick={() => onSelect(index)}
-            style={{
-              position: 'relative',
-              width: `${dotWidth}px`,
-              height: '12px',
-              borderRadius: isActive ? '20px 24px 22px 26px / 50%' : '50%',
-              background: 'rgba(229, 36, 19, 0.25)',
-              border: 'none',
-              cursor: 'pointer',
-              transition: 'width 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-radius 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-              transform: `rotate(${(index - 1) * 5}deg)`,
-              overflow: 'hidden',
-              padding: 0,
-            }}
-            aria-label={`Go to pizza ${index + 1}`}
-          >
-            {/* Progress fill for active dot */}
-            <div
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                height: '100%',
-                width: isActive ? `${progress * 100}%` : '0%',
-                background: 'var(--color-primary-red, #E52413)',
-                borderRadius: 'inherit',
-                transition: isActive ? 'none' : 'width 0.3s ease',
-              }}
-            />
-          </button>
-        )
-      })}
-    </div>
-  )
-}
-
 const FeaturedPizzas: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isTransitioning, setIsTransitioning] = useState(false)
-  const [progress, setProgress] = useState(0)
-  const progressRef = useRef(0)
-  const lastTimeRef = useRef(Date.now())
+  const autoScrollRef = useRef<number | null>(null)
 
   const currentPizza = pizzasData[currentIndex]
 
-  // Reset progress timer
-  const resetProgress = useCallback(() => {
-    setProgress(0)
-    progressRef.current = 0
-    lastTimeRef.current = Date.now()
-  }, [])
-
   // Auto-scroll effect
   useEffect(() => {
-    let animationId: number
-
-    const animate = () => {
-      const now = Date.now()
-      const delta = now - lastTimeRef.current
-      lastTimeRef.current = now
-
-      progressRef.current += delta / AUTO_SCROLL_DURATION
-
-      if (progressRef.current >= 1) {
-        // Auto-advance to next pizza (loop back to first)
-        setIsTransitioning(true)
-        setCurrentIndex(prev => (prev + 1) % pizzasData.length)
-        setTimeout(() => setIsTransitioning(false), 400)
-        progressRef.current = 0
-      }
-
-      setProgress(progressRef.current)
-      animationId = requestAnimationFrame(animate)
+    if (autoScrollRef.current) {
+      window.clearInterval(autoScrollRef.current)
     }
 
-    animationId = requestAnimationFrame(animate)
+    autoScrollRef.current = window.setInterval(() => {
+      setIsTransitioning(true)
+      setCurrentIndex(prev => (prev + 1) % pizzasData.length)
+      window.setTimeout(() => setIsTransitioning(false), 400)
+    }, AUTO_SCROLL_DURATION)
 
-    return () => cancelAnimationFrame(animationId)
+    return () => {
+      if (autoScrollRef.current) {
+        window.clearInterval(autoScrollRef.current)
+        autoScrollRef.current = null
+      }
+    }
   }, [currentIndex])
 
   const handlePrev = useCallback(() => {
     if (isTransitioning) return
     setIsTransitioning(true)
     setCurrentIndex(prev => (prev - 1 + pizzasData.length) % pizzasData.length)
-    resetProgress()
     setTimeout(() => setIsTransitioning(false), 400)
-  }, [isTransitioning, resetProgress])
+  }, [isTransitioning])
 
   const handleNext = useCallback(() => {
     if (isTransitioning) return
     setIsTransitioning(true)
     setCurrentIndex(prev => (prev + 1) % pizzasData.length)
-    resetProgress()
     setTimeout(() => setIsTransitioning(false), 400)
-  }, [isTransitioning, resetProgress])
-
-  const handleDotSelect = useCallback((index: number) => {
-    if (isTransitioning || index === currentIndex) return
-    setIsTransitioning(true)
-    setCurrentIndex(index)
-    resetProgress()
-    setTimeout(() => setIsTransitioning(false), 400)
-  }, [currentIndex, isTransitioning, resetProgress])
+  }, [isTransitioning])
 
   const sectionStyle = useMemo(() => ({
     background: 'var(--color-offwhite, #FFFBF7)', // Off-white background
@@ -322,21 +206,58 @@ const FeaturedPizzas: React.FC = () => {
       <div style={containerStyle}>
         {/* Section Heading */}
         <AnimatedSection animation="fade-up" delay={0} duration={500} className="section-heading-wrapper">
-          <h2
-            className="font-heading uppercase"
+          <div
             style={{
-              fontSize: 'clamp(2rem, 6vw, 4rem)',
-              color: 'var(--color-primary-red, #E52413)',
-              fontWeight: 'bold',
-              letterSpacing: 'var(--tracking-wide, 0.05em)',
-              lineHeight: '1.1',
-              textAlign: 'center',
+              position: 'relative',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
               marginBottom: 'var(--space-8, 32px)',
-              fontFamily: 'var(--font-heading, "Crossfit Bold", sans-serif)',
             }}
           >
-            THE HALL OF FLAME
-          </h2>
+            <h2
+              className="font-heading uppercase"
+              style={{
+                fontSize: 'clamp(2rem, 6vw, 4rem)',
+                color: 'var(--color-primary-red, #E52413)',
+                fontWeight: 'bold',
+                letterSpacing: 'var(--tracking-wide, 0.05em)',
+                lineHeight: '1.1',
+                textAlign: 'center',
+                fontFamily: 'var(--font-heading, "Crossfit Bold", sans-serif)',
+              }}
+            >
+              THE HALL OF FLAME
+            </h2>
+
+            {/* Tilted sticker tag */}
+            <div
+              className="hall-of-flame-sticker"
+              style={{
+                position: 'absolute',
+                top: '-10px',
+                right: 'clamp(0px, 10vw, 140px)',
+                transform: 'rotate(-8deg)',
+                background: 'var(--color-primary-red, #E52413)',
+                color: 'var(--color-white, #FFFFFF)',
+                padding: '16px 24px',
+                borderRadius: '55% 45% 55% 45% / 45% 55% 45% 55%',
+                boxShadow: '0 10px 22px rgba(0, 0, 0, 0.18)',
+                border: '3px solid rgba(255, 255, 255, 0.9)',
+                letterSpacing: '0.02em',
+                textTransform: 'uppercase',
+                fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
+                fontWeight: 900,
+                lineHeight: 1.05,
+                textAlign: 'center',
+                width: 'fit-content',
+                userSelect: 'none',
+              }}
+            >
+              <div style={{ fontSize: 'clamp(1rem, 1.5vw, 1.2rem)', padding: '0 4px' }}>Menu starting at</div>
+              <div style={{ fontSize: 'clamp(1.35rem, 2.2vw, 1.85rem)' }}>₹99!</div>
+            </div>
+          </div>
         </AnimatedSection>
         
         {/* Mobile-only Pizza Name - Above image */}
@@ -360,6 +281,33 @@ const FeaturedPizzas: React.FC = () => {
         >
           {currentPizza.name}
         </h3>
+
+        {/* Mobile-only sticker tag */}
+        <div
+          className="hall-of-flame-sticker-mobile"
+          style={{
+            display: 'none',
+            margin: '0 auto var(--space-5, 20px)',
+            transform: 'rotate(-7deg)',
+            background: 'var(--color-primary-red, #E52413)',
+            color: 'var(--color-white, #FFFFFF)',
+            padding: '16px 24px',
+            borderRadius: '55% 45% 55% 45% / 45% 55% 45% 55%',
+            boxShadow: '0 10px 22px rgba(0, 0, 0, 0.18)',
+            border: '3px solid rgba(255, 255, 255, 0.9)',
+            letterSpacing: '0.02em',
+            textTransform: 'uppercase',
+            fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
+            fontWeight: 900,
+            lineHeight: 1.05,
+            textAlign: 'center',
+            width: 'fit-content',
+            userSelect: 'none',
+          }}
+        >
+          <div style={{ fontSize: '1.05rem', padding: '0 4px' }}>Menu starting at</div>
+          <div style={{ fontSize: '1.6rem' }}>₹99!</div>
+        </div>
         
         {/* Main Content - Left/Right Split */}
         <div
@@ -653,6 +601,10 @@ const FeaturedPizzas: React.FC = () => {
         @media (max-width: 768px) {
           .section-heading-wrapper {
             display: none !important;
+          }
+
+          .hall-of-flame-sticker-mobile {
+            display: block !important;
           }
           
           /* Show mobile-only pizza name */

@@ -17,6 +17,23 @@ const Navbar: React.FC = () => {
     { label: 'Locations', href: '#locations' },
   ]
 
+  const scrollToSectionWhenReady = (selector: string) => {
+    const start = Date.now()
+    const timeoutMs = 2500
+
+    const tick = () => {
+      const el = document.querySelector(selector)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        return
+      }
+      if (Date.now() - start > timeoutMs) return
+      requestAnimationFrame(tick)
+    }
+
+    requestAnimationFrame(tick)
+  }
+
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()
     
@@ -27,11 +44,19 @@ const Navbar: React.FC = () => {
       return
     }
     
-    // Handle smooth scroll for sections on home page
+    // If section exists on current page, scroll immediately.
     const element = document.querySelector(href)
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      setIsMenuOpen(false)
+      return
     }
+
+    // Otherwise, we're likely on a different "page" (e.g. /#locations).
+    // Navigate back to home view and then scroll when sections mount.
+    const target = href.startsWith('#') ? href.slice(1) : href
+    window.location.hash = target
+    scrollToSectionWhenReady(href)
     setIsMenuOpen(false)
   }
 
