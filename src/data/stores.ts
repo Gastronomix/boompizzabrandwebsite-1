@@ -8,6 +8,8 @@ export interface Store {
   lng: number
   hours?: string
   averagePricePerPerson?: string
+  images?: string[]
+  menuUrl?: string
 }
 
 export const stores: Store[] = [
@@ -20,7 +22,13 @@ export const stores: Store[] = [
     lat: 13.1461875,
     lng: 77.5549375,
     hours: '11:00 AM - 11:00 PM',
-    averagePricePerPerson: '₹200 - ₹400'
+    averagePricePerPerson: '₹200 - ₹400',
+    images: [
+      '/assets/Outlet Images/Yelahanka/IMG_20250929_173050.webp',
+      '/assets/Outlet Images/Yelahanka/WhatsApp Image 2026-03-11 at 16.15.04.webp',
+      '/assets/Outlet Images/Yelahanka/WhatsApp Image 2026-03-11 at 16.15.07.webp'
+    ],
+    menuUrl: '#menu'
   },
   {
     id: '2',
@@ -31,7 +39,13 @@ export const stores: Store[] = [
     lat: 13.0195671,
     lng: 77.6428448,
     hours: '11:00 AM - 11:00 PM',
-    averagePricePerPerson: '₹200 - ₹400'
+    averagePricePerPerson: '₹200 - ₹400',
+    images: [
+      '/assets/Outlet Images/Kalyan Nagar/20250825_205033.webp',
+      '/assets/Outlet Images/Kalyan Nagar/20250825_205037.webp',
+      '/assets/Outlet Images/Kalyan Nagar/IMG_20250719_140025.webp'
+    ],
+    menuUrl: '#menu'
   },
   {
     id: '3',
@@ -42,7 +56,13 @@ export const stores: Store[] = [
     lat: 12.9630274,
     lng: 77.6422255,
     hours: '11:00 AM - 11:00 PM',
-    averagePricePerPerson: '₹200 - ₹400'
+    averagePricePerPerson: '₹200 - ₹400',
+    images: [
+      '/assets/Outlet Images/Indiranagar/20251208_200216.webp',
+      '/assets/Outlet Images/Indiranagar/20251208_200314.webp',
+      '/assets/Outlet Images/Indiranagar/IMG_20250802_195512.webp'
+    ],
+    menuUrl: '#menu'
   },
   {
     id: '4',
@@ -53,7 +73,13 @@ export const stores: Store[] = [
     lat: 12.9273134,
     lng: 77.5859736,
     hours: '11:00 AM - 11:00 PM',
-    averagePricePerPerson: '₹200 - ₹400'
+    averagePricePerPerson: '₹200 - ₹400',
+    images: [
+      '/assets/Outlet Images/Jayanagar/IMG_20251024_183710.webp',
+      '/assets/Outlet Images/Jayanagar/IMG_20251105_182445.webp',
+      '/assets/Outlet Images/Jayanagar/IMG_20251105_182519.webp'
+    ],
+    menuUrl: '#menu'
   },
   {
     id: '5',
@@ -64,7 +90,13 @@ export const stores: Store[] = [
     lat: 12.9370182,
     lng: 77.6246977,
     hours: '11:00 AM - 11:00 PM',
-    averagePricePerPerson: '₹200 - ₹400'
+    averagePricePerPerson: '₹200 - ₹400',
+    images: [
+      '/assets/Outlet Images/Koramangala/IMG_20251114_194121.webp',
+      '/assets/Outlet Images/Koramangala/20251221_150451.webp',
+      '/assets/Outlet Images/Koramangala/IMG_20251220_122454.webp'
+    ],
+    menuUrl: '#menu'
   },
   {
     id: '6',
@@ -75,7 +107,13 @@ export const stores: Store[] = [
     lat: 12.9136598,
     lng: 77.6435646,
     hours: '11:00 AM - 11:00 PM',
-    averagePricePerPerson: '₹200 - ₹400'
+    averagePricePerPerson: '₹200 - ₹400',
+    images: [
+      '/assets/Outlet Images/HSR Layout/20251221_150451.webp',
+      '/assets/Outlet Images/HSR Layout/IMG_20251220_122454.webp',
+      '/assets/Outlet Images/HSR Layout/IMG_20251220_123021.webp'
+    ],
+    menuUrl: '#menu'
   },
   {
     id: '7',
@@ -86,7 +124,9 @@ export const stores: Store[] = [
     lat: 12.9698,
     lng: 77.7499,
     hours: '11:00 AM - 11:00 PM',
-    averagePricePerPerson: '₹200 - ₹400'
+    averagePricePerPerson: '₹200 - ₹400',
+    images: [],
+    menuUrl: '#menu'
   },
   {
     id: '8',
@@ -97,7 +137,13 @@ export const stores: Store[] = [
     lat: 12.9140204,
     lng: 77.6079323,
     hours: '11:00 AM - 11:00 PM',
-    averagePricePerPerson: '₹200 - ₹400'
+    averagePricePerPerson: '₹200 - ₹400',
+    images: [
+      '/assets/Outlet Images/BTM Layout/IMG20260227185912.webp',
+      '/assets/Outlet Images/BTM Layout/IMG20260227185946.webp',
+      '/assets/Outlet Images/BTM Layout/IMG20260227190111.webp'
+    ],
+    menuUrl: '#menu'
   }
 ]
 

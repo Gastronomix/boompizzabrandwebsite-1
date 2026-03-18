@@ -13,6 +13,7 @@ import Footer from './components/Footer'
 import Terms from './components/Terms'
 import Privacy from './components/Privacy'
 import Refund from './components/Refund'
+import Locations from './components/Locations'
 
 function App() {
   const [isLoading, setIsLoading] = useState(true)
@@ -31,9 +32,9 @@ function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.slice(1) // Remove the #
-      if (hash === 'terms' || hash === 'privacy' || hash === 'refund') {
+      if (hash === 'terms' || hash === 'privacy' || hash === 'refund' || hash === 'locations') {
         setCurrentPage(hash)
-        // Scroll to top when navigating to legal pages
+        // Scroll to top when navigating to these pages
         window.scrollTo({ top: 0, behavior: 'smooth' })
       } else {
         setCurrentPage('home')
@@ -73,6 +74,15 @@ function App() {
         <>
           <Navbar />
           <Refund />
+          <Footer />
+        </>
+      )
+    }
+    if (currentPage === 'locations') {
+      return (
+        <>
+          <Navbar />
+          <Locations />
           <Footer />
         </>
       )

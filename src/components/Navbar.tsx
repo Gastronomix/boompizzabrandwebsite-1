@@ -14,11 +14,20 @@ const Navbar: React.FC = () => {
     { label: 'Featured', href: '#featured-pizzas' },
     { label: 'Menu', href: '#menu' },
     { label: 'Franchise', href: '#franchise' },
-    { label: 'Locations', href: '#stores' },
+    { label: 'Locations', href: '#locations' },
   ]
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()
+    
+    // Handle page navigation for locations
+    if (href === '#locations') {
+      window.location.hash = 'locations'
+      setIsMenuOpen(false)
+      return
+    }
+    
+    // Handle smooth scroll for sections on home page
     const element = document.querySelector(href)
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'start' })

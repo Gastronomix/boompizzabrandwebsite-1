@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect } from 'react'
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
 import { DivIcon, latLngBounds } from 'leaflet'
 import 'leaflet/dist/leaflet.css'
@@ -99,16 +99,6 @@ const FitBounds: React.FC<{ stores: Store[], selectedStore: Store | null }> = ({
   return null
 }
 
-// Component to handle map view updates when store is selected
-const MapViewUpdater: React.FC<{ center: [number, number], zoom: number }> = ({ center, zoom }) => {
-  const map = useMap()
-  
-  useEffect(() => {
-    map.setView(center, zoom, { animate: true, duration: 0.5 })
-  }, [center, zoom, map])
-  
-  return null
-}
 
 // Component to handle scroll wheel zoom only when hovering over map
 const ScrollWheelZoomHandler: React.FC = () => {
@@ -173,8 +163,6 @@ const MapClickHandler: React.FC<{
 
 const StoreLocator: React.FC = () => {
   const [selectedStore, setSelectedStore] = useState<Store | null>(null)
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false)
-  const dropdownRef = useRef<HTMLDivElement>(null)
   
   // Calculate center point of all stores (Bangalore area)
   const calculateCenter = React.useCallback((): [number, number] => {
@@ -189,34 +177,12 @@ const StoreLocator: React.FC = () => {
   const initialCenter = React.useMemo(() => calculateCenter(), [calculateCenter])
   const initialZoom = 11
 
-  const [mapCenter, setMapCenter] = useState<[number, number]>(initialCenter)
-  // Initial zoom set to show all main locations clearly
-  const [mapZoom, setMapZoom] = useState(initialZoom)
-
   // Handle map click (not on marker) - reset view and deselect store
   const handleMapClick = React.useCallback(() => {
     if (selectedStore) {
       setSelectedStore(null)
     }
   }, [selectedStore])
-
-  // Close dropdown when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setIsDropdownOpen(false)
-      }
-    }
-
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
-
-  // Handle location selection
-  const handleSelectLocation = (store: Store) => {
-    setSelectedStore(store)
-    setIsDropdownOpen(false)
-  }
 
   // Get display name for button (remove "Boom Pizza - " prefix)
   const getLocationDisplayName = (name: string) => {
@@ -285,136 +251,29 @@ const StoreLocator: React.FC = () => {
               </p>
             </AnimatedSection>
 
-            {/* Select Location Dropdown */}
-            <div 
-              ref={dropdownRef}
-              className="relative store-locator-dropdown"
-              style={{ width: 'fit-content', minWidth: '280px' }}
-            >
-              {/* Dropdown Button */}
-              <button
-                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className="flex items-center justify-between w-full cursor-pointer"
+            {/* View All Locations CTA */}
+            <div className="store-locator-cta">
+              <a
+                href="#locations"
+                className="btn-organic btn-primary"
                 style={{
-                  background: selectedStore 
-                    ? 'var(--color-primary-red, #E52413)' 
-                    : 'var(--color-white, #FFFFFF)',
-                  color: selectedStore 
-                    ? 'var(--color-white, #FFFFFF)' 
-                    : 'var(--color-primary-red, #E52413)',
-                  border: '3px solid var(--color-primary-red, #E52413)',
-                  borderRadius: 'var(--radius-organic-1, 40% 60% 55% 45% / 55% 45% 60% 40%)',
-                  padding: 'var(--space-4, 16px) var(--space-6, 24px)',
-                  fontFamily: 'var(--font-body)',
                   fontSize: 'var(--text-base, 1rem)',
-                  fontWeight: 'bold',
-                  transition: 'all var(--duration-normal, 0.3s) var(--ease-bounce)',
-                  minWidth: '280px',
+                  paddingTop: 'clamp(0.875rem, 1.25vw, 1.125rem)',
+                  paddingBottom: 'clamp(0.875rem, 1.25vw, 1.125rem)',
+                  paddingLeft: 'clamp(1.25rem, 2.5vw, 2rem)',
+                  paddingRight: 'clamp(1.25rem, 2.5vw, 2rem)',
+                  fontWeight: '700',
+                  letterSpacing: '0.02em',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 'clamp(0.5rem, 1vw, 0.75rem)',
+                  width: 'fit-content',
+                  textDecoration: 'none',
                 }}
               >
-                <span>
-                  {selectedStore 
-                    ? getLocationDisplayName(selectedStore.name) 
-                    : 'Select Location'}
-                </span>
-                <svg 
-                  width="20" 
-                  height="20" 
-                  viewBox="0 0 24 24" 
-                  fill="none" 
-                  stroke="currentColor" 
-                  strokeWidth="3"
-                  strokeLinecap="round" 
-                  strokeLinejoin="round"
-                  style={{
-                    transform: isDropdownOpen ? 'translate3d(0, 0, 0) rotate(180deg)' : 'translate3d(0, 0, 0) rotate(0deg)',
-                    transition: 'transform var(--duration-normal, 0.3s) var(--ease-bounce)',
-                    willChange: 'transform',
-                    marginLeft: 'var(--space-4, 16px)',
-                  }}
-                >
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </button>
-
-              {/* Dropdown Menu */}
-              {isDropdownOpen && (
-                <div
-                  style={{
-                    position: 'absolute',
-                    top: 'calc(100% + 8px)',
-                    left: 0,
-                    right: 0,
-                    background: 'var(--color-white, #FFFFFF)',
-                    border: '2px solid var(--color-primary-red, #E52413)',
-                    borderRadius: 'var(--radius-lg, 32px)',
-                    boxShadow: 'var(--shadow-lg, 0 8px 32px rgba(229, 36, 19, 0.16))',
-                    overflow: 'hidden',
-                    zIndex: 'var(--z-dropdown, 100)',
-                    animation: 'dropdownFadeIn 0.2s ease-out',
-                  }}
-                >
-                  {stores.map((store, index) => (
-                    <button
-                      key={store.id}
-                      onClick={() => handleSelectLocation(store)}
-                      className="w-full text-left cursor-pointer"
-                      style={{
-                        padding: 'var(--space-4, 16px) var(--space-6, 24px)',
-                        fontFamily: 'var(--font-body)',
-                        fontSize: 'var(--text-base, 1rem)',
-                        color: selectedStore?.id === store.id 
-                          ? 'var(--color-white, #FFFFFF)' 
-                          : 'var(--color-text-primary, #000000)',
-                        background: selectedStore?.id === store.id 
-                          ? 'var(--color-primary-red, #E52413)' 
-                          : 'transparent',
-                        border: 'none',
-                        borderBottom: index < stores.length - 1 
-                          ? '1px solid rgba(229, 36, 19, 0.15)' 
-                          : 'none',
-                        transition: 'all var(--duration-fast, 150ms) var(--ease-default)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 'var(--space-3, 12px)',
-                      }}
-                      onMouseEnter={(e) => {
-                        if (selectedStore?.id !== store.id) {
-                          e.currentTarget.style.background = 'var(--color-hover-bg, rgba(229, 36, 19, 0.1))'
-                        }
-                      }}
-                      onMouseLeave={(e) => {
-                        if (selectedStore?.id !== store.id) {
-                          e.currentTarget.style.background = 'transparent'
-                        }
-                      }}
-                    >
-                      <span
-                        style={{
-                          width: '28px',
-                          height: '28px',
-                          background: selectedStore?.id === store.id 
-                            ? 'var(--color-white, #FFFFFF)' 
-                            : 'var(--color-primary-red, #E52413)',
-                          color: selectedStore?.id === store.id 
-                            ? 'var(--color-primary-red, #E52413)' 
-                            : 'var(--color-white, #FFFFFF)',
-                          borderRadius: 'var(--radius-organic-1)',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          fontWeight: 'bold',
-                          fontSize: 'var(--text-sm, 0.875rem)',
-                          flexShrink: 0,
-                        }}
-                      >
-                        {index + 1}
-                      </span>
-                      <span>{getLocationDisplayName(store.name)}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
+                <GoogleMapsIcon size={20} />
+                <span>View All Locations</span>
+              </a>
             </div>
 
             {/* Selected Location Info */}
@@ -588,8 +447,8 @@ const StoreLocator: React.FC = () => {
             }}
           >
             <MapContainer
-              center={mapCenter}
-              zoom={mapZoom}
+              center={initialCenter}
+              zoom={initialZoom}
               style={{ height: '100%', width: '100%' }}
               scrollWheelZoom={false}
               wheelPxPerZoomLevel={300}
@@ -685,17 +544,6 @@ const StoreLocator: React.FC = () => {
 
       {/* Custom styles for Leaflet map and animations */}
       <style>{`
-        @keyframes dropdownFadeIn {
-          from {
-            opacity: 0;
-            transform: translate3d(0, -10px, 0);
-          }
-          to {
-            opacity: 1;
-            transform: translate3d(0, 0, 0);
-          }
-        }
-
         @keyframes fadeIn {
           from {
             opacity: 0;
@@ -919,9 +767,11 @@ const StoreLocator: React.FC = () => {
             text-align: center !important;
           }
           
-          .store-locator-dropdown {
+          .store-locator-cta {
             margin-left: auto !important;
             margin-right: auto !important;
+            display: flex !important;
+            justify-content: center !important;
           }
         }
       `}</style>
