@@ -35,7 +35,7 @@ const getGoogleMapsUrl = (lat: number, lng: number, address?: string): string =>
 // Custom red marker creator with organic shape - using design system colors
 const createRedMarker = (number: number, isSelected: boolean = false): DivIcon => {
   const size = isSelected ? 50 : 42
-  const numberText = String(number) // Ensure number is converted to string
+  const numberText = String(number)
   
   return new DivIcon({
     html: `

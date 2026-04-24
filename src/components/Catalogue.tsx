@@ -31,7 +31,7 @@ const catalogueItems: CatalogueItem[] = [
   },
   {
     video: doughVideo,
-    text: "Our signature 48-hour fermented dough, hand-stretched for the perfect crust—never rolled.",
+    text: "Our signature 36-hour fermented dough, hand-stretched for the perfect crust—never rolled.",
     layout: 'text-top',
     offsetY: '-15px',
     rotate: '1.5deg',

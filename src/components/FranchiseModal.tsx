@@ -6,18 +6,29 @@ interface FranchiseModalProps {
 }
 
 const FranchiseModal: React.FC<FranchiseModalProps> = ({ isOpen, onClose }) => {
+  const CALLBACK_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxJydjg-xbg5xfMQiesM6RmFRf2xy4CVLHQg1ovjeYfGwomS-oNar6nCsardEksDOcLBA/exec'
   const [showCallbackForm, setShowCallbackForm] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
   const [formData, setFormData] = useState({
     name: '',
-    number: '',
+    phone: '',
     city: '',
+    message: '',
   })
+
+  const isValidPhoneNumber = (value: string): boolean => {
+    const cleaned = value.replace(/\D/g, '')
+    return cleaned.length === 10 || (cleaned.length === 12 && cleaned.startsWith('91'))
+  }
 
   // Reset form when modal closes
   useEffect(() => {
     if (!isOpen) {
       setShowCallbackForm(false)
-      setFormData({ name: '', number: '', city: '' })
+      setIsSubmitting(false)
+      setSubmitError('')
+      setFormData({ name: '', phone: '', city: '', message: '' })
     }
   }, [isOpen])
   // Close on Escape key and prevent body scroll
@@ -68,10 +79,10 @@ const FranchiseModal: React.FC<FranchiseModalProps> = ({ isOpen, onClose }) => {
           top: '50%',
           left: '50%',
           transform: 'translate(-50%, -50%)',
-          width: '90%',
-          maxWidth: '600px',
+          width: '88%',
+          maxWidth: '520px',
           background: 'var(--color-white, #FFFFFF)',
-          borderRadius: 'var(--radius-2xl, 64px)',
+          borderRadius: 'var(--radius-2xl, 48px)',
           boxShadow: 'var(--shadow-xl, 0 16px 48px rgba(229, 36, 19, 0.2))',
           zIndex: 'var(--z-modal, 400)',
           overflow: 'hidden',
@@ -121,47 +132,19 @@ const FranchiseModal: React.FC<FranchiseModalProps> = ({ isOpen, onClose }) => {
         {/* Modal Content */}
         <div
           style={{
-            padding: 'var(--space-10, 40px)',
+            padding: 'var(--space-8, 32px)',
             display: 'flex',
             flexDirection: 'column',
-            gap: 'var(--space-8, 32px)',
+            gap: 'var(--space-6, 24px)',
           }}
         >
-          {/* Header */}
-          <div style={{ textAlign: 'center' }}>
-            <h2
-              className="font-heading uppercase"
-              style={{
-                fontSize: 'var(--text-h3, clamp(1.5rem, 4vw, 2.5rem))',
-                fontWeight: 'var(--weight-bold, 700)',
-                letterSpacing: 'var(--tracking-wide, 0.05em)',
-                lineHeight: 'var(--leading-tight, 1.1)',
-                color: 'var(--color-text-primary, #000000)',
-                marginBottom: 'var(--space-4, 16px)',
-              }}
-            >
-              Get Started
-            </h2>
-            <p
-              className="font-body"
-              style={{
-                fontSize: 'var(--text-base, 1rem)',
-                lineHeight: 'var(--leading-normal, 1.5)',
-                color: 'var(--color-text-primary, #000000)',
-                opacity: 0.8,
-              }}
-            >
-              Choose how you'd like to connect with us about franchise opportunities
-            </p>
-          </div>
-
           {/* Options or Callback Form */}
           {!showCallbackForm ? (
             <div
               style={{
                 display: 'flex',
                 flexDirection: 'column',
-                gap: 'var(--space-6, 24px)',
+                gap: 'var(--space-4, 16px)',
               }}
             >
             {/* Request Callback Option */}
@@ -177,7 +160,7 @@ const FranchiseModal: React.FC<FranchiseModalProps> = ({ isOpen, onClose }) => {
                 padding: 'var(--space-6, 24px)',
                 background: 'var(--color-white, #FFFFFF)',
                 border: '3px solid var(--color-primary-red, #E52413)',
-                borderRadius: 'var(--radius-lg, 32px)',
+                borderRadius: 'var(--radius-lg, 24px)',
                 color: 'var(--color-text-primary, #000000)',
                 fontSize: 'var(--text-lg, 1.25rem)',
                 fontWeight: 'var(--weight-bold, 700)',
@@ -285,7 +268,7 @@ const FranchiseModal: React.FC<FranchiseModalProps> = ({ isOpen, onClose }) => {
                 padding: 'var(--space-6, 24px)',
                 background: 'var(--color-white, #FFFFFF)',
                 border: '3px solid var(--color-primary-red, #E52413)',
-                borderRadius: 'var(--radius-lg, 32px)',
+                borderRadius: 'var(--radius-lg, 24px)',
                 color: 'var(--color-text-primary, #000000)',
                 fontSize: 'var(--text-lg, 1.25rem)',
                 fontWeight: 'var(--weight-bold, 700)',
@@ -379,7 +362,7 @@ const FranchiseModal: React.FC<FranchiseModalProps> = ({ isOpen, onClose }) => {
               style={{
                 display: 'flex',
                 flexDirection: 'column',
-                gap: 'var(--space-6, 24px)',
+                gap: 'var(--space-4, 16px)',
               }}
             >
               {/* Back Button */}
@@ -453,19 +436,51 @@ const FranchiseModal: React.FC<FranchiseModalProps> = ({ isOpen, onClose }) => {
 
               {/* Form */}
               <form
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault()
-                  // TODO: Implement callback request submission
-                  console.log('Callback request submitted:', formData)
-                  alert('Thank you! We will call you back soon.')
-                  setShowCallbackForm(false)
-                  setFormData({ name: '', number: '', city: '' })
-                  onClose()
+                  setSubmitError('')
+
+                  if (!isValidPhoneNumber(formData.phone)) {
+                    setSubmitError('Please enter a valid phone number.')
+                    return
+                  }
+
+                  setIsSubmitting(true)
+
+                  try {
+                    const payload = new URLSearchParams({
+                      name: formData.name,
+                      phone: formData.phone,
+                      city: formData.city,
+                      message: formData.message,
+                    })
+
+                    const response = await fetch(CALLBACK_WEB_APP_URL, {
+                      method: 'POST',
+                      headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+                      },
+                      body: payload.toString(),
+                    })
+
+                    if (!response.ok) {
+                      throw new Error(`Request failed with status ${response.status}`)
+                    }
+
+                    alert('Thank you! We will call you back soon.')
+                    setShowCallbackForm(false)
+                    setFormData({ name: '', phone: '', city: '', message: '' })
+                    onClose()
+                  } catch {
+                    setSubmitError('Could not submit right now. Please try again in a moment.')
+                  } finally {
+                    setIsSubmitting(false)
+                  }
                 }}
                 style={{
                   display: 'flex',
                   flexDirection: 'column',
-                  gap: 'var(--space-5, 20px)',
+                  gap: 'var(--space-4, 16px)',
                 }}
               >
                 {/* Name Field */}
@@ -527,8 +542,9 @@ const FranchiseModal: React.FC<FranchiseModalProps> = ({ isOpen, onClose }) => {
                   <input
                     type="tel"
                     required
-                    value={formData.number}
-                    onChange={(e) => setFormData({ ...formData, number: e.target.value })}
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    pattern="^(\+91[\-\s]?)?[0]?(91)?[6-9]\d{9}$"
                     className="font-body"
                     style={{
                       width: '100%',
@@ -548,7 +564,7 @@ const FranchiseModal: React.FC<FranchiseModalProps> = ({ isOpen, onClose }) => {
                     onBlur={(e) => {
                       e.currentTarget.style.boxShadow = 'none'
                     }}
-                    placeholder="Enter your phone number"
+                    placeholder="Enter 10-digit phone number"
                   />
                 </div>
 
@@ -594,19 +610,76 @@ const FranchiseModal: React.FC<FranchiseModalProps> = ({ isOpen, onClose }) => {
                   />
                 </div>
 
+                {/* Message Field (Optional) */}
+                <div>
+                  <label
+                    className="font-body"
+                    style={{
+                      display: 'block',
+                      fontSize: 'var(--text-sm, 0.875rem)',
+                      fontWeight: 'var(--weight-bold, 700)',
+                      color: 'var(--color-text-primary, #000000)',
+                      marginBottom: 'var(--space-2, 8px)',
+                    }}
+                  >
+                    Message (Optional)
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={formData.message}
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                    className="font-body"
+                    style={{
+                      width: '100%',
+                      padding: 'var(--space-4, 16px)',
+                      fontSize: 'var(--text-base, 1rem)',
+                      border: '2px solid var(--color-primary-red, #E52413)',
+                      borderRadius: 'var(--radius-lg, 32px)',
+                      color: 'var(--color-text-primary, #000000)',
+                      background: 'var(--color-white, #FFFFFF)',
+                      transition: 'all var(--duration-fast, 150ms) var(--ease-default)',
+                      outline: 'none',
+                      resize: 'vertical',
+                      minHeight: '100px',
+                    }}
+                    onFocus={(e) => {
+                      e.currentTarget.style.borderColor = 'var(--color-primary-red, #E52413)'
+                      e.currentTarget.style.boxShadow = '0 0 0 3px rgba(229, 36, 19, 0.1)'
+                    }}
+                    onBlur={(e) => {
+                      e.currentTarget.style.boxShadow = 'none'
+                    }}
+                    placeholder="Any additional details"
+                  />
+                </div>
+
+                {submitError && (
+                  <p
+                    className="font-body"
+                    style={{
+                      fontSize: 'var(--text-sm, 0.875rem)',
+                      color: 'var(--color-primary-red, #E52413)',
+                      margin: 0,
+                    }}
+                  >
+                    {submitError}
+                  </p>
+                )}
+
                 {/* Submit Button */}
                 <button
                   type="submit"
+                  disabled={isSubmitting}
                   className="font-body"
                   style={{
                     padding: 'var(--space-5, 20px)',
-                    background: 'var(--color-primary-red, #E52413)',
+                    background: isSubmitting ? 'rgba(229, 36, 19, 0.7)' : 'var(--color-primary-red, #E52413)',
                     border: 'none',
                     borderRadius: 'var(--radius-lg, 32px)',
                     color: 'var(--color-white, #FFFFFF)',
                     fontSize: 'var(--text-lg, 1.25rem)',
                     fontWeight: 'var(--weight-bold, 700)',
-                    cursor: 'pointer',
+                    cursor: isSubmitting ? 'not-allowed' : 'pointer',
                     transition: 'all var(--duration-normal, 300ms) var(--ease-bounce)',
                     display: 'flex',
                     alignItems: 'center',
@@ -615,10 +688,12 @@ const FranchiseModal: React.FC<FranchiseModalProps> = ({ isOpen, onClose }) => {
                     marginTop: 'var(--space-2, 8px)',
                   }}
                   onMouseEnter={(e) => {
+                    if (isSubmitting) return
                     e.currentTarget.style.transform = 'scale(1.02)'
                     e.currentTarget.style.boxShadow = 'var(--shadow-lg, 0 8px 32px rgba(229, 36, 19, 0.16))'
                   }}
                   onMouseLeave={(e) => {
+                    if (isSubmitting) return
                     e.currentTarget.style.transform = 'scale(1)'
                     e.currentTarget.style.boxShadow = 'none'
                   }}
@@ -638,7 +713,7 @@ const FranchiseModal: React.FC<FranchiseModalProps> = ({ isOpen, onClose }) => {
                       strokeLinejoin="round"
                     />
                   </svg>
-                  <span>Submit Request</span>
+                  <span>{isSubmitting ? 'Submitting...' : 'Submit Request'}</span>
                 </button>
               </form>
             </div>

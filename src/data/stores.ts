@@ -144,6 +144,19 @@ export const stores: Store[] = [
       '/assets/Outlet Images/BTM Layout/IMG20260227190111.webp'
     ],
     menuUrl: '#menu'
+  },
+  {
+    id: '9',
+    name: 'Sahakar Nagar',
+    address: 'First Floor No.52, Saxena complex, Kodigehalli Main Rd, Defence Layout, Sahakar Nagar, Bengaluru, Karnataka 560092',
+    city: 'Bangalore',
+    phone: '+91 80 1234 5686',
+    lat: 13.0621,
+    lng: 77.5807,
+    hours: '11:00 AM - 11:00 PM',
+    averagePricePerPerson: '₹200 - ₹400',
+    images: [],
+    menuUrl: '#menu'
   }
 ]
 
