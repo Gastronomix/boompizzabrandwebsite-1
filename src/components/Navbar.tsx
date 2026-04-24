@@ -5,6 +5,7 @@ import OrderModal from './OrderModal'
 import logopng from '../../assets/logopng.webp'
 
 const Navbar: React.FC = () => {
+  const MENU_URL = 'https://drive.google.com/file/d/1d8It9vL4E6o66gTUcVfsCRAwGEgtLMJA/view?usp=drive_link'
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isContactModalOpen, setIsContactModalOpen] = useState(false)
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false)
@@ -12,7 +13,7 @@ const Navbar: React.FC = () => {
   const navLinks = [
     { label: 'Home', href: '#home' },
     { label: 'Featured', href: '#featured-pizzas' },
-    { label: 'Menu', href: '#menu' },
+    { label: 'Menu', href: MENU_URL },
     { label: 'Franchise', href: '#franchise' },
     { label: 'Locations', href: '#locations' },
   ]
@@ -36,6 +37,12 @@ const Navbar: React.FC = () => {
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault()
+
+    if (href.startsWith('http')) {
+      window.open(href, '_blank', 'noopener,noreferrer')
+      setIsMenuOpen(false)
+      return
+    }
     
     // Handle page navigation for locations
     if (href === '#locations') {
