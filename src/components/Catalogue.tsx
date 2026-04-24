@@ -24,28 +24,28 @@ interface CatalogueItem {
 const catalogueItems: CatalogueItem[] = [
   {
     image: woodFiredImage,
-    text: "Wood-fired to perfection, bringing you bold flavor every single time.",
+    text: "Wood-fired to perfection, bringing you that unforgettable crust every single time.",
     layout: 'image-top',
     offsetY: '20px',
     rotate: '-2deg',
   },
   {
     video: doughVideo,
-    text: "Our signature 36-hour fermented dough, hand-stretched for the perfect crust—never rolled.",
+    text: "Our signature 36-hour fermented dough, hand-stretched for the perfect, airy cornicione.",
     layout: 'text-top',
     offsetY: '-15px',
     rotate: '1.5deg',
   },
   {
     image: toppingsImage,
-    text: "Vibrant, high-quality toppings that actually taste like something in every bite.",
+    text: "All-natural ingredients, locally sourced toppings that actually taste like bliss in every bite.",
     layout: 'image-top',
     offsetY: '35px',
     rotate: '-1deg',
   },
   {
     image: outletNightImage,
-    text: "Made with love and served with attitude, at each of our 7 outlets all across Bangalore.",
+    text: "Made with love and served with attitude, across all our outlets in Bangalore",
     layout: 'text-top',
     offsetY: '5px',
     rotate: '2.5deg',
