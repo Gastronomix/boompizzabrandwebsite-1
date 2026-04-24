@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 
 // Import images from assets (WebP format)
-import outlet02 from '../../assets/outlet-images/IMG_20250829_202339.webp'
+import outletNightImage from '../../assets/moreimages/5e928286-53a9-4caa-9473-cf3384615074.jpeg'
 import woodFiredImage from '../../assets/2025-12-22.webp'
 import doughVideo from '../../assets/C0034 (online-video-cutter.com).mp4'
 import toppingsImage from '../../assets/IMG_20251220_175118 (1).jpg'
@@ -44,7 +44,7 @@ const catalogueItems: CatalogueItem[] = [
     rotate: '-1deg',
   },
   {
-    image: outlet02,
+    image: outletNightImage,
     text: "Made with love and served with attitude, at each of our 7 outlets all across Bangalore.",
     layout: 'text-top',
     offsetY: '5px',
@@ -63,7 +63,7 @@ const Catalogue: React.FC = () => {
   const allCatalogueImages = [
     woodFiredImage,
     toppingsImage,
-    outlet02,
+    outletNightImage,
     graphic2,
     graphic3,
     graphic4,

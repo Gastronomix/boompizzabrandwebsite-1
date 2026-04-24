@@ -28,7 +28,7 @@ export const stores: Store[] = [
       '/assets/Outlet Images/Yelahanka/WhatsApp Image 2026-03-11 at 16.15.04.webp',
       '/assets/Outlet Images/Yelahanka/WhatsApp Image 2026-03-11 at 16.15.07.webp'
     ],
-    menuUrl: '#menu'
+    menuUrl: 'https://drive.google.com/file/d/1d8It9vL4E6o66gTUcVfsCRAwGEgtLMJA/view?usp=drive_link'
   },
   {
     id: '2',
@@ -45,7 +45,7 @@ export const stores: Store[] = [
       '/assets/Outlet Images/Kalyan Nagar/20250825_205037.webp',
       '/assets/Outlet Images/Kalyan Nagar/IMG_20250719_140025.webp'
     ],
-    menuUrl: '#menu'
+    menuUrl: 'https://drive.google.com/file/d/1d8It9vL4E6o66gTUcVfsCRAwGEgtLMJA/view?usp=drive_link'
   },
   {
     id: '3',
@@ -58,11 +58,10 @@ export const stores: Store[] = [
     hours: '11:00 AM - 11:00 PM',
     averagePricePerPerson: '₹200 - ₹400',
     images: [
-      '/assets/Outlet Images/Indiranagar/20251208_200216.webp',
       '/assets/Outlet Images/Indiranagar/20251208_200314.webp',
       '/assets/Outlet Images/Indiranagar/IMG_20250802_195512.webp'
     ],
-    menuUrl: '#menu'
+    menuUrl: 'https://drive.google.com/file/d/1d8It9vL4E6o66gTUcVfsCRAwGEgtLMJA/view?usp=drive_link'
   },
   {
     id: '4',
@@ -79,7 +78,7 @@ export const stores: Store[] = [
       '/assets/Outlet Images/Jayanagar/IMG_20251105_182445.webp',
       '/assets/Outlet Images/Jayanagar/IMG_20251105_182519.webp'
     ],
-    menuUrl: '#menu'
+    menuUrl: 'https://drive.google.com/file/d/1d8It9vL4E6o66gTUcVfsCRAwGEgtLMJA/view?usp=drive_link'
   },
   {
     id: '5',
@@ -96,7 +95,7 @@ export const stores: Store[] = [
       '/assets/Outlet Images/Koramangala/20251221_150451.webp',
       '/assets/Outlet Images/Koramangala/IMG_20251220_122454.webp'
     ],
-    menuUrl: '#menu'
+    menuUrl: 'https://drive.google.com/file/d/1d8It9vL4E6o66gTUcVfsCRAwGEgtLMJA/view?usp=drive_link'
   },
   {
     id: '6',
@@ -113,7 +112,7 @@ export const stores: Store[] = [
       '/assets/Outlet Images/HSR Layout/IMG_20251220_122454.webp',
       '/assets/Outlet Images/HSR Layout/IMG_20251220_123021.webp'
     ],
-    menuUrl: '#menu'
+    menuUrl: 'https://drive.google.com/file/d/1d8It9vL4E6o66gTUcVfsCRAwGEgtLMJA/view?usp=drive_link'
   },
   {
     id: '7',
@@ -125,8 +124,10 @@ export const stores: Store[] = [
     lng: 77.7499,
     hours: '11:00 AM - 11:00 PM',
     averagePricePerPerson: '₹200 - ₹400',
-    images: [],
-    menuUrl: '#menu'
+    images: [
+      '/assets/outlet-images/8adddc3a-48bd-49ff-8914-e743c3c45948.jpeg'
+    ],
+    menuUrl: 'https://drive.google.com/file/d/1d8It9vL4E6o66gTUcVfsCRAwGEgtLMJA/view?usp=drive_link'
   },
   {
     id: '8',
@@ -143,7 +144,7 @@ export const stores: Store[] = [
       '/assets/Outlet Images/BTM Layout/IMG20260227185946.webp',
       '/assets/Outlet Images/BTM Layout/IMG20260227190111.webp'
     ],
-    menuUrl: '#menu'
+    menuUrl: 'https://drive.google.com/file/d/1d8It9vL4E6o66gTUcVfsCRAwGEgtLMJA/view?usp=drive_link'
   },
   {
     id: '9',
@@ -155,8 +156,12 @@ export const stores: Store[] = [
     lng: 77.5807,
     hours: '11:00 AM - 11:00 PM',
     averagePricePerPerson: '₹200 - ₹400',
-    images: [],
-    menuUrl: '#menu'
+    images: [
+      '/assets/Outlet Images/Jayanagar/IMG_20251024_183710.webp',
+      '/assets/Outlet Images/Koramangala/IMG_20251114_194121.webp',
+      '/assets/Outlet Images/BTM Layout/IMG20260227185912.webp'
+    ],
+    menuUrl: 'https://drive.google.com/file/d/1d8It9vL4E6o66gTUcVfsCRAwGEgtLMJA/view?usp=drive_link'
   }
 ]
 
