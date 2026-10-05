@@ -35,38 +35,28 @@ import pizzaDipImg from '../../assets/Pizza-dip-sm-768x768.webp'
 
 // More images for Instagram feed
 import moreImage00 from '../../assets/moreimages/unnamed.webp'
-import moreImage01 from '../../assets/moreimages/unnamed (1).webp'
 import moreImage02 from '../../assets/moreimages/unnamed (2).webp'
 import moreImage03 from '../../assets/moreimages/unnamed (3).webp'
 import moreImage04 from '../../assets/moreimages/unnamed (4).webp'
 import moreImage05 from '../../assets/moreimages/unnamed (5).webp'
-import moreImage06 from '../../assets/moreimages/unnamed (6).webp'
 import moreImage07 from '../../assets/moreimages/unnamed (7).webp'
 import moreImage08 from '../../assets/moreimages/unnamed (8).webp'
 import moreImage09 from '../../assets/moreimages/unnamed (9).webp'
 import moreImage10 from '../../assets/moreimages/unnamed (10).webp'
 import moreImage11 from '../../assets/moreimages/unnamed (11).webp'
-import moreImage12 from '../../assets/moreimages/unnamed (12).webp'
 import moreImage13 from '../../assets/moreimages/unnamed (13).webp'
-import moreImage14 from '../../assets/moreimages/unnamed (14).webp'
-import moreImage15 from '../../assets/moreimages/unnamed (15).webp'
 
 // Additional outlet images
 import outlet03 from '../../assets/outlet-images/IMG_20250920_182619.webp'
 import outlet04 from '../../assets/outlet-images/WhatsApp Image 2025-09-29 at 5.31.13 PM.webp'
 
-// Brand development video
-import ovenVideo from '../../assets/ovenvideo.mp4'
-// Catalogue video
-import doughVideo from '../../assets/C0024.mp4'
 
 interface LoadingScreenProps {
   onLoadingComplete: () => void
 }
 
-// Store preloaded images and video in memory to prevent garbage collection
+// Store preloaded images in memory to prevent garbage collection
 const imageCache: HTMLImageElement[] = []
-const videoCache: HTMLVideoElement[] = []
 
 const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
   const [isExiting, setIsExiting] = useState(false)
@@ -80,10 +70,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
     logopng,
   ], [])
 
-  // Priority 2: Brand development video
-  const priority2Video = useMemo(() => ovenVideo, [])
-
-  // Priority 3: Catalogue section images and video
+  // Priority 3: Catalogue section images
   const priority3Images = useMemo(() => [
     pizza03,  // Used in catalogue
     pizza07,  // Used in catalogue
@@ -93,9 +80,6 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
     graphic4, // Used in catalogue
     graphic5, // Used in catalogue
   ], [])
-  
-  // Priority 3.5: Catalogue video (load after images start, but before testimonials)
-  const priority3Video = useMemo(() => doughVideo, [])
 
   // Priority 4: Testimonials images
   const priority4Images = useMemo(() => [
@@ -107,21 +91,16 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
   // Priority 5: Instagram scroll images
   const priority5Images = useMemo(() => [
     moreImage00,
-    moreImage01,
     moreImage02,
     moreImage03,
     moreImage04,
     moreImage05,
-    moreImage06,
     moreImage07,
     moreImage08,
     moreImage09,
     moreImage10,
     moreImage11,
-    moreImage12,
     moreImage13,
-    moreImage14,
-    moreImage15,
     outlet03,
     outlet04,
   ], [])
@@ -138,32 +117,30 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
     pizzaDipImg,
   ], [])
 
-  const totalAssets = useMemo(() => 
-    priority1Images.length + 1 + priority3Images.length + 1 + priority4Images.length + priority5Images.length + otherImages.length,
-    [priority1Images.length, priority3Images.length, priority4Images.length, priority5Images.length, otherImages.length]
-  )
-
   useEffect(() => {
-    let loadedAssets = 0
     const startTime = Date.now()
-    const MIN_LOADING_TIME = 4000 // Minimum 4 seconds
-    const MAX_LOADING_TIME = 5500 // Maximum 5.5 seconds
-    let allAssetsLoaded = false
+    // The screen is dismissed as soon as the hero images are ready. Everything
+    // else keeps preloading behind the revealed page, so the only thing a
+    // visitor waits for is what they are about to look at.
+    const MIN_LOADING_TIME = 400 // just enough not to flash on a fast connection
+    const MAX_LOADING_TIME = 3000 // safety net if the hero images stall
+    let criticalRemaining = priority1Images.length
+    let revealed = false
 
     const completeLoading = () => {
-      if (hasCompletedRef.current) return
-      
+      if (hasCompletedRef.current || revealed) return
+      revealed = true
+
       const elapsed = Date.now() - startTime
       const remainingTime = Math.max(0, MIN_LOADING_TIME - elapsed)
-      
-      // Wait for minimum time if needed
+
       setTimeout(() => {
         if (hasCompletedRef.current) return
         hasCompletedRef.current = true
-        
+
         // Start exit animation
         setIsExiting(true)
-        
+
         // Complete after exit animation
         setTimeout(() => {
           onLoadingComplete()
@@ -171,87 +148,44 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
       }, remainingTime)
     }
 
-    const loadImage = (src: string, priority: 'high' | 'low' = 'low') => {
+    /** Settled = loaded or failed; a broken image must not hold the gate open. */
+    const settled = (critical: boolean) => {
+      if (!critical) return
+      criticalRemaining--
+      if (criticalRemaining <= 0) completeLoading()
+    }
+
+    const loadImage = (src: string, priority: 'high' | 'low' = 'low', critical = false) => {
       const img = new Image()
-      
+
       img.onload = () => {
-        loadedAssets++
         // Keep image in cache to prevent garbage collection
         imageCache.push(img)
-        
-        // Check if all assets are loaded
-        if (loadedAssets >= totalAssets && !allAssetsLoaded) {
-          allAssetsLoaded = true
-          completeLoading()
-        }
+        settled(critical)
       }
-      
-      img.onerror = () => {
-        loadedAssets++
-        
-        // Check if all assets are loaded (including errors)
-        if (loadedAssets >= totalAssets && !allAssetsLoaded) {
-          allAssetsLoaded = true
-          completeLoading()
-        }
-      }
+
+      img.onerror = () => settled(critical)
       
       img.src = src
       img.fetchPriority = priority
     }
 
-    const loadVideo = (src: string, preloadType: 'auto' | 'metadata' = 'auto') => {
-      const video = document.createElement('video')
-      video.preload = preloadType
-      video.muted = true
-      
-      video.onloadeddata = () => {
-        loadedAssets++
-        // Keep video in cache to prevent garbage collection
-        videoCache.push(video)
-        
-        // Check if all assets are loaded
-        if (loadedAssets >= totalAssets && !allAssetsLoaded) {
-          allAssetsLoaded = true
-          completeLoading()
-        }
-      }
-      
-      video.onerror = () => {
-        loadedAssets++
-        
-        // Check if all assets are loaded (including errors)
-        if (loadedAssets >= totalAssets && !allAssetsLoaded) {
-          allAssetsLoaded = true
-          completeLoading()
-        }
-      }
-      
-      video.src = src
-    }
-
     // Load in priority order with small delays between batches
-    // Priority 1: Hero section images (load immediately, high priority)
+    // Priority 1: Hero section images — the only batch that gates the reveal
     priority1Images.forEach((src) => {
-      loadImage(src, 'high')
+      loadImage(src, 'high', true)
     })
 
-    // Priority 2: Brand development video (load after a small delay)
-    setTimeout(() => {
-      loadVideo(priority2Video)
-    }, 100)
+    // Videos are deliberately not preloaded here. The <video> elements that
+    // need them fetch their own data when they are reached, which keeps the
+    // connection free for the images that are actually on screen.
 
-    // Priority 3: Catalogue section images (load after video starts)
+    // Priority 3: Catalogue section images
     setTimeout(() => {
       priority3Images.forEach((src) => {
         loadImage(src, 'high')
       })
     }, 200)
-
-    // Priority 3.5: Catalogue video (load after catalogue images start, with metadata only for optimization)
-    setTimeout(() => {
-      loadVideo(priority3Video, 'metadata')
-    }, 400)
 
     // Priority 4: Testimonials images (load after catalogue)
     setTimeout(() => {
@@ -274,7 +208,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
       })
     }, 700)
 
-    // Maximum loading time: 5.5 seconds
+    // Safety net if a hero image never settles
     const maxTimer = setTimeout(() => {
       if (!hasCompletedRef.current) {
         completeLoading()
@@ -284,7 +218,7 @@ const LoadingScreen: React.FC<LoadingScreenProps> = ({ onLoadingComplete }) => {
     return () => {
       clearTimeout(maxTimer)
     }
-  }, [onLoadingComplete, totalAssets, priority1Images, priority2Video, priority3Images, priority3Video, priority4Images, priority5Images, otherImages])
+  }, [onLoadingComplete, priority1Images, priority3Images, priority4Images, priority5Images, otherImages])
 
   return (
     <div

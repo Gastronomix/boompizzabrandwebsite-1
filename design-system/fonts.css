@@ -24,12 +24,28 @@
  * CROSSFIT BOLD - Headings
  * ========================================== */
 
+/*
+ * THIS IS THE DEMO VERSION OF THE FONT. Its letters, most digits and basic
+ * punctuation are real, but many other characters — & - + / 4 " # % @ and
+ * all accented letters among them — are drawn as a "DEMO VERSION" stamp.
+ *
+ * unicode-range limits the font to the characters it really has, so for
+ * anything else the browser uses the next font in the heading stack
+ * (Impact, then sans-serif) instead of printing the stamp. That covers text
+ * typed in later too, such as a location name entered in /admin.
+ *
+ * Buying the full licence and swapping the file removes the need for this:
+ * delete the unicode-range line when you do.
+ */
 @font-face {
   font-family: 'Crossfit Bold';
   src: url('../fonts/CrossfitDemo-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap; /* Ensures text is visible while font loads */
+  /* space ! ( ) * , . 0-3 5-9 : ; ? A-Z a-z { } and no-break space */
+  unicode-range: U+0020-0021, U+0028-002A, U+002C, U+002E, U+0030-0033, U+0035-003B, U+003F,
+    U+0041-005A, U+0061-007A, U+007B, U+007D, U+00A0;
 }
 
 /* ==========================================
@@ -56,6 +72,25 @@
 }
 
 */
+
+/* ==========================================
+ * TT SUPERMOLOT NEUE (TRIAL) - Navbar tagline
+ * ========================================== */
+
+/*
+ * The font file is not in /fonts yet. Until it is, this picks the font up
+ * only on machines that have it installed, and everywhere else the tagline
+ * falls back to the heading font. To ship it: add the .woff2 to /fonts and
+ * put its url() in the src list below.
+ */
+@font-face {
+  font-family: 'TT Supermolot Neue Trl';
+  src: local('TT Supermolot Neue Trl Bold'), local('TT Supermolot Neue Trl Bd'),
+    local('TTSupermolotNeueTrl-Bd'), local('TT Supermolot Neue Trl');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* ==========================================
  * TYPOGRAPHY UTILITY CLASSES

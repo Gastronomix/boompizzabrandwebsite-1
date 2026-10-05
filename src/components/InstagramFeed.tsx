@@ -1,22 +1,18 @@
 import React, { useMemo } from 'react'
+import { useInView } from '../hooks/useInView'
 
-// Import all moreimages (ALL must be included)
+// Import the moreimages used in the scroll (see moreImages below)
 import moreImage00 from '../../assets/moreimages/unnamed.webp'
-import moreImage01 from '../../assets/moreimages/unnamed (1).webp'
 import moreImage02 from '../../assets/moreimages/unnamed (2).webp'
 import moreImage03 from '../../assets/moreimages/unnamed (3).webp'
 import moreImage04 from '../../assets/moreimages/unnamed (4).webp'
 import moreImage05 from '../../assets/moreimages/unnamed (5).webp'
-import moreImage06 from '../../assets/moreimages/unnamed (6).webp'
 import moreImage07 from '../../assets/moreimages/unnamed (7).webp'
 import moreImage08 from '../../assets/moreimages/unnamed (8).webp'
 import moreImage09 from '../../assets/moreimages/unnamed (9).webp'
 import moreImage10 from '../../assets/moreimages/unnamed (10).webp'
 import moreImage11 from '../../assets/moreimages/unnamed (11).webp'
-import moreImage12 from '../../assets/moreimages/unnamed (12).webp'
 import moreImage13 from '../../assets/moreimages/unnamed (13).webp'
-import moreImage14 from '../../assets/moreimages/unnamed (14).webp'
-import moreImage15 from '../../assets/moreimages/unnamed (15).webp'
 
 // Import outlet images
 import outlet01 from '../../assets/outlet-images/IMG_20250720_190905.webp'
@@ -126,18 +122,25 @@ const getImageStyle = (index: number): ImageStyle => {
 }
 
 const InstagramFeed: React.FC = () => {
-  // All moreimages (ALL must be included)
-  const moreImages = [
-    moreImage00, moreImage01, moreImage02, moreImage03,
-    moreImage04, moreImage05, moreImage06, moreImage07,
-    moreImage08, moreImage09, moreImage10, moreImage11,
-    moreImage12, moreImage13, moreImage14, moreImage15,
-  ]
+  // triggerOnce: false so the marquee also pauses again after scrolling past.
+  const { ref: marqueeRef, isInView: isVisible } = useInView({
+    threshold: 0,
+    rootMargin: '100px',
+    triggerOnce: false,
+  })
+
+  // The moreimages in the scroll. unnamed (1), (6), (12), (14) and (15) were
+  // taken out on purpose; the files are still in assets/moreimages.
+  const moreImages = useMemo(() => [
+    moreImage00, moreImage02, moreImage03, moreImage04,
+    moreImage05, moreImage07, moreImage08, moreImage09,
+    moreImage10, moreImage11, moreImage13,
+  ], [])
 
   // Outlet images
-  const outletImages = [
+  const outletImages = useMemo(() => [
     outlet01, outlet02, outlet03, outlet04,
-  ]
+  ], [])
 
   // Create randomized mixed array with better randomization
   const shuffledImages = useMemo(() => {
@@ -155,14 +158,17 @@ const InstagramFeed: React.FC = () => {
       // Find a different item to swap with the last one
       for (let i = shuffled.length - 2; i > 0; i--) {
         if (shuffled[i] !== shuffled[0] && shuffled[i] !== shuffled[shuffled.length - 1]) {
-          ;[shuffled[shuffled.length - 1], shuffled[i]] = [shuffled[i], shuffled[shuffled.length - 1]]
+          const last = shuffled.length - 1
+          const tmp = shuffled[last]
+          shuffled[last] = shuffled[i]
+          shuffled[i] = tmp
           break
         }
       }
     }
     
     return shuffled
-  }, [])
+  }, [moreImages, outletImages])
 
   // Duplicate images for seamless loop, ensuring no repeat at the boundary
   const duplicatedImages = useMemo(() => {
@@ -173,7 +179,10 @@ const InstagramFeed: React.FC = () => {
       // If there's a repeat at the boundary, swap the first item of second set
       for (let i = shuffledImages.length + 1; i < duplicated.length; i++) {
         if (duplicated[i] !== duplicated[shuffledImages.length - 1]) {
-          ;[duplicated[shuffledImages.length], duplicated[i]] = [duplicated[i], duplicated[shuffledImages.length]]
+          const head = shuffledImages.length
+          const tmp = duplicated[head]
+          duplicated[head] = duplicated[i]
+          duplicated[i] = tmp
           break
         }
       }
@@ -194,6 +203,7 @@ const InstagramFeed: React.FC = () => {
     >
       {/* Scrolling Images Container */}
       <div
+        ref={marqueeRef}
         className="relative"
         style={{
           width: '100%',
@@ -211,7 +221,10 @@ const InstagramFeed: React.FC = () => {
             width: 'fit-content',
             height: '100%',
             gap: 'var(--space-5, 20px)',
-            animation: 'scrollHorizontal 120s linear infinite', // Slower scrolling
+            // Paused while off-screen: an infinite marquee otherwise repaints
+            // forever, which costs real battery and frame time on phones.
+            animation: 'scrollHorizontal 120s linear infinite',
+            animationPlayState: isVisible ? 'running' : 'paused',
             paddingTop: '40px',
             paddingBottom: '40px',
           }}

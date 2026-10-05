@@ -2,18 +2,18 @@ import React, { useState } from 'react'
 import Button from './Button'
 import ContactModal from './ContactModal'
 import OrderModal from './OrderModal'
+import { revealAllSections } from '../utils/revealSections'
 import logopng from '../../assets/logopng.webp'
 
 const Navbar: React.FC = () => {
-  const MENU_URL = 'https://drive.google.com/file/d/1d8It9vL4E6o66gTUcVfsCRAwGEgtLMJA/view?usp=drive_link'
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isContactModalOpen, setIsContactModalOpen] = useState(false)
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false)
 
   const navLinks = [
     { label: 'Home', href: '#home' },
-    { label: 'Featured', href: '#featured-pizzas' },
-    { label: 'Menu', href: MENU_URL },
+    { label: 'Ambiance', href: '#vibe' },
+    { label: 'Menu', href: '#featured-pizzas' },
     { label: 'Franchise', href: '#franchise' },
     { label: 'Locations', href: '#locations' },
   ]
@@ -51,6 +51,10 @@ const Navbar: React.FC = () => {
       return
     }
     
+    // Sections below the fold mount lazily, so a link may point at something
+    // that is not in the DOM yet. Ask them all to mount before looking.
+    revealAllSections()
+
     // If section exists on current page, scroll immediately.
     const element = document.querySelector(href)
     if (element) {
@@ -94,18 +98,33 @@ const Navbar: React.FC = () => {
             </div>
 
             {/* Center: Navigation Links - Hidden on mobile, shown on desktop */}
-            <div className="hidden lg:flex items-center gap-10 xl:gap-14 flex-1 justify-center">
+            <div className="hidden lg:flex items-center gap-12 xl:gap-16 flex-1 justify-center">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className="font-body text-text-primary hover:text-primary-red transition-colors duration-normal cursor-pointer"
-                  style={{ fontSize: 'var(--text-nav, 1.125rem)', padding: '0 4px' }}
+                  // 19px on small laptops, easing up to 22px on wide screens.
+                  style={{ fontSize: 'clamp(1.1875rem, 1.35vw, 1.375rem)', padding: '0 4px', whiteSpace: 'nowrap' }}
                 >
                   {link.label}
                 </a>
               ))}
+            </div>
+
+            {/* Center on mobile/tablet: tagline fills the space the nav links leave */}
+            <div
+              className="lg:hidden flex-1 min-w-0 text-center uppercase text-primary-red"
+              style={{
+                fontFamily: "'TT Supermolot Neue Trl', 'TT Supermolot Neue', var(--font-heading, 'Crossfit Bold'), sans-serif",
+                fontWeight: 700,
+                fontSize: 'clamp(1.125rem, 5.2vw, 1.75rem)',
+                lineHeight: 1.05,
+                letterSpacing: '0.04em',
+              }}
+            >
+              Wood-Fired Pizzas
             </div>
 
             {/* Right: Action Buttons */}

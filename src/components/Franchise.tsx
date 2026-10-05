@@ -3,13 +3,14 @@ import graphic1 from '../../assets/graphics/Graphic1.webp'
 import graphic6 from '../../assets/graphics/Graphic6.webp'
 import AnimatedSection from './AnimatedSection'
 import FranchiseModal from './FranchiseModal'
+import SectionDivider from './SectionDivider'
 
 const Franchise: React.FC = () => {
   const [isFranchiseModalOpen, setIsFranchiseModalOpen] = useState(false)
   return (
     <section 
       id="franchise"
-      className="relative bg-white overflow-hidden"
+      className="franchise-section relative bg-white overflow-hidden"
       style={{
         paddingTop: 'var(--section-padding-y, 80px)',
         paddingBottom: 'var(--section-padding-y, 80px)',
@@ -77,9 +78,14 @@ const Franchise: React.FC = () => {
         />
       </AnimatedSection>
 
+      {/* Phones only: the section turns red, with wavy white edges into the
+          white sections above and below (styles at the bottom). */}
+      <SectionDivider color="white" position="top" className="md:hidden" />
+      <SectionDivider color="white" position="bottom" className="md:hidden" />
+
       <div className="container-custom relative z-10">
         <div 
-          className="flex flex-col items-center text-center"
+          className="franchise-content flex flex-col items-center text-center"
           style={{
             maxWidth: '800px',
             margin: '0 auto',
@@ -99,7 +105,7 @@ const Franchise: React.FC = () => {
                 marginBottom: 'var(--space-4, 16px)',
               }}
             >
-              <div>Ready to bring the boom to your community?</div>
+              <div>Bring the Boom</div>
               <div 
                 className="font-body"
                 style={{ 
@@ -107,7 +113,7 @@ const Franchise: React.FC = () => {
                   fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
                 }}
               >
-                Let's make it happen.
+                to your city.
               </div>
             </h2>
           </AnimatedSection>
@@ -125,7 +131,7 @@ const Franchise: React.FC = () => {
                 fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
               }}
             >
-              Join the Boom Pizza family and bring authentic Neapolitan wood-fired pizza to your neighborhood. We're looking for passionate partners who share our commitment to quality and community.
+              Boom Pizza is Bengaluru's fastest-growing Neapolitan wood-fired brand — and we're taking it national. If you want in on a mass-premium concept with a proven format, real margins, and a brand people already love, let's talk.
             </p>
           </AnimatedSection>
 
@@ -186,6 +192,32 @@ const Franchise: React.FC = () => {
           </AnimatedSection>
         </div>
       </div>
+
+      <style>{`
+        /* Phones: red section, white text, white button with red text.
+           !important because the desktop colours are set inline. */
+        @media (max-width: 767px) {
+          .franchise-section {
+            background: var(--color-primary-red, #E52413) !important;
+            /* Clear the 80px wavy edges at the top and bottom */
+            padding-top: calc(80px + var(--space-8, 32px)) !important;
+            padding-bottom: calc(80px + var(--space-8, 32px)) !important;
+          }
+
+          /* Scoped to the section's own content: the franchise form modal
+             is rendered inside this section and must keep its colours. */
+          .franchise-content h2,
+          .franchise-content h2 .font-body,
+          .franchise-content p {
+            color: var(--color-white, #FFFFFF) !important;
+          }
+
+          .franchise-content .btn-organic {
+            background: var(--color-white, #FFFFFF) !important;
+            color: var(--color-primary-red, #E52413) !important;
+          }
+        }
+      `}</style>
 
       {/* Franchise Modal */}
       <FranchiseModal

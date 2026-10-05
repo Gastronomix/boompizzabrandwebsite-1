@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 
 interface ContactModalProps {
   isOpen: boolean
@@ -6,17 +6,6 @@ interface ContactModalProps {
 }
 
 const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
-  const [isMobile, setIsMobile] = useState(false)
-
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768)
-    }
-    
-    checkMobile()
-    window.addEventListener('resize', checkMobile)
-    return () => window.removeEventListener('resize', checkMobile)
-  }, [])
   // Close on Escape key
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
@@ -64,7 +53,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
           left: '50%',
           transform: 'translate(-50%, -50%)',
           width: '90%',
-          maxWidth: '1000px',
+          maxWidth: '560px',
           maxHeight: '90vh',
           background: 'var(--color-white, #FFFFFF)',
           borderRadius: 'var(--radius-2xl, 64px)',
@@ -117,9 +106,6 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
         {/* Modal Content */}
         <div
           style={{
-            display: 'grid',
-            gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
-            gap: 0,
             height: '100%',
             overflow: 'hidden',
           }}
@@ -364,224 +350,6 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
             </div>
           </div>
 
-          {/* Right Side - Contact Form */}
-          <div
-            className="contact-form-container"
-            style={{
-              padding: 'var(--space-10, 40px)',
-              paddingRight: 'var(--space-8, 32px)',
-              background: 'var(--color-white, #FFFFFF)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 'var(--space-6, 24px)',
-              overflow: 'auto',
-            }}
-          >
-            <div>
-              <h2
-                className="font-heading uppercase"
-                style={{
-                  fontSize: 'var(--text-h2, clamp(2rem, 5vw, 3.5rem))',
-                  fontWeight: 'var(--weight-bold, 700)',
-                  letterSpacing: 'var(--tracking-wide, 0.05em)',
-                  lineHeight: 'var(--leading-tight, 1.1)',
-                  color: 'var(--color-text-primary, #000000)',
-                  marginBottom: 'var(--space-4, 16px)',
-                }}
-              >
-                Send us a Message
-              </h2>
-              <p
-                className="font-body"
-                style={{
-                  fontSize: 'var(--text-base, 1rem)',
-                  lineHeight: 'var(--leading-normal, 1.5)',
-                  color: 'var(--color-text-primary, #000000)',
-                  opacity: 0.8,
-                }}
-              >
-                Fill out the form below and we'll get back to you as soon as possible.
-              </p>
-            </div>
-
-            <form
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 'var(--space-6, 24px)',
-              }}
-              onSubmit={(e) => {
-                e.preventDefault()
-                // Form submission will be implemented later
-              }}
-            >
-              {/* Email Field */}
-              <div>
-                <label
-                  htmlFor="email"
-                  className="font-body"
-                  style={{
-                    display: 'block',
-                    fontSize: 'var(--text-sm, 0.875rem)',
-                    fontWeight: 'bold',
-                    color: 'var(--color-text-primary, #000000)',
-                    marginBottom: 'var(--space-2, 8px)',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.5px',
-                  }}
-                >
-                  Email <span style={{ color: 'var(--color-primary-red, #E52413)' }}>*</span>
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  required
-                  style={{
-                    width: '100%',
-                    padding: 'var(--space-4, 16px)',
-                    border: '2px solid var(--color-primary-red, #E52413)',
-                    borderRadius: 'var(--radius-md, 20px)',
-                    fontSize: 'var(--text-base, 1rem)',
-                    fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
-                    color: 'var(--color-text-primary, #000000)',
-                    background: 'var(--color-white, #FFFFFF)',
-                    transition: 'all var(--duration-fast, 150ms) var(--ease-default)',
-                    boxSizing: 'border-box',
-                  }}
-                  onFocus={(e) => {
-                    e.currentTarget.style.outline = 'none'
-                    e.currentTarget.style.boxShadow = '0 0 0 3px rgba(229, 36, 19, 0.2)'
-                  }}
-                  onBlur={(e) => {
-                    e.currentTarget.style.boxShadow = 'none'
-                  }}
-                />
-              </div>
-
-              {/* Mobile Number Field (Optional) */}
-              <div>
-                <label
-                  htmlFor="mobile"
-                  className="font-body"
-                  style={{
-                    display: 'block',
-                    fontSize: 'var(--text-sm, 0.875rem)',
-                    fontWeight: 'bold',
-                    color: 'var(--color-text-primary, #000000)',
-                    marginBottom: 'var(--space-2, 8px)',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.5px',
-                  }}
-                >
-                  Mobile Number <span style={{ color: 'rgba(0, 0, 0, 0.5)', fontSize: 'var(--text-xs, 0.75rem)' }}>(Optional)</span>
-                </label>
-                <input
-                  type="tel"
-                  id="mobile"
-                  name="mobile"
-                  style={{
-                    width: '100%',
-                    padding: 'var(--space-4, 16px)',
-                    border: '2px solid var(--color-primary-red, #E52413)',
-                    borderRadius: 'var(--radius-md, 20px)',
-                    fontSize: 'var(--text-base, 1rem)',
-                    fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
-                    color: 'var(--color-text-primary, #000000)',
-                    background: 'var(--color-white, #FFFFFF)',
-                    transition: 'all var(--duration-fast, 150ms) var(--ease-default)',
-                    boxSizing: 'border-box',
-                  }}
-                  onFocus={(e) => {
-                    e.currentTarget.style.outline = 'none'
-                    e.currentTarget.style.boxShadow = '0 0 0 3px rgba(229, 36, 19, 0.2)'
-                  }}
-                  onBlur={(e) => {
-                    e.currentTarget.style.boxShadow = 'none'
-                  }}
-                />
-              </div>
-
-              {/* Message Field */}
-              <div>
-                <label
-                  htmlFor="message"
-                  className="font-body"
-                  style={{
-                    display: 'block',
-                    fontSize: 'var(--text-sm, 0.875rem)',
-                    fontWeight: 'bold',
-                    color: 'var(--color-text-primary, #000000)',
-                    marginBottom: 'var(--space-2, 8px)',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.5px',
-                  }}
-                >
-                  Message <span style={{ color: 'var(--color-primary-red, #E52413)' }}>*</span>
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={6}
-                  className="textarea-no-scrollbar"
-                  style={{
-                    width: '100%',
-                    padding: 'var(--space-4, 16px)',
-                    border: '2px solid var(--color-primary-red, #E52413)',
-                    borderRadius: 'var(--radius-md, 20px)',
-                    fontSize: 'var(--text-base, 1rem)',
-                    fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
-                    color: 'var(--color-text-primary, #000000)',
-                    background: 'var(--color-white, #FFFFFF)',
-                    resize: 'vertical',
-                    transition: 'all var(--duration-fast, 150ms) var(--ease-default)',
-                    boxSizing: 'border-box',
-                    minHeight: '150px',
-                    overflow: 'auto',
-                    scrollbarWidth: 'none',
-                    msOverflowStyle: 'none',
-                  }}
-                  onFocus={(e) => {
-                    e.currentTarget.style.outline = 'none'
-                    e.currentTarget.style.boxShadow = '0 0 0 3px rgba(229, 36, 19, 0.2)'
-                  }}
-                  onBlur={(e) => {
-                    e.currentTarget.style.boxShadow = 'none'
-                  }}
-                />
-              </div>
-
-              {/* Submit Button */}
-              <button
-                type="submit"
-                className="font-body"
-                style={{
-                  padding: 'var(--space-4, 16px) var(--space-8, 32px)',
-                  background: 'var(--color-primary-red, #E52413)',
-                  color: 'var(--color-white, #FFFFFF)',
-                  border: 'none',
-                  borderRadius: 'var(--radius-organic-4, 45% 55% 50% 50% / 55% 45% 55% 45%)',
-                  fontSize: 'var(--text-lg, 1.25rem)',
-                  fontWeight: 'bold',
-                  cursor: 'pointer',
-                  transition: 'all var(--duration-normal, 300ms) var(--ease-bounce)',
-                  alignSelf: 'flex-start',
-                  marginTop: 'var(--space-4, 16px)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.transform = 'scale(1.05)'
-                  e.currentTarget.style.boxShadow = 'var(--shadow-lg, 0 8px 32px rgba(229, 36, 19, 0.16))'
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'scale(1)'
-                  e.currentTarget.style.boxShadow = 'none'
-                }}
-              >
-                Send Message
-              </button>
-            </form>
-          </div>
         </div>
       </div>
 
@@ -617,46 +385,9 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
           display: none;
         }
 
-        /* Red scrollbar for contact form - smaller */
-        .contact-form-container {
-          scrollbar-width: thin;
-          scrollbar-color: var(--color-primary-red, #E52413) rgba(229, 36, 19, 0.1);
-          padding-right: var(--space-2, 8px);
-        }
-
-        .contact-form-container::-webkit-scrollbar {
-          width: 6px;
-        }
-
-        .contact-form-container::-webkit-scrollbar-track {
-          background: rgba(229, 36, 19, 0.1);
-          border-radius: 10px;
-          margin: var(--space-6, 24px) 0;
-        }
-
-        .contact-form-container::-webkit-scrollbar-thumb {
-          background: var(--color-primary-red, #E52413);
-          border-radius: 10px;
-          margin: var(--space-4, 16px) 0;
-        }
-
-        .contact-form-container::-webkit-scrollbar-thumb:hover {
-          background: rgba(229, 36, 19, 0.8);
-        }
-
-        /* Hide scrollbar for textarea */
-        .textarea-no-scrollbar {
-          scrollbar-width: none;
-          -ms-overflow-style: none;
-        }
-
-        .textarea-no-scrollbar::-webkit-scrollbar {
-          display: none;
-        }
-
         @media (max-width: 768px) {
           .modal-content {
-            grid-template-columns: 1fr !important;
+            overflow-y: auto !important;
           }
         }
       `}</style>

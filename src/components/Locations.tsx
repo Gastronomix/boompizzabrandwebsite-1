@@ -1,41 +1,8 @@
 import React, { useState } from 'react'
-import { stores } from '../data/stores'
+import { useStores } from '../data/stores'
 import AnimatedSection from './AnimatedSection'
 import swiggyLogo from '../../assets/swiggy.webp'
 import zomatoLogo from '../../assets/square_zomato_logo_new.webp'
-
-type OutletImagesByName = Record<string, string[]>
-
-const outletImageUrls = import.meta.glob('../../assets/Outlet Images/**/*.webp', {
-  eager: true,
-  as: 'url',
-}) as Record<string, string>
-
-const imagesByOutletName: OutletImagesByName = (() => {
-  const byName: OutletImagesByName = {}
-
-  for (const [, url] of Object.entries(outletImageUrls)) {
-    // URL is already the served path; infer outlet folder from it.
-    // Example URL: /assets/Outlet Images/Kalyan Nagar/20250825_205033.webp
-    const marker = '/assets/Outlet Images/'
-    const idx = url.indexOf(marker)
-    if (idx === -1) continue
-
-    const rest = url.slice(idx + marker.length) // "<Outlet Name>/<file>.webp"
-    const outletName = rest.split('/')[0]
-    if (!outletName) continue
-
-    if (!byName[outletName]) byName[outletName] = []
-    byName[outletName].push(url)
-  }
-
-  // Deterministic ordering
-  for (const key of Object.keys(byName)) {
-    byName[key].sort((a, b) => a.localeCompare(b))
-  }
-
-  return byName
-})()
 
 const GoogleMapsIcon: React.FC<{ size?: number; className?: string }> = ({ size = 20, className }) => (
   <svg
@@ -76,6 +43,8 @@ const getGoogleMapsUrl = (lat: number, lng: number, address?: string): string =>
 }
 
 const Locations: React.FC = () => {
+  const storesState = useStores()
+  const { stores } = storesState
   const [selectedImageIndex, setSelectedImageIndex] = useState<{ [key: string]: number }>({})
 
   const handleImageClick = (storeId: string, currentIndex: number, totalImages: number) => {
@@ -137,10 +106,36 @@ const Locations: React.FC = () => {
           </div>
         </AnimatedSection>
 
+        {storesState.status !== 'ready' && (
+          <p
+            className="font-body text-center"
+            style={{
+              fontSize: 'var(--text-lg, 1.25rem)',
+              color: 'rgba(0, 0, 0, 0.6)',
+              padding: 'var(--space-8, 32px) 0',
+            }}
+          >
+            {storesState.status === 'loading' ? (
+              'Loading locations…'
+            ) : (
+              <>
+                We couldn&apos;t load our locations just now.{' '}
+                <button
+                  type="button"
+                  onClick={storesState.retry}
+                  style={{ color: 'var(--color-primary-red)', fontWeight: 'bold', textDecoration: 'underline' }}
+                >
+                  Try again
+                </button>
+              </>
+            )}
+          </p>
+        )}
+
         {/* Locations List */}
         <div className="space-y-7 md:space-y-10">
           {stores.map((store, index) => {
-            const storeImages = imagesByOutletName[store.name] ?? store.images ?? []
+            const storeImages = store.images
             const hasImages = storeImages.length > 0
             const safeIndex =
               storeImages.length <= 1 ? 0 : (selectedImageIndex[store.id] ?? 0) % storeImages.length
@@ -385,7 +380,7 @@ const Locations: React.FC = () => {
                             <button
                               type="button"
                               aria-label="Previous image"
-                              className="absolute left-3 top-1/2 -translate-y-1/2"
+                              className="absolute left-3 top-1/2 -translate-y-1/2 glass-blur"
                               style={{
                                 width: '44px',
                                 height: '44px',
@@ -396,7 +391,6 @@ const Locations: React.FC = () => {
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
-                                backdropFilter: 'blur(8px)',
                                 transition: 'transform var(--duration-fast, 150ms) var(--ease-default)',
                               }}
                               onClick={(e) => {
@@ -413,7 +407,7 @@ const Locations: React.FC = () => {
                             <button
                               type="button"
                               aria-label="Next image"
-                              className="absolute right-3 top-1/2 -translate-y-1/2"
+                              className="absolute right-3 top-1/2 -translate-y-1/2 glass-blur"
                               style={{
                                 width: '44px',
                                 height: '44px',
@@ -424,7 +418,6 @@ const Locations: React.FC = () => {
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',
-                                backdropFilter: 'blur(8px)',
                                 transition: 'transform var(--duration-fast, 150ms) var(--ease-default)',
                               }}
                               onClick={(e) => {
@@ -451,7 +444,6 @@ const Locations: React.FC = () => {
                               fontSize: 'var(--text-sm, 0.875rem)',
                               fontFamily: 'var(--font-body)',
                               fontWeight: 'bold',
-                              backdropFilter: 'blur(8px)',
                             }}
                           >
                             {safeIndex + 1} / {storeImages.length}

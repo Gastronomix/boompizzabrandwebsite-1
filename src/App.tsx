@@ -1,19 +1,29 @@
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, lazy, Suspense } from 'react'
 import LoadingScreen from './components/LoadingScreen'
+import DeferredSection from './components/DeferredSection'
+
+// Above the fold — part of the first paint, so these stay in the main bundle.
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import BrandDevelopment from './components/BrandDevelopment'
-import Catalogue from './components/Catalogue'
-import Testimonials from './components/Testimonials'
-import Franchise from './components/Franchise'
-import StoreLocator from './components/StoreLocator'
-import InstagramFeed from './components/InstagramFeed'
-import FeaturedPizzas from './components/FeaturedPizzas'
 import Footer from './components/Footer'
-import Terms from './components/Terms'
-import Privacy from './components/Privacy'
-import Refund from './components/Refund'
-import Locations from './components/Locations'
+
+// Below the fold — each becomes its own chunk, fetched when scrolled near.
+// StoreLocator matters most: it pulls in the whole Leaflet library.
+const BrandDevelopment = lazy(() => import('./components/BrandDevelopment'))
+const Catalogue = lazy(() => import('./components/Catalogue'))
+const StoreLocator = lazy(() => import('./components/StoreLocator'))
+const FeaturedPizzas = lazy(() => import('./components/FeaturedPizzas'))
+const Ambiance = lazy(() => import('./components/Ambiance'))
+const Franchise = lazy(() => import('./components/Franchise'))
+const Testimonials = lazy(() => import('./components/Testimonials'))
+const InstagramFeed = lazy(() => import('./components/InstagramFeed'))
+
+// Separate pages — most visitors never open these, so they should not be in
+// the bundle everyone downloads.
+const Terms = lazy(() => import('./components/Terms'))
+const Privacy = lazy(() => import('./components/Privacy'))
+const Refund = lazy(() => import('./components/Refund'))
+const Locations = lazy(() => import('./components/Locations'))
 
 function App() {
   const [isLoading, setIsLoading] = useState(true)
@@ -51,54 +61,51 @@ function App() {
 
   // Render legal pages or landing page
   const renderContent = () => {
-    if (currentPage === 'terms') {
+    const Page = { terms: Terms, privacy: Privacy, refund: Refund, locations: Locations }[
+      currentPage
+    ]
+
+    if (Page) {
       return (
         <>
           <Navbar />
-          <Terms />
+          <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+            <Page />
+          </Suspense>
           <Footer />
         </>
       )
     }
-    if (currentPage === 'privacy') {
-      return (
-        <>
-          <Navbar />
-          <Privacy />
-          <Footer />
-        </>
-      )
-    }
-    if (currentPage === 'refund') {
-      return (
-        <>
-          <Navbar />
-          <Refund />
-          <Footer />
-        </>
-      )
-    }
-    if (currentPage === 'locations') {
-      return (
-        <>
-          <Navbar />
-          <Locations />
-          <Footer />
-        </>
-      )
-    }
+
     // Landing page
     return (
       <>
         <Navbar />
         <Hero />
-        <BrandDevelopment />
-        <Catalogue />
-        <StoreLocator />
-        <FeaturedPizzas />
-        <Franchise />
-        <Testimonials />
-        <InstagramFeed />
+        <DeferredSection>
+          <BrandDevelopment />
+        </DeferredSection>
+        <DeferredSection minHeight="100vh">
+          <Catalogue />
+        </DeferredSection>
+        <DeferredSection minHeight="80vh">
+          <FeaturedPizzas />
+        </DeferredSection>
+        <DeferredSection minHeight="100vh">
+          <Ambiance />
+        </DeferredSection>
+        <DeferredSection minHeight="700px">
+          <StoreLocator />
+        </DeferredSection>
+        <DeferredSection>
+          <Franchise />
+        </DeferredSection>
+        <DeferredSection>
+          <Testimonials />
+        </DeferredSection>
+        <DeferredSection minHeight="50vh">
+          <InstagramFeed />
+        </DeferredSection>
         <Footer />
       </>
     )

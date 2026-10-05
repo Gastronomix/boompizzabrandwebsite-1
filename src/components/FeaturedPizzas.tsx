@@ -3,13 +3,13 @@ import AnimatedSection from './AnimatedSection'
 import SectionDivider from './SectionDivider'
 
 // Import images
-import pizzaPan from '../../assets/pizza-pan-Photoroom.png'
-import verdurePizza from '../../assets/pizza-images-png/07.png'
-import pestoPaneerPizza from '../../assets/pizza-images-png/16.png'
-import smokyPBMPizza from '../../assets/pizza-images-png/10.png'
-import boomSaladPizza from '../../assets/pizza-images-png/11.png'
-import chickenGheeRoastPizza from '../../assets/pizza-images-png/13.png'
-import capreseCalzone from '../../assets/pizza-images-png/03.png'
+import pizzaPan from '../../assets/pizza-pan-Photoroom.webp'
+import verdurePizza from '../../assets/pizza-images-png/07.webp'
+import pestoPaneerPizza from '../../assets/pizza-images-png/16.webp'
+import smokyPBMPizza from '../../assets/pizza-images-png/10.webp'
+import boomSaladPizza from '../../assets/pizza-images-png/11.webp'
+import chickenGheeRoastPizza from '../../assets/pizza-images-png/13.webp'
+import capreseCalzone from '../../assets/pizza-images-png/03.webp'
 
 interface PizzaData {
   id: number
@@ -139,6 +139,7 @@ const NavArrow: React.FC<{
 
 // Auto-scroll duration in milliseconds
 const AUTO_SCROLL_DURATION = 5000
+const MENU_URL = 'https://drive.google.com/file/d/1d8It9vL4E6o66gTUcVfsCRAwGEgtLMJA/view?usp=drive_link'
 
 const FeaturedPizzas: React.FC = () => {
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -182,9 +183,11 @@ const FeaturedPizzas: React.FC = () => {
   }, [isTransitioning])
 
   const sectionStyle = useMemo(() => ({
-    background: 'var(--color-offwhite, #FFFBF7)', // Off-white background
+    // Pure white, so it runs straight on from the Catalogue's white bottom edge.
+    background: 'var(--color-white, #FFFFFF)',
     paddingTop: 'var(--section-padding-y, 80px)', // Reduced padding
-    paddingBottom: 'var(--section-padding-y, 80px)', // Reduced padding
+    // Extra room so the content clears the red wave into the Ambiance section.
+    paddingBottom: 'calc(var(--section-padding-y, 80px) + clamp(48px, 7vw, 104px))',
     position: 'relative' as const,
     overflow: 'hidden' as const,
   }), [])
@@ -200,66 +203,9 @@ const FeaturedPizzas: React.FC = () => {
       id="featured-pizzas"
       style={sectionStyle}
     >
-      {/* Top uneven edge - white fill (from white section above) */}
-      <SectionDivider color="white" position="top" />
-      
-      <div style={containerStyle}>
-        {/* Section Heading */}
-        <AnimatedSection animation="fade-up" delay={0} duration={500} className="section-heading-wrapper">
-          <div
-            style={{
-              position: 'relative',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginBottom: 'var(--space-8, 32px)',
-            }}
-          >
-            <h2
-              className="font-heading uppercase"
-              style={{
-                fontSize: 'clamp(2rem, 6vw, 4rem)',
-                color: 'var(--color-primary-red, #E52413)',
-                fontWeight: 'bold',
-                letterSpacing: 'var(--tracking-wide, 0.05em)',
-                lineHeight: '1.1',
-                textAlign: 'center',
-                fontFamily: 'var(--font-heading, "Crossfit Bold", sans-serif)',
-              }}
-            >
-              THE HALL OF FLAME
-            </h2>
+      {/* No top edge: the Catalogue above ends in its own white wave. */}
 
-            {/* Tilted sticker tag */}
-            <div
-              className="hall-of-flame-sticker"
-              style={{
-                position: 'absolute',
-                top: '-10px',
-                right: 'clamp(0px, 10vw, 140px)',
-                transform: 'rotate(-8deg)',
-                background: 'var(--color-primary-red, #E52413)',
-                color: 'var(--color-white, #FFFFFF)',
-                padding: '16px 24px',
-                borderRadius: '55% 45% 55% 45% / 45% 55% 45% 55%',
-                boxShadow: '0 10px 22px rgba(0, 0, 0, 0.18)',
-                border: '3px solid rgba(255, 255, 255, 0.9)',
-                letterSpacing: '0.02em',
-                textTransform: 'uppercase',
-                fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
-                fontWeight: 900,
-                lineHeight: 1.05,
-                textAlign: 'center',
-                width: 'fit-content',
-                userSelect: 'none',
-              }}
-            >
-              <div style={{ fontSize: 'clamp(1rem, 1.5vw, 1.2rem)', padding: '0 4px' }}>Menu starting at</div>
-              <div style={{ fontSize: 'clamp(1.35rem, 2.2vw, 1.85rem)' }}>₹99!</div>
-            </div>
-          </div>
-        </AnimatedSection>
-        
+      <div style={containerStyle}>
         {/* Mobile-only Pizza Name - Above image */}
         <h3
           key={`name-mobile-${currentPizza.id}`}
@@ -282,33 +228,6 @@ const FeaturedPizzas: React.FC = () => {
           {currentPizza.name}
         </h3>
 
-        {/* Mobile-only sticker tag */}
-        <div
-          className="hall-of-flame-sticker-mobile"
-          style={{
-            display: 'none',
-            margin: '0 auto var(--space-5, 20px)',
-            transform: 'rotate(-7deg)',
-            background: 'var(--color-primary-red, #E52413)',
-            color: 'var(--color-white, #FFFFFF)',
-            padding: '16px 24px',
-            borderRadius: '55% 45% 55% 45% / 45% 55% 45% 55%',
-            boxShadow: '0 10px 22px rgba(0, 0, 0, 0.18)',
-            border: '3px solid rgba(255, 255, 255, 0.9)',
-            letterSpacing: '0.02em',
-            textTransform: 'uppercase',
-            fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
-            fontWeight: 900,
-            lineHeight: 1.05,
-            textAlign: 'center',
-            width: 'fit-content',
-            userSelect: 'none',
-          }}
-        >
-          <div style={{ fontSize: '1.05rem', padding: '0 4px' }}>Menu starting at</div>
-          <div style={{ fontSize: '1.6rem' }}>₹99!</div>
-        </div>
-        
         {/* Main Content - Left/Right Split */}
         <div
           className="featured-pizzas-content"
@@ -346,12 +265,46 @@ const FeaturedPizzas: React.FC = () => {
               <img
                 src={pizzaPan}
                 alt="Wooden pizza tray"
+                loading="lazy"
+                decoding="async"
                 style={{
                   width: '100%',
                   height: '100%',
                   objectFit: 'contain',
                 }}
               />
+
+              {/* Mobile only: the price sits on the pan's handle. The pan is a
+                  square image centred in this 1 : 1.2 box, so the handle
+                  (70–96% down the image, centred at 52% across) lands at
+                  about 78% of the box height. */}
+              <div
+                key={`price-pan-${currentPizza.id}`}
+                className="price-on-pan"
+                aria-label={`Price ₹${currentPizza.price}`}
+                style={{
+                  position: 'absolute',
+                  top: '78%',
+                  left: '52%',
+                  transform: 'translate(-50%, -50%) rotate(-3deg)',
+                  zIndex: 3,
+                  background: 'var(--color-primary-red, #E52413)',
+                  color: 'var(--color-white, #FFFFFF)',
+                  padding: '6px 16px',
+                  borderRadius: '50% 45% 55% 48% / 48% 52% 45% 55%',
+                  border: '2px solid var(--color-white, #FFFFFF)',
+                  boxShadow: '0 6px 16px rgba(0, 0, 0, 0.25)',
+                  fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
+                  fontWeight: 800,
+                  fontSize: 'clamp(1.15rem, 5vw, 1.4rem)',
+                  letterSpacing: '0.02em',
+                  whiteSpace: 'nowrap',
+                  opacity: isTransitioning ? 0 : 1,
+                  transition: 'opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.1s',
+                }}
+              >
+                ₹{currentPizza.price}
+              </div>
 
               {/* Pizza on Tray */}
               <div
@@ -369,6 +322,8 @@ const FeaturedPizzas: React.FC = () => {
                   key={currentPizza.id}
                   src={currentPizza.image}
                   alt={currentPizza.name}
+                  loading="lazy"
+                  decoding="async"
                   className="pizza-image"
                   style={{
                     width: '100%',
@@ -409,59 +364,34 @@ const FeaturedPizzas: React.FC = () => {
                   />
                 </div>
               </div>
-            </div>
-          </AnimatedSection>
 
-          {/* Mobile-only Tagline and Price - Below image */}
-          <div className="mobile-tagline-price-container" style={{ display: 'none' }}>
-            {/* Mobile-only Tagline - Below image, black color */}
-            <p
-              key={`tagline-mobile-${currentPizza.id}`}
-              className="font-body pizza-tagline-mobile-only"
-              style={{
-                fontSize: 'clamp(1.215rem, 2.7vw, 1.6875rem)',
-                lineHeight: '1.4',
-                color: 'var(--color-text-primary, #000000)',
-                fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
-                marginBottom: 'var(--space-4, 16px)',
-                maxWidth: '100%',
-                opacity: isTransitioning ? 0 : 1,
-                transform: isTransitioning ? 'translateY(20px)' : 'translateY(0)',
-                transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.03s',
-                textAlign: 'center',
-              }}
-            >
-              {currentPizza.tagline}
-            </p>
-            
-            {/* Mobile-only Price - Below tagline */}
-            <div
-              key={`price-mobile-${currentPizza.id}`}
-              className="price-container-mobile-only"
-              style={{
-                display: 'inline-block',
-                background: 'var(--color-primary-red, #E52413)',
-                padding: 'clamp(10px, 2vw, 14px) clamp(20px, 4vw, 28px)',
-                borderRadius: '50% 45% 55% 48% / 48% 52% 45% 55%',
-                transform: 'rotate(1deg)',
-                opacity: isTransitioning ? 0 : 1,
-                transition: 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.1s',
-              }}
-            >
-              <span
-                className="font-body"
+              {/* Price sticker — overlaid on the pizza's top-right corner */}
+              <div
+                className="pizza-price-sticker"
                 style={{
-                  fontSize: 'clamp(1.25rem, 3.5vw, 1.75rem)',
+                  transform: 'rotate(-7deg)',
+                  background: 'var(--color-primary-red, #E52413)',
                   color: 'var(--color-white, #FFFFFF)',
-                  fontWeight: 800,
-                  fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
+                  padding: '16px 24px',
+                  borderRadius: '55% 45% 55% 45% / 45% 55% 45% 55%',
+                  boxShadow: '0 10px 22px rgba(0, 0, 0, 0.18)',
+                  border: '3px solid rgba(255, 255, 255, 0.9)',
                   letterSpacing: '0.02em',
+                  textTransform: 'uppercase',
+                  fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
+                  fontWeight: 900,
+                  lineHeight: 1.05,
+                  textAlign: 'center',
+                  width: 'fit-content',
+                  userSelect: 'none',
+                  pointerEvents: 'none',
                 }}
               >
-                ₹{currentPizza.price}
-              </span>
+                <div className="sticker-label" style={{ fontSize: 'clamp(0.7rem, 1.1vw, 1rem)', padding: '0 4px' }}>Menu starting at</div>
+                <div className="sticker-price" style={{ fontSize: 'clamp(1.05rem, 1.7vw, 1.5rem)' }}>₹99!</div>
+              </div>
             </div>
-          </div>
+          </AnimatedSection>
 
           {/* RIGHT SIDE - Pizza Details */}
           <AnimatedSection
@@ -568,21 +498,43 @@ const FeaturedPizzas: React.FC = () => {
                   ₹{currentPizza.price}
                 </span>
               </div>
+
+              {/* Full menu (Google Drive) */}
+              <div className="full-menu-link" style={{ marginTop: 'var(--space-6, 24px)' }}>
+                <a
+                  href={MENU_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-organic btn-secondary px-5 py-2 text-sm"
+                  style={{ textDecoration: 'none' }}
+                >
+                  View Full Menu
+                </a>
+              </div>
             </div>
           </AnimatedSection>
         </div>
       </div>
       
-      {/* Bottom uneven edge - white fill (to white section below) */}
-      <SectionDivider color="white" position="bottom" />
+      {/* Bottom uneven edge - red fill (into the red Ambiance section below) */}
+      <SectionDivider color="red" position="bottom" />
 
       {/* CSS for responsive layout */}
       <style>{`
+        /* Price sticker sits on the pizza's top-right corner. The pizza is
+           inset in the tray box (top 8%, spanning 16%-84% across), so these
+           offsets straddle that corner rather than floating above the tray.
+           Percentages keep it in place at any width. */
+        .pizza-price-sticker {
+          position: absolute;
+          top: 5%;
+          right: 2%;
+          z-index: 5;
+        }
+
         /* Hide mobile-only elements on desktop */
         .pizza-name-mobile-only,
-        .mobile-tagline-price-container,
-        .pizza-tagline-mobile-only,
-        .price-container-mobile-only {
+        .price-on-pan {
           display: none;
         }
         
@@ -599,45 +551,44 @@ const FeaturedPizzas: React.FC = () => {
 
         /* Mobile */
         @media (max-width: 768px) {
-          .section-heading-wrapper {
+          /* The name now sits with the description instead of above the
+             image, so this standalone copy is no longer used. */
+          .pizza-name-mobile-only {
+            display: none !important;
+          }
+          
+          /* The price now sits on the pan's handle, so the separate price
+             pill below the description (and its holder) is not shown. */
+          .price-on-pan {
+            display: block !important;
+          }
+          
+          /* On phones the price is on the pan and the tagline is dropped
+             (the description covers it); the name stays, directly above
+             the description. */
+          .details-inner .pizza-tagline,
+          .details-inner .price-container {
             display: none !important;
           }
 
-          .hall-of-flame-sticker-mobile {
-            display: block !important;
+          .details-inner .pizza-name {
+            font-size: clamp(1.5rem, 6.4vw, 1.95rem) !important;
+            margin-bottom: var(--space-2, 8px) !important;
+            text-align: center;
           }
-          
-          /* Show mobile-only pizza name */
-          .pizza-name-mobile-only {
-            display: block !important;
-            margin-bottom: var(--space-4, 16px) !important;
+
+          /* Smaller price sticker so it competes less with the pizza */
+          .pizza-price-sticker {
+            padding: 8px 14px !important;
+            margin: 0 !important;
           }
-          
-          /* Show mobile-only tagline and price container below image */
-          .mobile-tagline-price-container {
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: center !important;
-            margin-top: var(--space-4, 16px) !important;
-            order: 3 !important;
+
+          .pizza-price-sticker .sticker-label {
+            font-size: 0.7rem !important;
           }
-          
-          .pizza-tagline-mobile-only {
-            display: block !important;
-            margin-bottom: var(--space-4, 16px) !important;
-            color: var(--color-text-primary, #000000) !important;
-          }
-          
-          .price-container-mobile-only {
-            display: inline-block !important;
-          }
-          
-          /* Hide pizza name, tagline, description, and price inside details-inner on mobile */
-          .details-inner .pizza-name,
-          .details-inner .pizza-tagline,
-          .details-inner .pizza-description,
-          .details-inner .price-container {
-            display: none !important;
+
+          .pizza-price-sticker .sticker-price {
+            font-size: 1.05rem !important;
           }
           
           .featured-pizzas-content {
@@ -647,18 +598,10 @@ const FeaturedPizzas: React.FC = () => {
             flex-direction: column !important;
           }
 
-          .pizza-name-mobile-only {
-            order: 0 !important;
-          }
-
           .visual-showcase {
             order: 1 !important;
           }
           
-          .mobile-tagline-price-container {
-            order: 2 !important;
-          }
-
           .pizza-details {
             order: 3 !important;
             text-align: center;
@@ -682,7 +625,11 @@ const FeaturedPizzas: React.FC = () => {
           .pizza-description {
             text-align: center;
             max-width: 100% !important;
-            margin-bottom: var(--space-6, 24px) !important;
+            margin-bottom: 0 !important;
+          }
+
+          .full-menu-link {
+            margin-top: var(--space-4, 16px) !important;
           }
 
           .tray-container {

@@ -1,10 +1,13 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 
 // Import images from assets (WebP format)
-import outletNightImage from '../../assets/moreimages/5e928286-53a9-4caa-9473-cf3384615074.jpeg'
-import woodFiredImage from '../../assets/2025-12-22.webp'
-import doughVideo from '../../assets/C0034 (online-video-cutter.com).mp4'
-import toppingsImage from '../../assets/IMG_20251220_175118 (1).jpg'
+import flavoursImage from '../../assets/IMG20260110165254.webp'
+import woodFiredImage from '../../assets/IMG_20250131_171143.webp'
+import doughVideo from '../../assets/dough-stretch.mp4'
+import doughPoster from '../../assets/dough-stretch-poster.webp'
+import LazyVideo from './LazyVideo'
+import { useMediaQuery } from '../hooks/useMediaQuery'
+import toppingsImage from '../../assets/IMG_20251220_175118 (1).webp'
 
 // Import graphics
 import graphic2 from '../../assets/graphics/Graphic2.webp'
@@ -24,28 +27,28 @@ interface CatalogueItem {
 const catalogueItems: CatalogueItem[] = [
   {
     image: woodFiredImage,
-    text: "Wood-fired to perfection, bringing you that unforgettable crust every single time.",
+    text: "Wood-fired at 400°C, for a crust that's airy, blistered, unforgettable.",
     layout: 'image-top',
     offsetY: '20px',
     rotate: '-2deg',
   },
   {
     video: doughVideo,
-    text: "Our signature 36-hour fermented dough, hand-stretched for the perfect, airy cornicione.",
+    text: "Signature 36-hour fermented dough made with '00' flour — the slow OG Neapolitan way",
     layout: 'text-top',
     offsetY: '-15px',
     rotate: '1.5deg',
   },
   {
     image: toppingsImage,
-    text: "All-natural ingredients, locally sourced toppings that actually taste like bliss in every bite.",
+    text: "All-natural ingredients, generous toppings. No shortcuts, no fillers.",
     layout: 'image-top',
     offsetY: '35px',
     rotate: '-1deg',
   },
   {
-    image: outletNightImage,
-    text: "Made with love and served with attitude, across all our outlets in Bangalore",
+    image: flavoursImage,
+    text: "Flavours that stay with you even after the last slice",
     layout: 'text-top',
     offsetY: '5px',
     rotate: '2.5deg',
@@ -56,20 +59,22 @@ const Catalogue: React.FC = () => {
   const sectionRef = useRef<HTMLDivElement>(null)
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLDivElement>(null)
+  const scrollHintRef = useRef<HTMLDivElement>(null)
   const [imagesLoaded, setImagesLoaded] = useState(false)
-  const doughVideoRef = useRef<HTMLVideoElement>(null)
+  const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   
-  // All images used in the catalogue section
-  const allCatalogueImages = [
+  // All images used in the catalogue section. Memoised so the preload effect
+  // below does not re-run on every render.
+  const allCatalogueImages = useMemo(() => [
     woodFiredImage,
     toppingsImage,
-    outletNightImage,
+    flavoursImage,
     graphic2,
     graphic3,
     graphic4,
     graphic5,
-  ]
-  
+  ], [])
+
   const totalImages = allCatalogueImages.length
 
   // Preload all catalogue images before showing the section
@@ -105,35 +110,8 @@ const Catalogue: React.FC = () => {
       
       img.src = src
     })
-  }, [])
+  }, [allCatalogueImages, totalImages])
 
-  // Handle video loading with IntersectionObserver for lazy loading
-  useEffect(() => {
-    const video = doughVideoRef.current
-    if (!video) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            // Video is visible, start loading and playing
-            if (video.readyState === 0) {
-              video.load()
-            }
-            observer.unobserve(video)
-          }
-        })
-      },
-      { rootMargin: '100px' }
-    )
-
-    observer.observe(video)
-
-    return () => {
-      observer.disconnect()
-    }
-  }, [])
-  
   useEffect(() => {
     const section = sectionRef.current
     const scrollContainer = scrollContainerRef.current
@@ -194,7 +172,12 @@ const Catalogue: React.FC = () => {
           // Use transform instead of scrollLeft for smoother performance
           const translateX = -clampedProgress * cachedMaxScroll
           content.style.transform = `translate3d(${translateX}px, 0, 0)`
+
+          // Stays up for the whole section — there is more to scroll until
+          // the very end, so the hint is still telling the truth.
+          if (scrollHintRef.current) scrollHintRef.current.style.opacity = '1'
         } else if (isPastSection) {
+          if (scrollHintRef.current) scrollHintRef.current.style.opacity = '0'
           // We've scrolled past - keep it at the end
           if (lastProgress < 1) {
             // Only add transition if we need to move to the end
@@ -207,6 +190,8 @@ const Catalogue: React.FC = () => {
             content.style.transform = `translate3d(${-cachedMaxScroll}px, 0, 0)`
           }
         } else if (isBeforeSection) {
+          // Approaching the section again: the hint should be ready.
+          if (scrollHintRef.current) scrollHintRef.current.style.opacity = '1'
           // We're before the section - smoothly reset to start
           if (lastProgress > 0) {
             // Only add transition if we need to move back to start
@@ -240,6 +225,10 @@ const Catalogue: React.FC = () => {
       className="relative catalogue-section"
       style={{ 
         zIndex: 1,
+        // The sticky panel below is shorter than the viewport (capped on
+        // desktop, offset by the navbar on mobile). Without this, the red page
+        // background shows through that gap as a bar along the bottom.
+        backgroundColor: '#F8F7F3',
       }}
     >
       {/* Sticky container */}
@@ -401,13 +390,10 @@ const Catalogue: React.FC = () => {
                           }}
                         >
                           {item.video ? (
-                            <video
-                              ref={index === 1 ? doughVideoRef : null}
-                              autoPlay
-                              muted
-                              loop
-                              playsInline
-                              preload="metadata"
+                            <LazyVideo
+                              src={item.video}
+                              poster={doughPoster}
+                              still={reduceMotion}
                               className="block object-cover"
                               style={{
                                 width: '100%',
@@ -429,16 +415,13 @@ const Catalogue: React.FC = () => {
                                   e.currentTarget.style.transform = 'translateZ(0) scale(1)'
                                 })
                               }}
-                            >
-                              <source src={item.video} type="video/mp4" />
-                              Your browser does not support the video tag.
-                            </video>
+                            />
                           ) : (
                             <img
                               src={item.image}
                               alt={`Pizza ${index + 1}`}
                               className="block"
-                              loading="eager"
+                              loading="lazy"
                               decoding="async"
                               fetchPriority="high"
                               style={{
@@ -473,7 +456,7 @@ const Catalogue: React.FC = () => {
                         <p 
                           className="font-body text-center mt-6 catalogue-text"
                           style={{
-                            fontSize: 'calc(var(--text-lg, 1.25rem) * 0.9)',
+                            fontSize: 'var(--text-lg, 1.25rem)',
                             color: 'var(--color-text-primary)',
                             lineHeight: 'var(--leading-normal)',
                             maxWidth: '95%',
@@ -490,7 +473,7 @@ const Catalogue: React.FC = () => {
                         <p 
                           className="font-body text-center mb-6 catalogue-text"
                           style={{
-                            fontSize: 'calc(var(--text-lg, 1.25rem) * 0.9)',
+                            fontSize: 'var(--text-lg, 1.25rem)',
                             color: 'var(--color-text-primary)',
                             lineHeight: 'var(--leading-normal)',
                             maxWidth: '95%',
@@ -513,13 +496,10 @@ const Catalogue: React.FC = () => {
                           }}
                         >
                           {item.video ? (
-                            <video
-                              ref={index === 1 ? doughVideoRef : null}
-                              autoPlay
-                              muted
-                              loop
-                              playsInline
-                              preload="metadata"
+                            <LazyVideo
+                              src={item.video}
+                              poster={doughPoster}
+                              still={reduceMotion}
                               className="block object-cover"
                               style={{
                                 width: '100%',
@@ -543,16 +523,13 @@ const Catalogue: React.FC = () => {
                                   e.currentTarget.style.transform = 'translateZ(0) scale(1)'
                                 })
                               }}
-                            >
-                              <source src={item.video} type="video/mp4" />
-                              Your browser does not support the video tag.
-                            </video>
+                            />
                           ) : (
                             <img
                               src={item.image}
                               alt={`Pizza ${index + 1}`}
                               className="block object-cover"
-                              loading="eager"
+                              loading="lazy"
                               decoding="async"
                               fetchPriority="high"
                               style={{
@@ -639,6 +616,25 @@ const Catalogue: React.FC = () => {
 
         </div>
 
+        {/* Scroll hint (mobile) — the row moves horizontally as you scroll
+            down, which isn't obvious on a phone. Fades out once it's moving. */}
+        <div
+          ref={scrollHintRef}
+          className="catalogue-scroll-hint pointer-events-none"
+          aria-hidden="true"
+        >
+          <span className="catalogue-scroll-hint-label">Scroll</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M7 10l5 5 5-5"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+
         {/* Bottom organic wavy edge - White wave overlapping from below */}
         <div 
           className="absolute bottom-0 left-0 right-0 z-20 pointer-events-none" 
@@ -672,14 +668,52 @@ const Catalogue: React.FC = () => {
           height: 100vh;
           max-height: 800px;
         }
+
+        .catalogue-scroll-hint {
+          display: none;
+        }
+
+        @keyframes catalogueScrollNudge {
+          0%, 100% { transform: translate(-50%, 0); }
+          50%      { transform: translate(-50%, 7px); }
+        }
         
         @media (max-width: 768px) {
           .catalogue-section {
-            height: 242vh;
+            height: 206vh; /* 15% shorter than the previous 242vh */
+          }
+
+          .catalogue-scroll-hint {
+            display: flex;
+            position: absolute;
+            left: 50%;
+            bottom: clamp(34px, 7vw, 62px);
+            z-index: 21;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.82);
+            border: 1.5px solid rgba(229, 36, 19, 0.28);
+            color: var(--color-primary-red, #E52413);
+            font-family: var(--font-body, 'Lunchbox', sans-serif);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            opacity: 1;
+            transition: opacity 0.25s ease-out;
+            animation: catalogueScrollNudge 1.8s ease-in-out infinite;
+            will-change: transform, opacity;
+          }
+
+          .catalogue-scroll-hint-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            line-height: 1;
           }
           
           .catalogue-sticky {
-            height: 85vh;
+            height: calc(100vh - 100px);
             max-height: none;
             top: 100px !important;
           }
