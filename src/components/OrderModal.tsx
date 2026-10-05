@@ -268,10 +268,10 @@ const OrderModal: React.FC<OrderModalProps> = ({ isOpen, onClose }) => {
                         marginBottom: 'var(--space-2, 8px)',
                       }}
                     >
-                      Zain Malik
+                      Subhash
                     </p>
                     <a
-                      href="tel:+916361388308"
+                      href="tel:+919916888992"
                       className="font-body"
                       style={{
                         fontSize: 'var(--text-base, 1rem)',
@@ -284,7 +284,7 @@ const OrderModal: React.FC<OrderModalProps> = ({ isOpen, onClose }) => {
                       onMouseEnter={(e) => e.currentTarget.style.opacity = '0.8'}
                       onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
                     >
-                      +91 63613 88308
+                      +91 99168 88992
                     </a>
                   </div>
                 </div>
@@ -341,7 +341,7 @@ const OrderModal: React.FC<OrderModalProps> = ({ isOpen, onClose }) => {
                 }}
               >
                 <a
-                  href="https://www.swiggy.com/direct/brand/676492?source=swiggy-direct&subSource=generic"
+                  href="https://www.swiggy.com/city/bangalore/boom-pizza-woodfired-pizzeria-indiranagar-rest1250138"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-body"

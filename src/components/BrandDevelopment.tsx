@@ -1,8 +1,12 @@
 import React from 'react'
-import ovenVideo from '../../assets/ovenvideo.mp4'
 import AnimatedSection from './AnimatedSection'
+import LazyVideo from './LazyVideo'
+import { useMediaQuery } from '../hooks/useMediaQuery'
+import ovenBakeVideo from '../../assets/oven-bake.mp4'
+import ovenBakePoster from '../../assets/oven-bake-poster.webp'
 
 const BrandDevelopment: React.FC = () => {
+  const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   const handleOrderClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault()
     const navbarOrderButton = document.getElementById('navbar-order-button') as HTMLButtonElement | null
@@ -32,9 +36,9 @@ const BrandDevelopment: React.FC = () => {
                   fontWeight: 'bold',
                 }}
               >
-                Made with Love<br/>
+                Crafted with Passion,<br/>
                 <span style={{ color: 'var(--color-primary-red)' }}>
-                  devoured with joy.
+                  A Pizza for true Pizza Lovers
                 </span>
               </h2>
             </AnimatedSection>
@@ -50,9 +54,9 @@ const BrandDevelopment: React.FC = () => {
                   maxWidth: '600px',
                 }}
               >
-                Every pizza at Boom Pizza is more than just a meal—it's a delicious adventure 
-                crafted with authentic Neapolitan magic! From our wood-fired ovens to hand-stretched 
-                dough, we bring the heart of Italy to Bangalore, one slice at a time. Leaving you with nothing to say but{' '}
+                Real Neapolitan Pizza doesn't cut corners — and neither do we. 36-hour fermented
+                dough (not sourdough ;) ) hand-stretched, blistered in a wood-fired oven till the
+                crust talks back. Bangalore, this one's for you.{' '}
                 <span style={{ color: 'var(--color-primary-red)', whiteSpace: 'nowrap' }}>
                   Nammmaa Miaaa!
                 </span>
@@ -67,7 +71,7 @@ const BrandDevelopment: React.FC = () => {
                   href="#stores"
                   className="btn-organic btn-primary"
                   style={{
-                    fontSize: 'var(--text-button-md, 1rem)',
+                    fontSize: 'var(--text-lg, 1.25rem)',
                     paddingTop: 'clamp(0.875rem, 1.25vw, 1.125rem)',
                     paddingBottom: 'clamp(0.875rem, 1.25vw, 1.125rem)',
                     paddingLeft: 'clamp(1.25rem, 2.5vw, 2rem)',
@@ -104,7 +108,7 @@ const BrandDevelopment: React.FC = () => {
                     onClick={handleOrderClick}
                     className="btn-organic btn-secondary"
                     style={{
-                      fontSize: 'var(--text-button-md, 1rem)',
+                      fontSize: 'var(--text-lg, 1.25rem)',
                       paddingTop: 'clamp(0.875rem, 1.25vw, 1.125rem)',
                       paddingBottom: 'clamp(0.875rem, 1.25vw, 1.125rem)',
                       paddingLeft: 'clamp(1.25rem, 2.5vw, 2rem)',
@@ -155,12 +159,13 @@ const BrandDevelopment: React.FC = () => {
                 boxShadow: '0 8px 32px rgba(229, 36, 19, 0.18)',
               }}
             >
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
+              {/* LazyVideo: the poster shows at once; the video only downloads
+                  once it is near the screen. */}
+              <LazyVideo
+                src={ovenBakeVideo}
+                still={reduceMotion}
+                poster={ovenBakePoster}
+                aria-label="A pizza baking in the wood-fired oven, the crust puffing up before it is peeled out"
                 className="w-full h-auto"
                 style={{
                   display: 'block',
@@ -169,10 +174,7 @@ const BrandDevelopment: React.FC = () => {
                   objectFit: 'cover',
                   transform: 'translateZ(0)',
                 }}
-              >
-                <source src={ovenVideo} type="video/mp4" />
-                Your browser does not support the video tag.
-              </video>
+              />
             </div>
           </AnimatedSection>
         </div>

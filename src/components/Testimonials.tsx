@@ -79,11 +79,11 @@ const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }>
   }), [config.borderRadius])
 
   // More playful, uneven image container borders (increased by 12%)
-  const imageRadii = [
+  const imageRadii = useMemo(() => [
     '20px 25px 21px 29px / 25px 20px 29px 21px',
     '25px 20px 29px 21px / 21px 25px 20px 29px',
     '21px 29px 20px 25px / 24px 21px 27px 25px',
-  ]
+  ], [])
 
   const imageContainerStyle = useMemo(() => ({
     borderRadius: imageRadii[index % 3],
@@ -92,7 +92,7 @@ const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }>
     marginBottom: 'calc(var(--space-5, 20px) * 0.896)', // Increased by 12% from 0.8
     contain: 'layout style paint' as const,
     boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.08)',
-  }), [index])
+  }), [index, imageRadii])
 
   const innerWrapperStyle = useMemo(() => ({
     transform: `translateY(${config.offsetY}) rotate(${config.rotate})`,
@@ -125,13 +125,14 @@ const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }>
         <img 
           src={whiteTape} 
           alt="" 
+          className="testimonial-tape"
           style={tapeStyle}
           loading="lazy"
           decoding="async"
         />
         
         {/* Testimonial Card - Slightly organic border-radius */}
-        <div style={cardStyle}>
+        <div className="testimonial-card" style={cardStyle}>
         {/* Item Image */}
         <div style={imageContainerStyle}>
           <img
@@ -152,9 +153,9 @@ const TestimonialCard: React.FC<{ testimonial: TestimonialData; index: number }>
         {/* Quote */}
         <div style={{ marginBottom: 'calc(var(--space-4, 16px) * 0.896)' }}>
           <p
-            className="font-body"
+            className="font-body testimonial-quote"
             style={{
-              fontSize: 'calc(var(--text-base, 1rem) * 0.896)', // Increased by 12% from 0.8
+              fontSize: 'var(--text-lg, 1.25rem)',
               lineHeight: 'var(--leading-normal, 1.5)',
               color: 'var(--color-text-primary, #000000)',
               fontFamily: 'var(--font-body, "Lunchbox", sans-serif)',
@@ -299,8 +300,24 @@ const Testimonials: React.FC = () => {
             .testimonials-grid {
               grid-template-columns: 1fr !important;
               padding-top: 40px !important;
-              padding-bottom: 54px !important; // Increased by 12% from 48px
-              gap: calc(var(--space-8, 32px) * 0.896) !important; // Increased by 12% from 0.8
+              padding-bottom: 54px !important; /* Increased by 12% from 48px */
+              gap: calc(var(--space-8, 32px) * 0.896) !important; /* Increased by 12% from 0.8 */
+            }
+
+            /* Smaller cards on phones: about 15% narrower, with the text,
+               padding and tape scaled down to match. */
+            .testimonial-card {
+              max-width: 275px !important;
+              padding: 16px !important;
+            }
+
+            .testimonial-quote {
+              font-size: 1.05rem !important;
+            }
+
+            .testimonial-tape {
+              width: 96px !important;
+              top: -44px !important;
             }
             
             .testimonial-card-wrapper {

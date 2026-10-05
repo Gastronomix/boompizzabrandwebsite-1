@@ -58,6 +58,7 @@ const FranchiseModal: React.FC<FranchiseModalProps> = ({ isOpen, onClose }) => {
     <>
       {/* Overlay */}
       <div
+        className="glass-blur-sm"
         style={{
           position: 'fixed',
           top: 0,
@@ -66,7 +67,6 @@ const FranchiseModal: React.FC<FranchiseModalProps> = ({ isOpen, onClose }) => {
           bottom: 0,
           background: 'rgba(0, 0, 0, 0.6)',
           zIndex: 'var(--z-overlay, 300)',
-          backdropFilter: 'blur(5px)',
           animation: 'fadeIn 0.3s ease-out',
         }}
         onClick={onClose}

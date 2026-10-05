@@ -23,3 +23,21 @@ dist-ssr
 *.sln
 *.sw?
 
+
+# Claws
+.claws/
+
+# Image optimizer backups (originals are recoverable from git history)
+assets/.originals/
+
+# Server secrets for local development (see .env.example)
+.env
+
+# Raw source media. The site uses the compressed cuts made from these
+# (oven-bake.mp4, boom-ambiance.mp4, kalyan-nagar-customer.mp4,
+# pizza-stopmotion*.mp4); the originals are too big for git, and anything over
+# 100 MB is rejected by GitHub outright.
+assets/VID20260925170208.mp4
+assets/Ambiance/VID20260829131101.mp4
+assets/Ambiance/happy customer (1).mp4
+assets/Ambiance/*.zip

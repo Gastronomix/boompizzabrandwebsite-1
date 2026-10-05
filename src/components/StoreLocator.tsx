@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
-import { DivIcon, latLngBounds } from 'leaflet'
+import { DivIcon, latLngBounds, LeafletMouseEvent } from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import { stores, Store } from '../data/stores'
+import { useStores, Store } from '../data/stores'
 import AnimatedSection from './AnimatedSection'
+import { useMediaQuery } from '../hooks/useMediaQuery'
 
 // Google Maps Icon Component
 const GoogleMapsIcon: React.FC<{ size?: number; className?: string }> = ({ size = 20, className }) => (
@@ -73,6 +74,12 @@ const createRedMarker = (number: number, isSelected: boolean = false): DivIcon =
   })
 }
 
+// The map is locked to Bangalore for now: it cannot be panned or zoomed out
+// past the city. Widen these (and lower BANGALORE_MIN_ZOOM) when outlets open
+// in other cities.
+const BANGALORE_BOUNDS = latLngBounds([12.7, 77.3], [13.3, 77.95])
+const BANGALORE_MIN_ZOOM = 10.5
+
 // Component to fit bounds to show all stores
 const FitBounds: React.FC<{ stores: Store[], selectedStore: Store | null }> = ({ stores, selectedStore }) => {
   const map = useMap()
@@ -137,9 +144,9 @@ const MapClickHandler: React.FC<{
   const map = useMap()
   
   useEffect(() => {
-    const handleMapClick = (e: any) => {
+    const handleMapClick = (e: LeafletMouseEvent) => {
       // Check if the click target is the map itself (not a marker or popup)
-      const target = e.originalEvent?.target
+      const target = e.originalEvent?.target as HTMLElement | null
       if (target) {
         // Check if click is on map tile or map pane, not on marker/popup
         const isMarkerClick = target.closest('.leaflet-marker-icon') || 
@@ -161,20 +168,17 @@ const MapClickHandler: React.FC<{
   return null
 }
 
+// Phones get the heading and the "View All Locations" button but no map:
+// a 385px map is hard to pan with a thumb inside a scrolling page, and
+// skipping it saves phones the map tiles.
 const StoreLocator: React.FC = () => {
+  const { stores } = useStores()
+  const isPhone = useMediaQuery('(max-width: 767px)')
   const [selectedStore, setSelectedStore] = useState<Store | null>(null)
-  
-  // Calculate center point of all stores (Bangalore area)
-  const calculateCenter = React.useCallback((): [number, number] => {
-    if (stores.length === 0) return [12.9716, 77.5946] // Default Bangalore center
-    
-    const avgLat = stores.reduce((sum, store) => sum + store.lat, 0) / stores.length
-    const avgLng = stores.reduce((sum, store) => sum + store.lng, 0) / stores.length
-    return [avgLat, avgLng]
-  }, [])
 
-  // Store initial center and zoom for reset functionality
-  const initialCenter = React.useMemo(() => calculateCenter(), [calculateCenter])
+  // The map opens on Bangalore; FitBounds then frames the outlets once they
+  // have loaded from /api/locations.
+  const initialCenter: [number, number] = [12.9716, 77.5946]
   const initialZoom = 11
 
   // Handle map click (not on marker) - reset view and deselect store
@@ -196,7 +200,7 @@ const StoreLocator: React.FC = () => {
       style={{
         paddingTop: 'var(--section-padding-y, 80px)',
         paddingBottom: 'var(--section-padding-y, 80px)',
-        minHeight: '80vh'
+        minHeight: isPhone ? undefined : '80vh'
       }}
     >
       <div className="mx-auto" style={{ maxWidth: 'var(--container-max, 1400px)', padding: '0 var(--container-padding, 24px)' }}>
@@ -431,7 +435,8 @@ const StoreLocator: React.FC = () => {
             )}
           </div>
 
-          {/* Right Side - Map */}
+          {/* Right Side - Map (not on phones) */}
+          {!isPhone && (
           <AnimatedSection 
             animation="fade-left" 
             delay={200} 
@@ -454,15 +459,27 @@ const StoreLocator: React.FC = () => {
               wheelPxPerZoomLevel={300}
               attributionControl={false}
               zoomSnap={0.5}
+              maxBounds={BANGALORE_BOUNDS}
+              maxBoundsViscosity={1}
+              minZoom={BANGALORE_MIN_ZOOM}
             >
               <FitBounds stores={stores} selectedStore={selectedStore} />
               <ScrollWheelZoomHandler />
               <MapClickHandler onMapClick={handleMapClick} />
               
+              {/* Esri Light Gray Canvas — free, no API key. Base has no labels,
+                  so the reference layer is drawn on top for street/place names. */}
               <TileLayer
-                url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+                url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+                maxZoom={19}
+                maxNativeZoom={16}
               />
-              
+              <TileLayer
+                url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}"
+                maxZoom={19}
+                maxNativeZoom={16}
+              />
+
               {stores.map((store, index) => (
                 <Marker
                   key={store.id}
@@ -539,6 +556,7 @@ const StoreLocator: React.FC = () => {
               ))}
             </MapContainer>
           </AnimatedSection>
+          )}
         </div>
       </div>
 
